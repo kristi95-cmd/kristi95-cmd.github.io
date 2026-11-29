@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 2. На слух и вслух</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  h3{font-size:16px; font-weight:800; margin:0 0 8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+
+  .player{background:var(--tile); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 14px; margin:14px 0}
+  .player .cap{font-size:13px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--deep); margin-bottom:10px}
+  .player audio{width:100%; display:block}
+  .player .hint{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .chain{padding:9px 0; border-bottom:1px solid var(--line)}
+  .chain:last-of-type{border-bottom:none}
+  .chain .n{color:var(--mute); font-size:15px}
+  .chain .l{font-size:18px; font-weight:700; color:var(--deep); margin-top:2px}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+
+  .ask{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .ask:last-child{border-bottom:none}
+  .ask .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .ask .t{flex:1; font-size:18px; font-weight:700}
+
+  .must{margin:0; padding-left:20px}
+  .must li{margin:7px 0; font-size:17px}
+  .must li b{color:var(--deep)}
+
+  .btn{font-family:inherit; font-size:15px; font-weight:800; color:var(--deep); background:var(--tile-2);
+    border:1.5px solid var(--line); border-radius:10px; padding:11px 18px; cursor:pointer}
+  .box{display:none; margin-top:14px}
+  .box.open{display:block}
+  .dial{display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line)}
+  .dial:last-child{border-bottom:none}
+  .dial .who{font-size:13px; font-weight:800; color:var(--accent); min-width:46px; padding-top:3px}
+  .dial .txt{flex:1; font-size:17px}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:26px 0 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px; margin:0}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.ls{background:#eef6fb; color:#1f5b80}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#fdf0e7; color:#8a4b15}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .scr .t, .ask .t{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; домашка к уроку 2</div>
+    <h1>На слух и вслух<em>аэропорт, планы и три будущих</em></h1>
+    <p>Запись, два письменных задания по ней и одно голосовое.</p>
+  </div>
+
+  <div class="tag ls">на слух</div>
+  <h2><span class="num">01</span>Разговор перед полётом</h2>
+  <p class="lead">Нина летит завтра, Том её расспрашивает. Послушай два раза, потом напиши true или false по восьми предложениям.</p>
+
+  <div class="player">
+    <div class="cap">Запись &middot; 0:54</div>
+    <audio controls preload="none" src="eva-airport-talk.mp3"></audio>
+    <p class="hint">Первый раз слушай целиком, не останавливая. Второй раз можно с остановками.</p>
+  </div>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="chain">
+      <div class="n">если так и есть</div>
+      <div class="l">3. true</div>
+    </div>
+    <div class="chain">
+      <div class="n">если нет, пишешь, как на самом деле</div>
+      <div class="l">7. false - She is going to take a taxi, not a bus.</div>
+    </div>
+    <p class="small">В записи герои говорят про себя (<b>I'm flying</b>), а предложения ниже про них со стороны. Значит в ответе будет <b>she</b> или <b>he</b>: <b>she is flying</b>.</p>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Nina's flight leaves at six fifty in the morning.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Nina is going to check in at the airport.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Her sister is driving her to the airport.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Nina is taking a big suitcase.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">She is going to get up at three in the morning.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">She has two hours in Vienna.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Anna is meeting her at the gate.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Nina is going to call Tom when she lands.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">02</span>Ответь на пять вопросов по записи</h2>
+  <p class="lead">Полными предложениями, теми же формами будущего, что и в записи.</p>
+
+  <div class="card">
+    <div class="ask"><div class="n">1</div><div class="t">How is Nina getting to the airport?</div></div>
+    <div class="ask"><div class="n">2</div><div class="t">What is she doing tonight?</div></div>
+    <div class="ask"><div class="n">3</div><div class="t">Why isn't she going to check in a bag?</div></div>
+    <div class="ask"><div class="n">4</div><div class="t">What will she do on the plane?</div></div>
+    <div class="ask"><div class="n">5</div><div class="t">What will she do if the first flight is delayed?</div></div>
+  </div>
+
+  <div class="tag sp">голосовое</div>
+  <h2><span class="num">03</span>Расскажи про свою неделю и про полёт</h2>
+  <p class="lead">Одно голосовое сообщение на две части, вместе 2-3 минуты. Говори сразу, без черновика на бумаге.</p>
+
+  <div class="card">
+    <h3>Часть первая: твоя следующая неделя</h3>
+    <ul class="must">
+      <li>три дела, которые <b>уже назначены</b>, с днём и временем: <b>on Tuesday I'm meeting...</b></li>
+      <li>два дела, которые ты <b>задумала, но ещё не назначила</b>: <b>I'm going to...</b></li>
+      <li>одно дело, которое делать <b>не собираешься</b>: <b>I'm not going to...</b></li>
+      <li>два своих мнения о том, как пройдёт неделя: <b>I think it will...</b></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Часть вторая: представь, что в субботу ты летишь</h3>
+    <p class="lead" style="margin-bottom:12px">Барселона, на неделю, билеты уже куплены. Расскажи:</p>
+    <ul class="must">
+      <li>во сколько вылет и когда ты регистрируешься</li>
+      <li>как ты добираешься до аэропорта</li>
+      <li>что берёшь в ручную кладь и сдаёшь ли чемодан</li>
+      <li>что собираешься делать в первый день</li>
+      <li>что будешь делать, если рейс задержат: <b>if the flight is delayed, I'll...</b></li>
+      <li>кто встречает тебя в Барселоне</li>
+    </ul>
+    <p class="small">Слова из урока, которые тут нужны: <b>a boarding pass</b>, <b>to check in</b>, <b>hand luggage</b>, <b>a gate</b>, <b>to take off</b>, <b>to land</b>, <b>a delay</b>, <b>baggage claim</b>.</p>
+  </div>
+
+  <div class="tag">после заданий</div>
+  <h2><span class="num">04</span>Текст записи</h2>
+  <p class="lead">Открывать, когда оба письменных задания уже сделаны. Если открыть раньше, это чтение, а не слушание.</p>
+
+  <div class="card">
+    <button class="btn" type="button" id="scriptBtn">Показать текст записи</button>
+    <div class="box" id="scriptBox">
+      <div class="dial" style="margin-top:16px"><div class="who">Tom</div><div class="txt">So, you're flying tomorrow. What time is your flight?</div></div>
+      <div class="dial"><div class="who">Nina</div><div class="txt">It leaves at six fifty in the morning. I'm checking in online tonight.</div></div>
+      <div class="dial"><div class="who">Tom</div><div class="txt">Six fifty? Then you're going to get up at three.</div></div>
+      <div class="dial"><div class="who">Nina</div><div class="txt">I know. I'll sleep on the plane.</div></div>
+      <div class="dial"><div class="who">Tom</div><div class="txt">How are you getting to the airport?</div></div>
+      <div class="dial"><div class="who">Nina</div><div class="txt">My sister is driving me. We agreed on that last week.</div></div>
+      <div class="dial"><div class="who">Tom</div><div class="txt">Are you taking a big suitcase?</div></div>
+      <div class="dial"><div class="who">Nina</div><div class="txt">No, only hand luggage this time. I'm not going to check in a bag, it takes too long at the other end.</div></div>
+      <div class="dial"><div class="who">Tom</div><div class="txt">Good idea. And what about your connecting flight in Vienna?</div></div>
+      <div class="dial"><div class="who">Nina</div><div class="txt">I have two hours there. If the first flight is delayed, I'll miss it.</div></div>
+      <div class="dial"><div class="who">Tom</div><div class="txt">Two hours is fine. Text me when you land.</div></div>
+      <div class="dial"><div class="who">Nina</div><div class="txt">I will. I'm meeting Anna at the baggage claim, so don't worry about me.</div></div>
+    </div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 01, восемь номеров с true или false, и задание 02, пять ответов.</p>
+    <p><b>Голосовым</b> - задание 03, одно сообщение на две части.</p>
+    <p class="small">Текст записи в 04 открываешь после того, как написала true или false и ответы на вопросы.</p>
+  </div>
+
+  <div class="foot">Домашка к уроку 2 &middot; аэропорт и будущее время
+    <span class="ver">обновлено 29.11.2026</span></div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("scriptBtn"), box = document.getElementById("scriptBox");
+  if(btn && box){
+    btn.addEventListener("click", function(){
+      var open = box.classList.toggle("open");
+      btn.textContent = open ? "Скрыть текст записи" : "Показать текст записи";
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
