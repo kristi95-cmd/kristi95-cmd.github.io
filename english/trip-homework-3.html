@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка после урока 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; margin:32px 0 0}
+  .tag.ls{background:#f4f0ea; color:#6b5435}
+  .tag.sp{background:#e9f3ec; color:#2f6b45}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .pl{width:100%; margin:4px 0 2px}
+  .steps{counter-reset:s; margin:6px 0 0}
+  .steps div{position:relative; padding:9px 0 9px 34px; font-size:16px; border-bottom:1px solid var(--line)}
+  .steps div:last-child{border-bottom:none}
+  .steps div::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:9px;
+    width:23px; height:23px; border-radius:50%; background:var(--tile-2); color:var(--deep);
+    font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+
+  .ru{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .ru:last-child{border-bottom:none}
+  .ru .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .ru .t{flex:1; font-size:17px}
+
+  .voc{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+  .voc .vi{background:var(--tile); border-radius:10px; padding:9px 13px; font-size:16px; font-weight:700}
+  .voc .vi span{display:block; font-weight:500; color:var(--soft); font-size:14px; margin-top:2px}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:12px 16px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; margin-top:12px}
+  .ans.show{display:block}
+  .tx div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .tx div:last-child{border-bottom:none}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; font-size:12px; margin-top:4px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .scr .t{font-size:17px}
+  }
+  @media print{
+    body{background:#fff}
+    .card{box-shadow:none; border:1px solid var(--line)}
+    .scr,.ru,.note,.hw,.form{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    .rev{display:none}
+    .ans{display:block !important}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Домашка &middot; после урока 3</div>
+    <h1>Слушаем рассказ<em>и говорим вслух</em></h1>
+    <p>Два задания, и оба голосовыми. Писать на этот раз ничего не нужно.</p>
+  </div>
+
+  <div class="note">Новой грамматики нет: тот же <b>to be</b>, утверждение и отрицание. Проверяй себя тем же способом, что на занятии: в каждой фразе должно стоять <b>am</b>, <b>is</b> или <b>are</b>.</div>
+
+  <div class="tag ls">аудирование</div>
+  <h2><span class="num">01</span>Том рассказывает про себя и про семью</h2>
+  <p class="lead">Запись чуть больше минуты, говорит один человек, медленно. С первого раза расслышать всё не получится, так и должно быть.</p>
+
+  <div class="card">
+    <audio class="pl" controls preload="none" src="trip-tom.mp3?v=1"></audio>
+    <div class="steps">
+      <div>Послушай целиком, ничего не останавливая. Просто поймай, про кого он говорит.</div>
+      <div>Послушай второй раз и останавливай там, где не разобрала. Можно слушать сколько нужно.</div>
+      <div>Переходи к заданию 02 и отвечай на вопросы.</div>
+      <div>Текст рассказа лежит в самом низу, под кнопкой. Открывай его только после того, как записала ответы.</div>
+    </div>
+
+    <h3>Слова, которые встретятся</h3>
+    <div class="voc">
+      <div class="vi">wife<span>жена</span></div>
+      <div class="vi">family<span>семья</span></div>
+      <div class="vi">in Moscow<span>в Москве</span></div>
+      <div class="vi">in Italy<span>в Италии</span></div>
+      <div class="vi">Germany<span>Германия</span></div>
+    </div>
+    <p class="lead" style="margin-top:12px">Остальное всё знакомое. <b>Beautiful</b> это красивый, <b>happy</b> счастливый, <b>together</b> вместе - они были в прошлой домашке.</p>
+  </div>
+
+  <div class="tag sp">голосовым</div>
+  <h2><span class="num">02</span>Ответь на вопросы по записи</h2>
+  <p class="lead">Отвечай целым предложением, не одним словом. Семь вопросов, все подряд одним голосовым.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">Where is Pablo?<span class="ex">He is at home.</span></div>
+    <div class="form">How old is Nick?<span class="ex">He is twenty-one.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">How old is Tom?</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Where is Tom from?</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Who is Anna?</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Where is Anna from?</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">How old is Luca?</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Where are Elena and Paolo?</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Where is Max now?</div></div>
+  </div>
+
+  <div class="tag sp">голосовым</div>
+  <h2><span class="num">03</span>Переведи вслух на английский</h2>
+  <p class="lead">Десять предложений. Сначала прочитай всё предложение до конца, потом говори: так глагол не потеряется. Одним голосовым, по порядку.</p>
+
+  <div class="card">
+    <div class="ru"><div class="n">1</div><div class="t">Привет, меня зовут Катя, и я не из Италии, я из России.</div></div>
+    <div class="ru"><div class="n">2</div><div class="t">Это моя дочь. Моей дочери восемь, и она сейчас дома.</div></div>
+    <div class="ru"><div class="n">3</div><div class="t">Мой сын не дома, он на работе.</div></div>
+    <div class="ru"><div class="n">4</div><div class="t">Моему мужу тридцать девять, а мне тридцать два.</div></div>
+    <div class="ru"><div class="n">5</div><div class="t">Моя мама и мой папа не здесь, они в Италии.</div></div>
+    <div class="ru"><div class="n">6</div><div class="t">Мы в Москве вместе, и мы здесь счастливы.</div></div>
+    <div class="ru"><div class="n">7</div><div class="t">Моей сестре пятнадцать, а моему брату пятьдесят, и они не на работе.</div></div>
+    <div class="ru"><div class="n">8</div><div class="t">Это мой друг. Он из Германии, и он сейчас не в Москве.</div></div>
+    <div class="ru"><div class="n">9</div><div class="t">Моему соседу шестьдесят семь, он не мой друг, он мой начальник.</div></div>
+    <div class="ru"><div class="n">10</div><div class="t">Москва красивая, и мои друзья здесь.</div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Голосовое первое</b> - ответы на семь вопросов из задания 02.</p>
+    <p><b>Голосовое второе</b> - десять предложений из задания 03.</p>
+    <p>Задание 01 это слушание, присылать по нему нечего.</p>
+  </div>
+
+  <h2><span class="num">04</span>Текст рассказа</h2>
+  <p class="lead">Открывай после того, как записала оба голосовых. Потом послушай запись ещё раз с текстом перед глазами.</p>
+
+  <div class="card">
+    <button class="rev" type="button" id="tr">Показать текст рассказа</button>
+    <div class="ans tx" id="trans">
+      <div>Hello. My name is Tom.</div>
+      <div>I am thirty-four, and I am from Italy.</div>
+      <div>Now I am in Moscow.</div>
+      <div>This is my wife. My wife is Anna.</div>
+      <div>She is thirty-one, and she is from Russia.</div>
+      <div>She isn't from Moscow. She is from Sochi.</div>
+      <div>We are in Moscow together, and we are happy here.</div>
+      <div>Moscow is beautiful.</div>
+      <div>This is my son. My son is Luca.</div>
+      <div>He is twelve. He is at home now.</div>
+      <div>My daughter is eight. My daughter is Sofia.</div>
+      <div>She is at home too. They are together.</div>
+      <div>My mum is Elena, and my dad is Paolo.</div>
+      <div>They aren't here. They are in Italy.</div>
+      <div>My mum is sixty-two, and my dad is seventy.</div>
+      <div>This is my friend Max. He is from Germany.</div>
+      <div>He is forty-five.</div>
+      <div>He isn't in Moscow now. He is in Berlin.</div>
+      <div>He is my friend, and he is my boss too.</div>
+      <div>I am happy. My family is here.</div>
+    </div>
+  </div>
+
+  <div class="foot">English for travel and life &middot; домашка после урока 3<span class="ver">обновлено 30.11.2026</span></div>
+
+</div>
+
+<script>
+document.getElementById("tr").addEventListener("click", function(){
+  var box = document.getElementById("trans");
+  var on = box.classList.toggle("show");
+  this.textContent = on ? "Спрятать текст рассказа" : "Показать текст рассказа";
+});
+</script>
+</body>
+</html>
