@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 3. Глагол, который нельзя пропустить</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 14px; margin:0 2px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.screen-only{display:none !important}
+    .rev{background:var(--tile) !important; color:var(--deep) !important; width:auto}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* ---------- таблицы ---------- */
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent); padding:0 12px 9px 0; border-bottom:2px solid var(--line); white-space:nowrap}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800}
+  .tbl .v{font-weight:800; color:var(--deep); white-space:nowrap}
+  .tbl .r{color:var(--soft); font-size:15px}
+  .tbl .ex{color:var(--mute); font-size:15px}
+  .tbl .no{color:var(--mute); font-size:14px; font-style:italic}
+  @media (max-width:540px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .r, .tbl .ex{font-size:13px}
+    .tbl .v{white-space:normal}
+    .opts{gap:6px}
+    .opt{font-size:15px; padding:9px 11px}
+  }
+
+  /* ---------- числа ---------- */
+  .numgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:0 16px; margin:4px 0}
+  .ni{display:flex; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--line)}
+  .ni b{min-width:28px; color:var(--accent); font-weight:800; font-size:15px}
+  .ni span{font-weight:700; font-size:16px}
+  .ni i{font-style:normal; color:var(--mute); font-size:13px; margin-left:auto}
+  .n2, .q .line .n{margin-right:10px}
+  .foot .ver{display:block; font-size:12px; margin-top:4px}
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  /* ---------- игра ---------- */
+  .game{margin:14px 0}
+  .gtop{display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap}
+  .gscore{font-size:13px; font-weight:800; color:var(--deep); background:var(--tile-2);
+    padding:6px 12px; border-radius:999px; white-space:nowrap}
+  .gstreak{font-size:13px; font-weight:800; color:var(--ok); background:var(--ok-bg);
+    padding:6px 12px; border-radius:999px; white-space:nowrap}
+  .gstreak.cold{color:var(--mute); background:var(--tile)}
+  .gprog{flex:1; min-width:90px; height:8px; background:var(--line); border-radius:999px; overflow:hidden}
+  .gprog i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+
+  .gcard{background:var(--paper); border-radius:14px; padding:20px 18px;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .gru{color:var(--soft); font-size:15px; margin-bottom:8px}
+  .gsent{font-size:23px; font-weight:800; line-height:1.45; margin-bottom:16px; letter-spacing:-.01em}
+  .gsent .gap{display:inline-block; min-width:74px; text-align:center; color:var(--accent);
+    border-bottom:3px dotted var(--accent); margin:0 3px}
+  .gsent.done{color:var(--ok)}
+  .gsent.done .gap{border-bottom-color:transparent; color:var(--ok)}
+  .gsent.bad{animation:gshake .4s}
+  @keyframes gshake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(7px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(4px)}
+  }
+  .gopts{display:flex; gap:8px; flex-wrap:wrap}
+  .gopt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:18px;
+    font-weight:800; padding:12px 20px; border-radius:12px; cursor:pointer; color:var(--ink)}
+  .gopt.none{font-size:15px; color:var(--mute); font-weight:700}
+  .gopt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .gopt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .gfb{font-size:15px; font-weight:700; margin-top:12px; min-height:22px}
+  .gfb.y{color:var(--ok)}
+  .gfb.n{color:var(--no)}
+  .gnext{border:none; background:var(--accent); color:#fff; font-family:inherit; font-size:15px;
+    font-weight:800; padding:11px 22px; border-radius:999px; cursor:pointer; margin-top:14px; display:none}
+  .gnext.show{display:inline-block}
+
+  .gend{text-align:center; padding:12px 4px}
+  .gend .big{font-size:40px; font-weight:800; color:var(--accent); line-height:1.1}
+  .gend .sub{color:var(--soft); font-size:16px; margin-top:8px}
+  .gend .verdict{font-size:17px; font-weight:800; margin-top:14px}
+
+  @media print{
+    .game{display:none !important}
+  }
+
+  .print-note{display:none}
+  @media print{ .print-note{display:block; background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Урок 3 &middot; English for travel and life</div>
+    <h1>Глагол, который нельзя<em>пропустить</em></h1>
+    <p>Сегодня ничего нового. Берём am, is и are и доводим их до автомата: чтобы рука сама ставила глагол в каждую фразу.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>01</span><div>Видеть, где в английской фразе дырка на месте глагола.</div></div>
+    <div class="goal"><span>02</span><div>Ставить <b>am, is, are</b> не думая.</div></div>
+    <div class="goal"><span>03</span><div>Говорить «не» через <b>isn't</b> и <b>aren't</b>, а не через don't.</div></div>
+    <div class="goal"><span>04</span><div>Писать числа словами так, как они пишутся.</div></div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">01</span>В русском глагол прячется, в английском нет</h2>
+  <p class="lead">Вот из-за чего всё: русский разрешает выкинуть глагол, английский - никогда.</p>
+
+  <div class="card">
+    <p>Скажи по-русски: <b>«мой брат дома»</b>. Глагола нет, и фраза звучит нормально. По-русски мы говорим «есть» только в редких случаях: «у меня есть брат». В обычном предложении он выпадает, и мы к этому так привыкли, что перестали его замечать.</p>
+    <p>В английском наоборот: <b>глагол обязателен всегда</b>. Без него это не предложение, а набор слов. Англичанин услышит <b>My brother at home</b> примерно как мы слышим «мой брат дома быть». Понятно, но собрано неправильно.</p>
+
+    <div class="wrong-right">
+      <div class="wr n">My brother at home<small>слова есть, предложения нет</small></div>
+      <div class="wr y">My brother is at home<small>вот теперь фраза собралась</small></div>
+    </div>
+
+    <h3>Три формы, больше нет</h3>
+    <table class="tbl">
+      <tr><th>кто</th><th>форма</th><th>пример</th></tr>
+      <tr><td class="k">I</td><td class="v">am</td><td class="ex">I am at work.</td></tr>
+      <tr><td class="k">You, we, they</td><td class="v">are</td><td class="ex">We are from Moscow.</td></tr>
+      <tr><td class="k">He, she, it</td><td class="v">is</td><td class="ex">He is my boss.</td></tr>
+      <tr><td class="k">один человек или одна вещь</td><td class="v">is</td><td class="ex">My sister is fifteen.</td></tr>
+      <tr><td class="k">несколько людей или вещей</td><td class="v">are</td><td class="ex">My friends are here.</td></tr>
+    </table>
+
+    <h3>Проверка, которая занимает секунду</h3>
+    <p>Сказала фразу - найди в ней <b>am</b>, <b>is</b> или <b>are</b>. Нет ни одного? Значит фразы тоже нет, возвращайся и вставляй.</p>
+    <div class="form">кто <span class="plus">+</span> am / is / are <span class="plus">+</span> всё остальное<span class="ex">My daughter is eight. &middot; We are here together. &middot; I am thirty-two.</span></div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">02</span>Где глагол теряется чаще всего</h2>
+  <p class="lead">Четыре места, в которых он выпадает почти у всех. Посмотри на них внимательно, дальше будем ловить их в игре.</p>
+
+  <div class="card">
+    <h3>Возраст</h3>
+    <p>По-русски возраст - это «кому сколько»: моему сыну двенадцать. В английском человек возрастом <b>является</b>: он <b>есть</b> двенадцать. Поэтому никаких «to my son» и никакого пропуска.</p>
+    <div class="wrong-right">
+      <div class="wr n">To my daughter eight<small>калька с русского «моей дочери»</small></div>
+      <div class="wr y">My daughter is eight<small>дочь есть восемь</small></div>
+    </div>
+
+    <h3>Место: дома, на работе, здесь</h3>
+    <div class="wrong-right">
+      <div class="wr n">Your husband at home<small>глагол пропал</small></div>
+      <div class="wr y">Your husband is at home<small>он есть дома</small></div>
+    </div>
+
+    <h3>Кто кем кому приходится</h3>
+    <div class="wrong-right">
+      <div class="wr n">He my boss<small>то же самое</small></div>
+      <div class="wr y">He is my boss<small>он есть мой начальник</small></div>
+    </div>
+
+    <h3>Отрицание</h3>
+    <p>Самое частое: вместо глагола с <b>not</b> подставляется <b>don't</b>. Про него отдельный разговор в разделе 05, пока просто посмотри.</p>
+    <div class="wrong-right">
+      <div class="wr n">My neighbour don't my friend<small>глагола нет, зато есть чужое don't</small></div>
+      <div class="wr y">My neighbour isn't my friend<small>is плюс not, слитно</small></div>
+    </div>
+
+    <div class="note"><b>Числа, которые слетают на письме.</b> Их пишут не так, как слышат.
+    <table class="tbl">
+      <tr><th>цифра</th><th>как пишется</th><th>на что смотреть</th></tr>
+      <tr><td class="k">12</td><td class="v">twelve</td><td class="r">не two-ten и не twolw</td></tr>
+      <tr><td class="k">13</td><td class="v">thirteen</td><td class="r">одно слово, через thir-</td></tr>
+      <tr><td class="k">15</td><td class="v">fifteen</td><td class="r">одно слово, через fif-</td></tr>
+      <tr><td class="k">30</td><td class="v">thirty</td><td class="r">thir- плюс ty</td></tr>
+      <tr><td class="k">50</td><td class="v">fifty</td><td class="r">fif- плюс ty</td></tr>
+      <tr><td class="k">67</td><td class="v">sixty-seven</td><td class="r">через дефис, двумя словами не пишут</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="tag pr">игра</div>
+  <h2><span class="num">03</span>Почини фразу</h2>
+  <p class="lead">Шестнадцать фраз, в каждой дырка. Ставь глагол и смотри, как фраза оживает. Вариант «ничего не нужно» там не просто так: нажми и увидишь, что будет.</p>
+
+  <div class="game" id="g1"></div>
+  <div class="print-note">Игра работает на странице по ссылке: в распечатке кнопок нет.</div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">04</span>Собери фразу</h2>
+  <p class="lead">Нажимай слова по порядку. Если глагол остался в запасе - фраза не соберётся.</p>
+  <div class="card build" id="ex1"></div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">05</span>«Не» цепляется к глаголу, а не к don't</h2>
+  <p class="lead">Второе место, где всё рассыпается. Разбираем раз и навсегда.</p>
+
+  <div class="card">
+    <p>В английском два разных способа сказать «не», и они не смешиваются.</p>
+    <div class="form">у глагола to be: am / is / are <span class="plus">+</span> not<span class="ex">He is not at work. &middot; We are not from Italy.</span></div>
+    <div class="form">у всех остальных глаголов: don't <span class="plus">+</span> глагол<span class="ex">это будет дальше в программе, пока тебе этот способ не нужен</span></div>
+    <p>Пока ты говоришь только через <b>to be</b>, значит <b>don't</b> тебе не нужен вообще. Ни разу. Если он появился в твоей фразе - почти наверняка там должно стоять <b>isn't</b> или <b>aren't</b>.</p>
+
+    <table class="tbl">
+      <tr><th>кто</th><th>полная форма</th><th>короткая</th></tr>
+      <tr><td class="k">I</td><td class="v">I am not</td><td class="v">I'm not</td></tr>
+      <tr><td class="k">He, she, it</td><td class="v">is not</td><td class="v">isn't</td></tr>
+      <tr><td class="k">You, we, they</td><td class="v">are not</td><td class="v">aren't</td></tr>
+    </table>
+    <div class="note"><b>Исключение одно, и оно про тебя.</b> С <b>I</b> короткого варианта нет: говорят <b>I'm not</b>, и всё. Слова amn't в английском не существует.</div>
+
+    <h3>И ещё: «не» не выносится вперёд</h3>
+    <p>По-русски можно сказать «не дома мой брат» - звучит странновато, но понятно. По-английски фраза начинается с того, о ком речь, и только потом идёт глагол с not.</p>
+    <div class="wrong-right">
+      <div class="wr n">Don't home my brother<small>всё перевёрнуто</small></div>
+      <div class="wr y">My brother isn't at home<small>кто, потом глагол, потом остальное</small></div>
+    </div>
+  </div>
+
+  <div class="tag pr">игра</div>
+  <h2><span class="num">06</span>Скажи «не»</h2>
+  <p class="lead">Десять фраз. Среди вариантов есть don't - проверь на нём себя.</p>
+
+  <div class="game" id="g2"></div>
+  <div class="print-note">Игра работает на странице по ссылке: в распечатке кнопок нет.</div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">07</span>Скажи вслух и проверь</h2>
+  <p class="lead">Сначала говоришь сама, целиком, и только потом открываешь. Это те самые фразы, которые были в домашке.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag wd">итог</div>
+  <h2><span class="num">08</span>Фразы занятия</h2>
+  <p class="lead">Всё, что сегодня отрабатывали, одним списком.</p>
+
+  <div class="card" id="phrasesCard">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">My daughter is eight.</div><div class="ru">моей дочери восемь</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">My son is twelve.</div><div class="ru">моему сыну двенадцать</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">My sister is fifteen.</div><div class="ru">моей сестре пятнадцать</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">Your husband is at work.</div><div class="ru">твой муж на работе</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">My friends are here.</div><div class="ru">мои друзья здесь</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">We are at home together.</div><div class="ru">мы дома вместе</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">My brother isn't at home.</div><div class="ru">моего брата нет дома</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">I'm not at work.</div><div class="ru">меня нет на работе</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">We aren't from Italy.</div><div class="ru">мы не из Италии</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">My neighbour isn't my friend.</div><div class="ru">мой сосед не мой друг</div></div></div>
+    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">He is my boss.</div><div class="ru">он мой начальник</div></div></div>
+    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">She isn't in Russia.</div><div class="ru">её нет в России</div></div></div>
+    <div class="bar">
+      <button class="btn" id="hideRu" type="button">Спрятать перевод</button>
+    </div>
+  </div>
+
+  <div class="foot">English for travel and life &middot; урок 3<span class="ver">обновлено 30.11.2026</span></div>
+
+</div>
+
+<script>
+
+function onClick(id, fn){ var el = document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+
+function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.innerHTML = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+function revealBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var w = document.createElement("div"); w.className = "pair";
+      var b = document.createElement("button"); b.className = "rev"; b.type = "button";
+      b.textContent = p.ru;
+      var a = document.createElement("div"); a.className = "ans";
+      a.innerHTML = p.en;
+      b.addEventListener("click", function(){ a.classList.toggle("show"); });
+      w.appendChild(b); w.appendChild(a);
+      host.appendChild(w);
+    });
+  }
+
+
+/* ---------- движок игры ---------- */
+function game(id, cfg){
+  var host = document.getElementById(id);
+  if(!host) return;
+
+  function shuffle(a){
+    var b = a.slice();
+    for(var k = b.length - 1; k > 0; k--){
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = b[k]; b[k] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+
+  var items, idx, score, streak, best, answered;
+
+  host.innerHTML =
+    '<div class="gtop">' +
+      '<div class="gscore"></div>' +
+      '<div class="gstreak cold"></div>' +
+      '<div class="gprog"><i></i></div>' +
+    '</div>' +
+    '<div class="gcard">' +
+      '<div class="gru"></div>' +
+      '<div class="gsent"></div>' +
+      '<div class="gopts"></div>' +
+      '<div class="gfb"></div>' +
+      '<button class="gnext" type="button">Дальше</button>' +
+    '</div>';
+
+  var elScore  = host.querySelector(".gscore");
+  var elStreak = host.querySelector(".gstreak");
+  var elProg   = host.querySelector(".gprog i");
+  var elCard   = host.querySelector(".gcard");
+  var elRu     = host.querySelector(".gru");
+  var elSent   = host.querySelector(".gsent");
+  var elOpts   = host.querySelector(".gopts");
+  var elFb     = host.querySelector(".gfb");
+  var elNext   = host.querySelector(".gnext");
+
+  elNext.addEventListener("click", function(){ idx++; draw(); });
+
+  function head(){
+    elScore.textContent = "очки: " + score + " из " + items.length;
+    elStreak.textContent = streak > 1 ? ("серия " + streak + " подряд") : "серия 0";
+    elStreak.className = "gstreak" + (streak > 1 ? "" : " cold");
+    elProg.style.width = Math.round(idx / items.length * 100) + "%";
+  }
+
+  function sentence(it, filled){
+    var gap = filled ? filled : "&nbsp;";
+    return it.before + '<span class="gap">' + gap + '</span>' + it.after;
+  }
+
+  function finish(){
+    elProg.style.width = "100%";
+    elScore.textContent = "очки: " + score + " из " + items.length;
+    elStreak.textContent = "лучшая серия " + best;
+    elStreak.className = "gstreak" + (best > 1 ? "" : " cold");
+    var verdict;
+    if(score === items.length) verdict = "Ни одной ошибки. Глагол на месте везде.";
+    else if(score >= items.length - 2) verdict = "Почти чисто. Пройди ещё раз, чтобы закрепить.";
+    else if(score >= items.length / 2) verdict = "Уже лучше. Жми «Ещё раз», порядок фраз поменяется.";
+    else verdict = "Пройди ещё раз, не торопясь: сначала найди в фразе дырку, потом жми.";
+    elCard.innerHTML =
+      '<div class="gend">' +
+        '<div class="big">' + score + " / " + items.length + '</div>' +
+        '<div class="sub">лучшая серия подряд: ' + best + '</div>' +
+        '<div class="verdict">' + verdict + '</div>' +
+        '<button class="gnext show" type="button">Ещё раз</button>' +
+      '</div>';
+    elCard.querySelector(".gnext").addEventListener("click", start);
+  }
+
+  function draw(){
+    if(idx >= items.length){ finish(); return; }
+    var it = items[idx];
+    answered = false;
+    head();
+    elRu.textContent = it.ru;
+    elSent.className = "gsent";
+    elSent.innerHTML = sentence(it, null);
+    elFb.className = "gfb";
+    elFb.textContent = "";
+    elNext.className = "gnext";
+    elOpts.innerHTML = "";
+
+    it.opts.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gopt" + (o.none ? " none" : "");
+      b.textContent = o.t;
+      b.addEventListener("click", function(){
+        if(answered) return;
+        if(i === it.ok){
+          answered = true;
+          score++; streak++;
+          if(streak > best) best = streak;
+          b.className = "gopt right";
+          elSent.className = "gsent done";
+          elSent.innerHTML = sentence(it, it.opts[it.ok].t);
+          elFb.className = "gfb y";
+          elFb.textContent = it.why;
+          elNext.className = "gnext show";
+          elNext.textContent = idx === items.length - 1 ? "Посмотреть результат" : "Дальше";
+          head();
+        } else {
+          streak = 0;
+          b.className = "gopt wrong";
+          b.disabled = true;
+          elSent.className = "gsent bad";
+          setTimeout(function(){ elSent.className = "gsent"; }, 420);
+          elFb.className = "gfb n";
+          elFb.textContent = o.no || it.no || "Не то, попробуй другой.";
+          head();
+        }
+      });
+      elOpts.appendChild(b);
+    });
+  }
+
+  function start(){
+    items = cfg.shuffle === false ? cfg.items.slice() : shuffle(cfg.items);
+    idx = 0; score = 0; streak = 0; best = 0;
+    elCard.innerHTML =
+      '<div class="gru"></div>' +
+      '<div class="gsent"></div>' +
+      '<div class="gopts"></div>' +
+      '<div class="gfb"></div>' +
+      '<button class="gnext" type="button">Дальше</button>';
+    elRu   = elCard.querySelector(".gru");
+    elSent = elCard.querySelector(".gsent");
+    elOpts = elCard.querySelector(".gopts");
+    elFb   = elCard.querySelector(".gfb");
+    elNext = elCard.querySelector(".gnext");
+    elNext.addEventListener("click", function(){ idx++; draw(); });
+    draw();
+  }
+
+  start();
+}
+
+var V = [{t:"am"},{t:"is"},{t:"are"},{t:"ничего не нужно", none:true, no:"Так не бывает. Без am, is или are английской фразы нет вообще."}];
+
+game("g1", {items:[
+  {ru:"мой брат дома", before:"My brother ", after:" at home.", opts:V, ok:1, why:"Верно. Брат один, значит is."},
+  {ru:"моей дочери восемь", before:"My daughter ", after:" eight.", opts:V, ok:1, why:"Верно. Возраст идёт через глагол: она есть восемь."},
+  {ru:"твой муж на работе", before:"Your husband ", after:" at work.", opts:V, ok:1, why:"Верно, один человек - is."},
+  {ru:"мне тридцать два", before:"I ", after:" thirty-two.", opts:V, ok:0, why:"Верно. am живёт только с I."},
+  {ru:"мои сёстры здесь", before:"My sisters ", after:" here.", opts:V, ok:2, why:"Верно. Сестёр несколько, значит are."},
+  {ru:"мы из Москвы", before:"We ", after:" from Moscow.", opts:V, ok:2, why:"Верно. We идёт с are."},
+  {ru:"моему сыну двенадцать", before:"My son ", after:" twelve.", opts:V, ok:1, why:"Верно. Сын один - is."},
+  {ru:"ты моя подруга", before:"You ", after:" my friend.", opts:V, ok:2, why:"Верно. С you всегда are."},
+  {ru:"моему соседу шестьдесят семь", before:"My neighbour ", after:" sixty-seven.", opts:V, ok:1, why:"Верно. Один человек - is."},
+  {ru:"они дома вместе", before:"They ", after:" at home together.", opts:V, ok:2, why:"Верно. They идёт с are."},
+  {ru:"это Москва", before:"It ", after:" Moscow.", opts:V, ok:1, why:"Верно, it это is."},
+  {ru:"моей подруге девяносто один", before:"My friend ", after:" ninety-one.", opts:V, ok:1, why:"Верно. Подруга одна - is."},
+  {ru:"мама и папа здесь", before:"My mum and my dad ", after:" here.", opts:V, ok:2, why:"Верно. Их двое, значит are."},
+  {ru:"он мой начальник", before:"He ", after:" my boss.", opts:V, ok:1, why:"Верно. He это is."},
+  {ru:"я сейчас на работе", before:"I ", after:" at work now.", opts:V, ok:0, why:"Верно. С I только am."},
+  {ru:"моей сестре пятнадцать", before:"My sister ", after:" fifteen.", opts:V, ok:1, why:"Верно. Сестра одна - is."}
+]});
+
+var N = [
+  {t:"isn't"},
+  {t:"aren't"},
+  {t:"'m not"},
+  {t:"don't", no:"Нет. don't ставят к другим глаголам, а у to be своё отрицание: am, is или are плюс not."}
+];
+
+game("g2", {items:[
+  {ru:"моего брата нет дома", before:"My brother ", after:" at home.", opts:N, ok:0, why:"Верно. is плюс not это isn't."},
+  {ru:"меня нет на работе", before:"I ", after:" at work.", opts:N, ok:2, why:"Верно. С I только I'm not, короткого варианта нет."},
+  {ru:"мы не из Италии", before:"We ", after:" from Italy.", opts:N, ok:1, why:"Верно. are плюс not это aren't."},
+  {ru:"её здесь нет", before:"She ", after:" here.", opts:N, ok:0, why:"Верно, she это isn't."},
+  {ru:"моих друзей нет дома", before:"My friends ", after:" at home.", opts:N, ok:1, why:"Верно. Друзей несколько, значит aren't."},
+  {ru:"он не мой начальник", before:"He ", after:" my boss.", opts:N, ok:0, why:"Верно, he это isn't."},
+  {ru:"это не Москва", before:"It ", after:" Moscow.", opts:N, ok:0, why:"Верно, it это isn't."},
+  {ru:"они не вместе", before:"They ", after:" together.", opts:N, ok:1, why:"Верно. They идёт с aren't."},
+  {ru:"меня нет дома", before:"I ", after:" at home.", opts:N, ok:2, why:"Верно. I'm not, и никак иначе."},
+  {ru:"моей сестре не пятьдесят", before:"My sister ", after:" fifty.", opts:N, ok:0, why:"Верно. Сестра одна, значит isn't."}
+]});
+
+buildBlock("ex1", [
+  {words:["is","My","twelve","son"], ok:"My son is twelve", ru:"моему сыну двенадцать"},
+  {words:["eight","daughter","My","is"], ok:"My daughter is eight", ru:"моей дочери восемь"},
+  {words:["at","isn't","My","home","brother"], ok:"My brother isn't at home", ru:"моего брата нет дома"},
+  {words:["from","are","We","Moscow"], ok:"We are from Moscow", ru:"мы из Москвы"},
+  {words:["husband","work","Your","at","is"], ok:"Your husband is at work", ru:"твой муж на работе"},
+  {words:["fifteen","sister","is","My"], ok:"My sister is fifteen", ru:"моей сестре пятнадцать"},
+  {words:["not","I","at","am","work"], ok:"I am not at work", ru:"меня нет на работе"},
+  {words:["together","home","They","at","are"], ok:"They are at home together", ru:"они дома вместе"}
+]);
+
+revealBlock("ex2", [
+  {ru:"моей дочери восемь, а моему сыну двенадцать", en:"My daughter is eight, and my son is twelve."},
+  {ru:"мой брат не дома, он на работе", en:"My brother isn't at home, he is at work."},
+  {ru:"моей сестре пятнадцать, а моему брату пятьдесят", en:"My sister is fifteen, and my brother is fifty."},
+  {ru:"твой муж дома, а твои друзья здесь", en:"Your husband is at home, and your friends are here."},
+  {ru:"мамы и папы здесь нет, они дома вместе", en:"My mum and my dad aren't here, they are at home together."},
+  {ru:"мой сосед не мой друг, он мой начальник", en:"My neighbour isn't my friend, he is my boss."},
+  {ru:"мне шестьдесят, а моему мужу семьдесят", en:"I am sixty, and my husband is seventy."},
+  {ru:"моему сыну тринадцать, а моему мужу тридцать", en:"My son is thirteen, and my husband is thirty."},
+  {ru:"она моя подруга, ей сорок пять", en:"She is my friend, and she is forty-five."},
+  {ru:"её нет в России", en:"She isn't in Russia."}
+]);
+
+onClick("hideRu", function(){
+  var card = document.getElementById("phrasesCard");
+  var on = card.classList.toggle("hidden-ru");
+  this.classList.toggle("on", on);
+  this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+});
+
+</script>
+</body>
+</html>
