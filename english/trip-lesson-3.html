@@ -552,7 +552,7 @@ function game(id, cfg){
     return b;
   }
 
-  var items, idx, score, streak, best, answered;
+  var items, idx, score, streak, best, answered, missed;
 
   host.innerHTML =
     '<div class="gtop">' +
@@ -598,10 +598,11 @@ function game(id, cfg){
     elStreak.textContent = "лучшая серия " + best;
     elStreak.className = "gstreak" + (best > 1 ? "" : " cold");
     var verdict;
-    if(score === items.length) verdict = "Ни одной ошибки. Глагол на месте везде.";
+    if(score === items.length) verdict = cfg.win || "Ни одной ошибки, всё с первого раза.";
     else if(score >= items.length - 2) verdict = "Почти чисто. Пройди ещё раз, чтобы закрепить.";
     else if(score >= items.length / 2) verdict = "Уже лучше. Жми «Ещё раз», порядок фраз поменяется.";
     else verdict = "Пройди ещё раз, не торопясь: сначала найди в фразе дырку, потом жми.";
+    if(score < items.length) verdict += " Очко даётся только за ответ с первой попытки.";
     elCard.innerHTML =
       '<div class="gend">' +
         '<div class="big">' + score + " / " + items.length + '</div>' +
@@ -616,6 +617,7 @@ function game(id, cfg){
     if(idx >= items.length){ finish(); return; }
     var it = items[idx];
     answered = false;
+    missed = false;
     head();
     elRu.textContent = it.ru;
     elSent.className = "gsent";
@@ -634,8 +636,7 @@ function game(id, cfg){
         if(answered) return;
         if(i === it.ok){
           answered = true;
-          score++; streak++;
-          if(streak > best) best = streak;
+          if(!missed){ score++; streak++; if(streak > best) best = streak; }
           b.className = "gopt right";
           elSent.className = "gsent done";
           elSent.innerHTML = sentence(it, it.opts[it.ok].t);
@@ -645,7 +646,7 @@ function game(id, cfg){
           elNext.textContent = idx === items.length - 1 ? "Посмотреть результат" : "Дальше";
           head();
         } else {
-          streak = 0;
+          streak = 0; missed = true;
           b.className = "gopt wrong";
           b.disabled = true;
           elSent.className = "gsent bad";
@@ -682,7 +683,7 @@ function game(id, cfg){
 
 var V = [{t:"am"},{t:"is"},{t:"are"},{t:"ничего не нужно", none:true, no:"Так не бывает. Без am, is или are английской фразы нет вообще."}];
 
-game("g1", {items:[
+game("g1", {win:"Ни одного пропуска. Глагол встал везде с первой попытки.", items:[
   {ru:"мой брат дома", before:"My brother ", after:" at home.", opts:V, ok:1, why:"Верно. Брат один, значит is."},
   {ru:"моей дочери восемь", before:"My daughter ", after:" eight.", opts:V, ok:1, why:"Верно. Возраст идёт через глагол: она есть восемь."},
   {ru:"твой муж на работе", before:"Your husband ", after:" at work.", opts:V, ok:1, why:"Верно, один человек - is."},
@@ -708,7 +709,7 @@ var N = [
   {t:"don't", no:"Нет. don't ставят к другим глаголам, а у to be своё отрицание: am, is или are плюс not."}
 ];
 
-game("g2", {items:[
+game("g2", {win:"Чисто. Ни одного don't.", items:[
   {ru:"моего брата нет дома", before:"My brother ", after:" at home.", opts:N, ok:0, why:"Верно. is плюс not это isn't."},
   {ru:"меня нет на работе", before:"I ", after:" at work.", opts:N, ok:2, why:"Верно. С I только I'm not, короткого варианта нет."},
   {ru:"мы не из Италии", before:"We ", after:" from Italy.", opts:N, ok:1, why:"Верно. are плюс not это aren't."},
