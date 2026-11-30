@@ -413,13 +413,20 @@
   <div class="game" id="g2"></div>
   <div class="print-note">Игра работает на странице по ссылке: в распечатке кнопок нет.</div>
 
+  <div class="tag pr">игра</div>
+  <h2><span class="num">07</span>Так можно или так нельзя</h2>
+  <p class="lead">Двенадцать фраз. Смотри, собралась фраза или в ней дырка. Где нельзя - после ответа увидишь, как должно быть.</p>
+
+  <div class="game" id="g3"></div>
+  <div class="print-note">Игра работает на странице по ссылке: в распечатке кнопок нет.</div>
+
   <div class="tag pr">практика</div>
-  <h2><span class="num">07</span>Скажи вслух и проверь</h2>
+  <h2><span class="num">08</span>Скажи вслух и проверь</h2>
   <p class="lead">Сначала говоришь сама, целиком, и только потом открываешь. Это те самые фразы, которые были в домашке.</p>
   <div class="card" id="ex2"></div>
 
   <div class="tag wd">итог</div>
-  <h2><span class="num">08</span>Фразы занятия</h2>
+  <h2><span class="num">09</span>Фразы занятия</h2>
   <p class="lead">Всё, что сегодня отрабатывали, одним списком.</p>
 
   <div class="card" id="phrasesCard">
@@ -588,6 +595,7 @@ function game(id, cfg){
   }
 
   function sentence(it, filled){
+    if(it.full) return filled && it.fix ? it.fix : it.full;
     var gap = filled ? filled : "&nbsp;";
     return it.before + '<span class="gap">' + gap + '</span>' + it.after;
   }
@@ -639,7 +647,7 @@ function game(id, cfg){
           if(!missed){ score++; streak++; if(streak > best) best = streak; }
           b.className = "gopt right";
           elSent.className = "gsent done";
-          elSent.innerHTML = sentence(it, it.opts[it.ok].t);
+          elSent.innerHTML = sentence(it, it.opts[it.ok].t || "ok");
           elFb.className = "gfb y";
           elFb.textContent = it.why;
           elNext.className = "gnext show";
@@ -720,6 +728,24 @@ game("g2", {win:"Чисто. Ни одного don't.", items:[
   {ru:"они не вместе", before:"They ", after:" together.", opts:N, ok:1, why:"Верно. They идёт с aren't."},
   {ru:"меня нет дома", before:"I ", after:" at home.", opts:N, ok:2, why:"Верно. I'm not, и никак иначе."},
   {ru:"моей сестре не пятьдесят", before:"My sister ", after:" fifty.", opts:N, ok:0, why:"Верно. Сестра одна, значит isn't."}
+]});
+
+
+var YN = [{t:"так можно"},{t:"так нельзя"}];
+
+game("g3", {win:"Чисто. Дырку в фразе теперь видно сразу.", items:[
+  {ru:"мой брат дома", full:"My brother at home.", fix:"My brother <b>is</b> at home.", opts:YN, ok:1, why:"Верно, глагол пропал. Надо: My brother is at home."},
+  {ru:"моей сестре пятнадцать", full:"My sister is fifteen.", opts:YN, ok:0, why:"Верно, глагол на месте."},
+  {ru:"моему сыну двенадцать", full:"To my son twelve.", fix:"My son <b>is</b> twelve.", opts:YN, ok:1, why:"Верно. «Моему сыну» по-английски не бывает: My son is twelve."},
+  {ru:"мы из Москвы", full:"We are from Moscow.", opts:YN, ok:0, why:"Верно, are на месте."},
+  {ru:"мои друзья здесь", full:"My friends here.", fix:"My friends <b>are</b> here.", opts:YN, ok:1, why:"Верно. Друзей несколько: My friends are here."},
+  {ru:"она не моя подруга", full:"She don't my friend.", fix:"She <b>isn't</b> my friend.", opts:YN, ok:1, why:"Верно. don't тут чужой, нужен isn't."},
+  {ru:"меня нет на работе", full:"I am not at work.", opts:YN, ok:0, why:"Верно. am плюс not, всё правильно."},
+  {ru:"твой муж на работе", full:"Your husband at work.", fix:"Your husband <b>is</b> at work.", opts:YN, ok:1, why:"Верно, без is фразы нет."},
+  {ru:"они дома вместе", full:"They are at home together.", opts:YN, ok:0, why:"Верно, are на месте."},
+  {ru:"ему шестьдесят семь", full:"He sixty-seven years old.", fix:"He <b>is</b> sixty-seven years old.", opts:YN, ok:1, why:"Верно. Возраст тоже идёт через глагол."},
+  {ru:"мамы здесь нет", full:"My mum isn't here.", opts:YN, ok:0, why:"Верно, isn't на месте."},
+  {ru:"моего брата нет дома", full:"Don't home my brother.", fix:"My brother <b>isn't</b> at home.", opts:YN, ok:1, why:"Верно. Фраза начинается с того, о ком речь: My brother isn't at home."}
 ]});
 
 buildBlock("ex1", [
