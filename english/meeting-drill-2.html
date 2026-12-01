@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Барабан. Верно или нет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .pool{display:flex; gap:7px; flex-wrap:wrap; margin-top:4px}
+  .tok{border:1.5px solid var(--line); background:var(--tile); font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; color:var(--ink)}
+
+  .say{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
+  .say:last-child{border-bottom:none}
+  .say i{font-style:normal; font-size:13px; font-weight:800; color:var(--mute); min-width:22px; padding-top:3px}
+  .say div{font-size:18px; font-weight:600}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .steps{margin:0; padding-left:7mm; font-size:17px}
+  .steps li{margin:0 0 10px; padding-left:4px}
+  .steps li::marker{color:var(--accent); font-weight:800}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+  }
+
+  .player{margin:0 0 4px}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+  .aq{padding:16px 0; border-bottom:1px solid var(--line)}
+  .aq:last-child{border-bottom:none}
+  .aq .w{font-size:20px; font-weight:800}
+  .aq .w span{font-size:14px; font-weight:600; color:var(--mute); margin-left:8px}
+  .aq .player{margin:8px 0 10px}
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .form .plus{color:var(--accent); margin:0 10px}
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .scr .t .ru{display:block; font-weight:500; color:var(--soft); font-size:14px; letter-spacing:0; margin-top:2px}
+  .qlist{counter-reset:qn; list-style:none; margin:0; padding:0}
+  .qlist li{counter-increment:qn; position:relative; padding:11px 0 11px 34px; font-size:18px;
+    font-weight:700; border-bottom:1px solid var(--line)}
+  .qlist li:last-child{border-bottom:none}
+  .qlist li span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .qlist li:before{content:counter(qn); position:absolute; left:0; top:12px; width:24px; height:24px;
+    border-radius:50%; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center}
+
+.wheelwrap{display:flex; flex-direction:column; align-items:center; gap:18px; margin:18px 0 6px}
+.wheel{position:relative; width:320px; height:320px}
+.disc{width:320px; height:320px; border-radius:50%; border:8px solid var(--deep);
+ box-shadow:0 10px 30px rgba(122,16,56,.18); transition:transform 4.2s cubic-bezier(.17,.67,.12,1)}
+.hub{position:absolute; left:50%; top:50%; width:92px; height:92px; margin:-46px 0 0 -46px;
+ border-radius:50%; background:#fff; border:5px solid var(--deep); display:flex;
+ align-items:center; justify-content:center; font-weight:800; font-size:30px; color:var(--deep)}
+.pin{position:absolute; left:50%; top:-16px; margin-left:-13px; width:0; height:0;
+ border-left:13px solid transparent; border-right:13px solid transparent;
+ border-top:26px solid var(--deep)}
+.spin{appearance:none; border:0; cursor:pointer; font-family:inherit; font-weight:700;
+ font-size:19px; color:#fff; background:var(--accent); padding:14px 42px; border-radius:999px}
+.spin:disabled{opacity:.45; cursor:default}
+.shot{background:var(--tile); border:1px solid var(--line); border-radius:18px;
+ padding:26px 22px; text-align:center; margin-top:4px}
+.shot .big{font-size:27px; font-weight:700; line-height:1.35; color:var(--ink)}
+.shot .hint{font-size:15px; color:var(--mute); margin-top:10px}
+.shot .key{display:none; margin-top:16px; font-size:20px; font-weight:700}
+.shot .key.open{display:block}
+.shot .key.y{color:var(--ok)}
+.shot .key.n{color:var(--no)}
+.shot .fix{display:block; font-size:17px; font-weight:600; color:var(--soft); margin-top:6px}
+.reveal{appearance:none; cursor:pointer; font-family:inherit; font-weight:600; font-size:15px;
+ color:var(--deep); background:#fff; border:1px solid var(--line); border-radius:999px;
+ padding:9px 20px; margin-top:16px}
+.left{font-size:14px; color:var(--mute); text-align:center; margin-top:10px}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="kicker">Разогрев</div>
+    <h1>Барабан.<em>Верно или нет</em></h1>
+    <p>Шестнадцать фраз. Крутим, читаем вслух то, что выпало, и говорим: верно или есть ошибка. Если ошибка, называем, как правильно. Ответ открывается кнопкой, когда Алина сказала своё.</p>
+  </div>
+
+  <div class="wheelwrap">
+    <div class="wheel">
+      <div class="pin"></div>
+      <div class="disc" id="disc"></div>
+      <div class="hub" id="hub">?</div>
+    </div>
+    <button class="spin" id="spin" type="button">Крутить</button>
+  </div>
+
+  <div class="shot">
+    <div class="big" id="shot">Нажмите «Крутить»</div>
+    <div class="hint" id="hint">Алина читает вслух и говорит: верно или нет</div>
+    <div class="key" id="key"></div>
+    <button class="reveal" id="reveal" type="button">Показать ответ</button>
+  </div>
+
+  <div class="left" id="left">Осталось 16 из 16</div>
+
+  <div class="foot">English from scratch &middot; разогрев к уроку 4</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ITEMS = [
+    {t:"My sister are a doctor.", ok:false, fix:"My sister is a doctor."},
+    {t:"We are from Russia.", ok:true, fix:""},
+    {t:"His photos is beautiful.", ok:false, fix:"His photos are beautiful."},
+    {t:"I am twenty years old.", ok:true, fix:""},
+    {t:"They is my friends.", ok:false, fix:"They are my friends."},
+    {t:"My cat is white.", ok:true, fix:""},
+    {t:"My keys is in my bag.", ok:false, fix:"My keys are in my bag."},
+    {t:"She is a nurse.", ok:true, fix:""},
+    {t:"My childrens are happy.", ok:false, fix:"My children are happy."},
+    {t:"You are my teacher.", ok:true, fix:""},
+    {t:"He are from England.", ok:false, fix:"He is from England."},
+    {t:"My boxs are big.", ok:false, fix:"My boxes are big."},
+    {t:"My brothers are students.", ok:true, fix:""},
+    {t:"I is a student.", ok:false, fix:"I am a student."},
+    {t:"Her citys are beautiful.", ok:false, fix:"Her cities are beautiful."},
+    {t:"My son is driver.", ok:false, fix:"My son is a driver."}
+  ];
+
+  var COLORS = ["#c2185b","#7a1038","#1b7a4b","#b3261e","#5f4a55","#8a7580","#a8124a","#404f8a"];
+  var N = ITEMS.length, STEP = 360 / N;
+
+  var disc = document.getElementById("disc");
+  var hub = document.getElementById("hub");
+  var shot = document.getElementById("shot");
+  var hint = document.getElementById("hint");
+  var key = document.getElementById("key");
+  var reveal = document.getElementById("reveal");
+  var spin = document.getElementById("spin");
+  var left = document.getElementById("left");
+
+  var parts = [];
+  for(var i = 0; i < N; i++){
+    parts.push(COLORS[i % COLORS.length] + " " + (i * STEP) + "deg " + ((i + 1) * STEP) + "deg");
+  }
+  disc.style.background = "conic-gradient(" + parts.join(", ") + ")";
+
+  var pool = [];
+  for(var j = 0; j < N; j++) pool.push(j);
+  var angle = 0, busy = false, current = -1;
+
+  function paintLeft(){
+    left.textContent = "Осталось " + pool.length + " из " + N;
+  }
+  paintLeft();
+
+  function show(idx){
+    var it = ITEMS[idx];
+    shot.textContent = it.t;
+    hint.textContent = "Верно или есть ошибка?";
+    key.className = "key";
+    key.innerHTML = "";
+    hub.textContent = String(idx + 1);
+  }
+
+  reveal.addEventListener("click", function(){
+    if(current < 0) return;
+    var it = ITEMS[current];
+    if(it.ok){
+      key.className = "key open y";
+      key.textContent = "Верно";
+    } else {
+      key.className = "key open n";
+      key.innerHTML = "Ошибка<span class=\"fix\">" + it.fix + "</span>";
+    }
+  });
+
+  spin.addEventListener("click", function(){
+    if(busy) return;
+    if(!pool.length){
+      shot.textContent = "Все шестнадцать прошли";
+      hint.textContent = "Можно начать круг заново: обновите страницу";
+      key.className = "key";
+      hub.textContent = "ок";
+      spin.disabled = true;
+      return;
+    }
+    busy = true;
+    spin.disabled = true;
+    key.className = "key";
+    hint.textContent = "Крутится";
+    shot.textContent = "...";
+
+    var pick = Math.floor(Math.random() * pool.length);
+    var idx = pool[pick];
+    pool.splice(pick, 1);
+
+    var target = 360 * 5 - (idx * STEP + STEP / 2);
+    angle = angle + (target - (angle % 360) + 360) % 360 + 360 * 4;
+    disc.style.transform = "rotate(" + angle + "deg)";
+
+    window.setTimeout(function(){
+      current = idx;
+      show(idx);
+      paintLeft();
+      busy = false;
+      spin.disabled = false;
+    }, 4300);
+  });
+
+})();
+</script>
+
+</body>
+</html>
