@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашняя работа к уроку 3. Мы, они и это всё</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .pool{display:flex; gap:7px; flex-wrap:wrap; margin-top:4px}
+  .tok{border:1.5px solid var(--line); background:var(--tile); font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; color:var(--ink)}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0;
+    font-size:17px; font-weight:700; line-height:1.5}
+  .say{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
+  .say:last-child{border-bottom:none}
+  .say i{font-style:normal; font-size:13px; font-weight:800; color:var(--mute); min-width:22px; padding-top:3px}
+  .say div{font-size:18px; font-weight:600}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .steps{margin:0; padding-left:7mm; font-size:17px}
+  .steps li{margin:0 0 10px; padding-left:4px}
+  .steps li::marker{color:var(--accent); font-weight:800}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+  }
+  .foot .ver{display:block; margin-top:4px; font-size:.82em; opacity:.75}
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .chain{padding:14px 0; border-bottom:1px solid var(--line)}
+  .chain:last-child{border-bottom:none}
+  .chain .n{font-size:13px; font-weight:800; color:var(--mute); margin-bottom:6px}
+  .chain div.l{font-size:18px; font-weight:600; padding:3px 0}</style></head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Домашняя работа к уроку 5</div>
+    <h1>Вопрос.<em>Это ваша сумка?</em></h1>
+    <p>Три задания, минут двадцать пять. Первые два с кнопками, прямо здесь. Третье письменно, присылаете мне текстом в телеграм.</p>
+  </div>
+
+  <div class="note">Всё отсюда мы разобрали на занятии: <b>this is</b> и <b>these are</b>, множественное число и вопрос, в котором форма выходит вперёд. Новых слов нет.</div>
+
+  <div class="tag pr">Упражнение 1</div>
+  <h2><span class="num">01</span>Один или несколько</h2>
+  <p class="lead">Двенадцать пунктов. Сначала буква <b>s</b> на конце, потом <b>this is</b> и <b>these are</b>, в конце <b>is</b> или <b>are</b>. Нажимайте кнопку и сразу увидите, верно или нет. Присылать это задание не надо.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">Упражнение 2</div>
+  <h2><span class="num">02</span>Где здесь вопрос</h2>
+  <p class="lead">Десять пунктов. По-русски написано, что надо спросить, а под ним два английских варианта. Отличаются только порядком слов. Присылать это задание тоже не надо.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag wr">Письменно</div>
+  <h2><span class="num">03</span>Сделайте из предложения вопрос</h2>
+  <p class="lead">Десять предложений. К каждому напишите вопрос: форма выходит на первое место, остальные слова остаются как были.</p>
+
+  <div class="card">
+    <h3>Как это выглядит</h3>
+    <div class="chain">
+      <div class="n">Your room is big.</div>
+      <div class="l">Is your room big?</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">This is your passport.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">These are your tickets.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">You are tired.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Emma is a nurse.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">They are students.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Your husband is at work.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">These are your keys.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Your children are at home.</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">It is expensive.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Your parents are from Khimki.</div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 3, десять вопросов с номерами.</p>
+    <p class="small">Задания 1 и 2 страница проверяет сама, присылать их не надо.</p>
+  </div>
+
+  <div class="foot">Домашняя работа к уроку 5 &middot; Вопрос</div>
+</div>
+<script>
+function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуйте другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+choiceBlock("ex1", [
+  { stem:'a ticket', ru:'билет - билеты', opts:["tickets","ticketes"], ok:0, why:"Верно. Обычное слово, просто s на конце." },
+  { stem:'a watch', ru:'часы - несколько часов', opts:["watchs","watches"], ok:1, why:"Верно. После ch одна s не слышна, поэтому es." },
+  { stem:'a taxi', ru:'такси - такси', opts:["taxis","taxies"], ok:0, why:"Верно. Перед i ничего менять не надо." },
+  { stem:'a city', ru:'город - города', opts:["citys","cities"], ok:1, why:"Верно. Перед y согласная, значит ies." },
+  { stem:'a child', ru:'ребёнок - дети', opts:["childs","children"], ok:1, why:"Верно. Особое слово, его просто помним." },
+  { stem:'a woman', ru:'женщина - женщины', opts:["womans","women"], ok:1, why:"Верно. Тоже особое слово." },
+  { stem:'<u></u> my suitcase.', ru:'это мой чемодан', opts:["This is","These are"], ok:0, why:"Верно. Чемодан один." },
+  { stem:'<u></u> my tickets.', ru:'это мои билеты', opts:["This is","These are"], ok:1, why:"Верно. Билетов несколько." },
+  { stem:'<u></u> my neighbours.', ru:'это мои соседи', opts:["This is","These are"], ok:1, why:"Верно. Соседей несколько." },
+  { stem:'<u></u> my phone.', ru:'это мой телефон', opts:["This is","These are"], ok:0, why:"Верно. Телефон один." },
+  { stem:'My colleagues <u></u> at work.', ru:'мои коллеги на работе', opts:["is","are"], ok:1, why:"Верно. Их несколько, значит are." },
+  { stem:'My room <u></u> small.', ru:'моя комната маленькая', opts:["is","are"], ok:0, why:"Верно. Комната одна, значит is." }
+]);
+
+choiceBlock("ex2", [
+  { stem:'Это ваша сумка?', opts:["Is this your bag?","This is your bag?"], ok:0,
+    why:"Верно. В вопросе is выходит на первое место.", no:"Так получилось обычное предложение. В вопросе is идёт первым." },
+  { stem:'Вы устали?', opts:["You are tired?","Are you tired?"], ok:1,
+    why:"Верно. Are впереди.", no:"Слова стоят как в обычном предложении. Форму надо вынести вперёд." },
+  { stem:'Это ваши ключи?', opts:["Are these your keys?","These are your keys?"], ok:0,
+    why:"Верно. Are впереди, these за ним.", no:"Это обычное предложение. В вопросе первым идёт are." },
+  { stem:'Он из Италии?', opts:["He is from Italy?","Is he from Italy?"], ok:1,
+    why:"Верно.", no:"Форма is должна стоять перед he." },
+  { stem:'Ваша комната большая?', opts:["Is your room big?","Your room is big?"], ok:0,
+    why:"Верно. Is впереди, дальше всё как было.", no:"Порядок остался как в утверждении." },
+  { stem:'Они студенты?', opts:["They are students?","Are they students?"], ok:1,
+    why:"Верно.", no:"Are надо поставить перед they." },
+  { stem:'Это дорого?', opts:["Is it expensive?","It is expensive?"], ok:0,
+    why:"Верно.", no:"Это утверждение. В вопросе is идёт первым." },
+  { stem:'Ваши родители дома?', opts:["Your parents are at home?","Are your parents at home?"], ok:1,
+    why:"Верно. Are впереди, дальше your parents.", no:"Форму are надо вынести на первое место." },
+  { stem:'Это ваш муж?', opts:["Is this your husband?","This your husband is?"], ok:0,
+    why:"Верно.", no:"Форма не уходит в конец, она встаёт в начало." },
+  { stem:'Эмма медсестра?', opts:["Emma is a nurse?","Is Emma a nurse?"], ok:1,
+    why:"Верно. Перед именем тоже ставим форму.", no:"Имя не мешает: is всё равно выходит вперёд." }
+]);
+</script>
+</body>
+</html>
