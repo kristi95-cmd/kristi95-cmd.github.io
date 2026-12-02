@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 3. Перевод</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  h3{font-size:16px; font-weight:800; margin:0 0 8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+
+  .chain{display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line)}
+  .chain:last-child{border-bottom:none}
+  .chain .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:5px; margin-right:4px}
+  .chain .t{flex:1}
+  .chain .t span{display:block; font-size:18px; font-weight:700; color:var(--deep); margin-bottom:3px}
+  .chain .t span:last-child{margin-bottom:0}
+
+  .one{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
+  .one:last-child{border-bottom:none}
+  .one .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .one .t{flex:1; font-size:18px; font-weight:700; color:var(--deep)}
+
+  .how{background:var(--tile); border:1px solid var(--line); border-radius:14px; padding:15px 17px; margin:14px 0}
+  .how h3{margin:0 0 6px}
+  .how p{margin:0; color:var(--soft); font-size:15px}
+
+  .must{margin:0; padding-left:20px}
+  .must li{margin:7px 0; font-size:17px}
+  .must li b{color:var(--deep)}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:26px 0 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px; margin:0}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#fdf0e7; color:#8a4b15}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .chain .t span, .one .t{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; домашка к уроку 3</div>
+    <h1>Перевод<em>артикли, будущее и предлоги</em></h1>
+    <p>Два письменных задания и одно голосовое.</p>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">01</span>Переведи цепочки</h2>
+  <p class="lead">Восемь цепочек по три предложения. Внутри цепочки предложения связаны, поэтому переводи её целиком и подряд, а не по одной строке.</p>
+
+  <div class="how">
+    <h3>Как отвечать</h3>
+    <p>Пиши номер цепочки и три предложения под ним. Время выбирай сама: что-то уже назначено, что-то ты только собираешься сделать, а где-то это просто твоё мнение о будущем.</p>
+  </div>
+
+  <div class="card">
+    <div class="chain"><div class="n">1</div><div class="t">
+      <span>В субботу я лечу в Барселону.</span>
+      <span>Рейс в шесть пятьдесят утра.</span>
+      <span>Думаю, я посплю в самолёте.</span></div></div>
+
+    <div class="chain"><div class="n">2</div><div class="t">
+      <span>Мой брат учится в университете.</span>
+      <span>Он изучает дизайн.</span>
+      <span>В июне он приедет домой.</span></div></div>
+
+    <div class="chain"><div class="n">3</div><div class="t">
+      <span>Я собираюсь подавать документы в университет в Нидерландах.</span>
+      <span>Я подам документы в сентябре.</span>
+      <span>Это будет мой первый год там.</span></div></div>
+
+    <div class="chain"><div class="n">4</div><div class="t">
+      <span>В понедельник утром у меня занятие.</span>
+      <span>После занятия я обедаю с подругой.</span>
+      <span>Мы встречаемся в кафе недалеко от центра.</span></div></div>
+
+    <div class="chain"><div class="n">5</div><div class="t">
+      <span>Я сейчас в такси, буду через десять минут.</span>
+      <span>Обратно я поеду на автобусе.</span>
+      <span>Автобус идёт полчаса.</span></div></div>
+
+    <div class="chain"><div class="n">6</div><div class="t">
+      <span>Утром я пью кофе и слушаю радио.</span>
+      <span>В девять я еду на работу.</span>
+      <span>Сегодня я поеду на машине.</span></div></div>
+
+    <div class="chain"><div class="n">7</div><div class="t">
+      <span>В пятницу мы ужинаем у сестры.</span>
+      <span>Я приеду сразу после работы.</span>
+      <span>Если я опоздаю, я ей напишу.</span></div></div>
+
+    <div class="chain"><div class="n">8</div><div class="t">
+      <span>В воскресенье я не еду на работу.</span>
+      <span>Я завтракаю дома и час играю на пианино.</span>
+      <span>Вечером я смотрю телевизор.</span></div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">02</span>Десять предложений на предлоги</h2>
+  <p class="lead">Короткие, по одному. Здесь важен предлог и то, что стоит сразу после него.</p>
+
+  <div class="card">
+    <div class="one"><div class="n">1</div><div class="t">Самолёт вылетает в полночь.</div></div>
+    <div class="one"><div class="n">2</div><div class="t">Занятие в среду утром.</div></div>
+    <div class="one"><div class="n">3</div><div class="t">На выходных я дома.</div></div>
+    <div class="one"><div class="n">4</div><div class="t">Я вернусь через две недели.</div></div>
+    <div class="one"><div class="n">5</div><div class="t">В августе я буду в Италии.</div></div>
+    <div class="one"><div class="n">6</div><div class="t">Я в автобусе, перезвоню.</div></div>
+    <div class="one"><div class="n">7</div><div class="t">Мы успели к ужину.</div></div>
+    <div class="one"><div class="n">8</div><div class="t">Автобус пришёл вовремя.</div></div>
+    <div class="one"><div class="n">9</div><div class="t">Я жду ответ от университета.</div></div>
+    <div class="one"><div class="n">10</div><div class="t">Всё зависит от погоды.</div></div>
+  </div>
+
+  <div class="tag sp">голосовое</div>
+  <h2><span class="num">03</span>Расскажи про свою неделю и про полёт</h2>
+  <p class="lead">Это задание с прошлой домашки, оно осталось. Одно голосовое сообщение на две части, вместе 2-3 минуты. Говори сразу, без черновика на бумаге.</p>
+
+  <div class="card">
+    <h3>Часть первая: твоя следующая неделя</h3>
+    <ul class="must">
+      <li>три дела, которые <b>уже назначены</b>, с днём и временем: <b>on Tuesday I'm meeting...</b></li>
+      <li>два дела, которые ты <b>задумала, но ещё не назначила</b>: <b>I'm going to...</b></li>
+      <li>одно дело, которое делать <b>не собираешься</b>: <b>I'm not going to...</b></li>
+      <li>два своих мнения о том, как пройдёт неделя: <b>I think it will...</b></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Часть вторая: представь, что в субботу ты летишь</h3>
+    <p class="lead" style="margin-bottom:12px">Барселона, на неделю, билеты уже куплены. Расскажи:</p>
+    <ul class="must">
+      <li>во сколько вылет и когда ты регистрируешься</li>
+      <li>как ты добираешься до аэропорта</li>
+      <li>что берёшь в ручную кладь и сдаёшь ли чемодан</li>
+      <li>что собираешься делать в первый день</li>
+      <li>что будешь делать, если рейс задержат: <b>if the flight is delayed, I'll...</b></li>
+      <li>кто встречает тебя в Барселоне</li>
+    </ul>
+    <p class="small">Слова из урока, которые тут нужны: <b>a boarding pass</b>, <b>to check in</b>, <b>hand luggage</b>, <b>a gate</b>, <b>to take off</b>, <b>to land</b>, <b>a delay</b>, <b>baggage claim</b>.</p>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 01, восемь цепочек, и задание 02, десять предложений.</p>
+    <p><b>Голосовым</b> - задание 03, одно сообщение на две части.</p>
+    <p class="small">Переводы пиши сразу по-английски, без русского рядом.</p>
+  </div>
+
+  <div class="foot">Домашка к уроку 3 &middot; артикли, будущее и предлоги
+    <span class="ver">обновлено 02.12.2026</span></div>
+
+</div>
+
+</body>
+</html>
