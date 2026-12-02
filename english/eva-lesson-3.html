@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 3. A, the и маленькие слова перед словами</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px; margin-right:8px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .q .line .n{margin-right:8px}
+  .n2{margin-right:10px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  .frame{padding:12px 0; border-bottom:1px solid var(--line)}
+  .frame:last-child{border-bottom:none}
+  .frame .f{font-size:18px; font-weight:700; color:var(--deep)}
+  .frame .bank{font-size:14px; color:var(--soft); margin-top:5px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:inline-block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .rules{width:100%; border-collapse:collapse; font-size:15px; background:#fff;
+    border:1px solid var(--line); line-height:1.45; margin:10px 0}
+  .rules thead th{background:var(--deep); color:#fff; text-align:left; font-weight:700;
+    font-size:14px; padding:13px 12px; border-right:1px solid rgba(255,255,255,.25)}
+  .rules thead th:last-child{border-right:none}
+  .rules td{padding:14px 12px; border-top:1px solid var(--line); border-right:1px solid var(--line);
+    vertical-align:middle; color:var(--ink)}
+  .rules td:last-child{border-right:none}
+  .rules td.ex{font-style:italic; color:var(--deep)}
+  .rules td.a{color:var(--accent); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules td.no{color:var(--mute); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules.forms td.no{white-space:normal}
+  .rules .grp td{background:var(--tile); color:var(--deep); font-weight:800; font-size:12px;
+    letter-spacing:.07em; text-transform:uppercase; padding:9px 12px; font-style:normal}
+  .rules caption{caption-side:top; text-align:left; font-weight:800; font-size:16px;
+    color:var(--ink); padding:0 0 8px}
+  @media (max-width:420px){ .rules{font-size:14px} .rules td{padding:11px 7px} .rules thead th{padding:11px 7px; font-size:13px}
+    .rules.forms{table-layout:fixed}
+    .rules.forms td{font-size:13px; line-height:1.35; padding:10px 6px}
+    .rules.forms td:first-child{width:24%}
+    .rules.forms td:nth-child(2){width:36%}
+    .rules.forms td:nth-child(3){width:40%} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; урок 3</div>
+    <h1>A, the и ничего<em>артикли и предлоги: маленькие слова, которые решают всё</em></h1>
+    <p>В русском перед словом не стоит ничего, в английском почти всегда что-то стоит. Сегодня разбираем, что именно и почему, и отдельно - предлоги времени и места, где русский подсказывает неправильно.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>&rarr;</span><div>Перед любым существительным не зависаешь: сразу видно, нужен ли <b>a</b>, <b>the</b> или ничего.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Называешь время и место без перебора: <b>at nine</b>, <b>in the morning</b>, <b>on Friday</b>, <b>at work</b>.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Знаешь, где английский глагол предлог не берёт, хотя русский требует.</div></div>
+  </div>
+
+  <div class="note"><b>Как мы с этим работаем.</b> Сначала каждое правило по отдельности, потом всё рядом в сравнении, потом говорим. Правила тут короткие, но их много, поэтому главное не выучить, а прогнать через рот.</div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">01</span>a или an: решает звук</h2>
+  <p class="lead">Первое правило английского существительного: одно исчисляемое слово никогда не стоит голым. Перед ним или <b>a/an</b>, или <b>the</b>, или притяжательное слово вроде <b>my</b>.</p>
+
+  <div class="form">a <span class="plus">+</span> согласный звук &nbsp;&nbsp; an <span class="plus">+</span> гласный звук
+    <span class="ex">a doctor, a university, a one-way ticket &middot; an umbrella, an hour, an exam</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Слово</th><th>Что берём</th><th>Почему</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">umbrella</td><td class="a">an umbrella</td><td>звук гласный</td></tr>
+      <tr><td class="ex">hour</td><td class="a">an hour</td><td>h не читается, слышно гласный</td></tr>
+      <tr><td class="ex">university</td><td class="a">a university</td><td>слышно «ю», это согласный звук</td></tr>
+      <tr><td class="ex">European city</td><td class="a">a European city</td><td>то же «ю»</td></tr>
+      <tr><td class="ex">MBA</td><td class="a">an MBA</td><td>читается «эм», гласный</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">Буква и звук это разные вещи. Смотрим на то, как слово звучит, а не на то, как пишется.</p>
+
+  <h2><span class="num">02</span>the: когда собеседник уже знает, о чём речь</h2>
+  <p class="lead">Разница между <b>a</b> и <b>the</b> не в самой вещи, а в том, знает ли собеседник, какую именно вещь ты имеешь в виду.</p>
+
+  <table class="rules">
+    <thead><tr><th>Случай</th><th>Пример</th><th>Что происходит</th></tr></thead>
+    <tbody>
+      <tr><td>называешь впервые</td><td class="ex">I saw a good film yesterday.</td><td>он ещё не знает, какой</td></tr>
+      <tr><td>второй раз про то же</td><td class="ex">The film was about Japan.</td><td>уже понятно, о каком речь</td></tr>
+      <tr><td>она такая одна</td><td class="ex">the sun, the Internet, the centre</td><td>выбирать не из чего</td></tr>
+      <tr><td>уточнили, какая</td><td class="ex">the girl in the red coat</td><td>после уточнения выбор сузился</td></tr>
+      <tr><td>оба знаем, где это</td><td class="ex">Can you close the door?</td><td>дверь одна, вот эта</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Проверка на ходу.</b> Если собеседник может спросить «какой именно?» - нужен <b>a</b>. Если спросить так нельзя, потому что и так ясно - <b>the</b>.</div>
+
+  <h2><span class="num">03</span>Когда не ставим ничего</h2>
+  <p class="lead">Артикль пропадает в одном понятном случае: когда говорим о вещах вообще, а не о конкретных.</p>
+
+  <table class="rules">
+    <thead><tr><th>Что</th><th>Пример</th><th>Перевод</th></tr></thead>
+    <tbody>
+      <tr><td>много штук вообще</td><td class="ex">Birds eat worms.</td><td>птицы вообще едят червей</td></tr>
+      <tr><td>неисчисляемое вообще</td><td class="ex">Water freezes at 0°C.</td><td>вода вообще</td></tr>
+      <tr><td>чувства и понятия</td><td class="ex">I don't like spiders.</td><td>пауков вообще</td></tr>
+      <tr><td>языки и предметы</td><td class="ex">She teaches English.</td><td>английский как предмет</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">Но как только речь про конкретные экземпляры, артикль возвращается: <b>The birds in this park aren't afraid of people</b>.</p>
+
+  <h2><span class="num">04</span>Три случая рядом</h2>
+  <p class="lead">Одно и то же слово в трёх разных смыслах.</p>
+
+  <table class="rules forms">
+    <thead><tr><th>Форма</th><th>Пример</th><th>Что значит</th></tr></thead>
+    <tbody>
+      <tr><td class="a">a coffee</td><td class="ex">I'd like a coffee, please.</td><td>одна порция, одна штука</td></tr>
+      <tr><td class="a">the coffee</td><td class="ex">The coffee here is great.</td><td>конкретный, вот этот, здешний</td></tr>
+      <tr><td class="no">coffee</td><td class="ex">I drink coffee every morning.</td><td>кофе вообще, как вещество</td></tr>
+      <tr><td class="a">a student</td><td class="ex">She's a student.</td><td>профессия, род занятий</td></tr>
+      <tr><td class="a">the student</td><td class="ex">The student who called you is here.</td><td>тот самый, уточнённый</td></tr>
+      <tr><td class="no">students</td><td class="ex">Students get a discount.</td><td>студенты вообще</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Работа и профессия всегда с артиклем.</b> По-русски «я преподаватель», по-английски <b>I'm a teacher</b>. Это то место, где артикль теряется чаще всего.</div>
+
+  <h2><span class="num">05</span>Слова, которые ходят без артикля</h2>
+  <p class="lead">Небольшой список мест, где артикля нет, если ты там по назначению: учишься, лечишься, работаешь, спишь.</p>
+
+  <table class="rules">
+    <thead><tr><th>Без артикля</th><th>По назначению</th><th>С the: ты там гость</th></tr></thead>
+    <tbody>
+      <tr><td class="no">school</td><td class="ex">She goes to school.</td><td class="ex">I went to the school to meet his teacher.</td></tr>
+      <tr><td class="no">university</td><td class="ex">He's at university.</td><td class="ex">I'm at the university for a conference.</td></tr>
+      <tr><td class="no">hospital</td><td class="ex">She's in hospital.</td><td class="ex">I'm at the hospital, visiting my aunt.</td></tr>
+      <tr><td class="no">work</td><td class="ex">I'm at work. I go to work by bus.</td><td class="ex">-</td></tr>
+      <tr><td class="no">home</td><td class="ex">I'm at home. I go home at six.</td><td class="ex">-</td></tr>
+      <tr><td class="no">bed</td><td class="ex">She's in bed. I go to bed late.</td><td class="ex">-</td></tr>
+    </tbody>
+  </table>
+
+  <div class="wrong-right">
+    <div class="wr n">I go to the work<small>и I go to the home тоже нет</small></div>
+    <div class="wr y">I go to work &middot; I go home<small>home вообще без предлога</small></div>
+  </div>
+
+  <h2><span class="num">06</span>Названия: где the, а где ничего</h2>
+
+  <table class="rules">
+    <thead><tr><th>Без артикля</th><th>С the</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">Europe, Asia, Italy, Spain</td><td class="ex">the UK, the USA, the Netherlands</td></tr>
+      <tr><td class="ex">Moscow, Barcelona, Bali</td><td class="ex">the Nile, the Thames, the Atlantic</td></tr>
+      <tr><td class="ex">Mount Everest, Lake Como</td><td class="ex">the Alps, the Canary Islands</td></tr>
+      <tr><td class="ex">Oxford University</td><td class="ex">the University of Oxford</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">Закономерность: <b>the</b> приходит там, где название про группу (острова, горы как гряда, государства из нескольких частей) и там, где внутри есть <b>of</b>.</p>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">07</span>Предлоги времени: at</h2>
+  <p class="lead">Самый точный из трёх. Берём для точки на часах и для устойчивых выражений.</p>
+
+  <div class="form">at <span class="plus">+</span> время на часах, еда, выходные, ночь, праздники
+    <span class="ex">at 6.30 &middot; at midnight &middot; at lunch &middot; at the weekend &middot; at night &middot; at Christmas</span>
+  </div>
+
+  <div class="note"><b>Ловушка.</b> <b>at night</b> это ночью вообще, всю ночь: <i>She works at night</i>. А <b>in the night</b> это один момент внутри ночи: <i>The baby often wakes up in the night</i>.</div>
+
+  <h2><span class="num">08</span>Предлоги времени: in</h2>
+  <p class="lead">Для кусков времени, у которых есть длина: часть дня, месяц, время года, год.</p>
+
+  <div class="form">in <span class="plus">+</span> часть дня, месяц, сезон, год, век
+    <span class="ex">in the morning &middot; in the evening &middot; in January &middot; in summer &middot; in 2026</span>
+  </div>
+  <p class="lead">И отдельно: <b>in two hours</b>, <b>in a week</b> - через сколько времени что-то случится. <i>The plane takes off in twenty minutes</i>.</p>
+
+  <h2><span class="num">09</span>Предлоги времени: on</h2>
+  <p class="lead">Для дней и дат. День недели, число, конкретный день.</p>
+
+  <div class="form">on <span class="plus">+</span> день недели, дата, конкретный день
+    <span class="ex">on Friday &middot; on 19 October &middot; on my birthday &middot; on New Year's Day &middot; on Monday morning</span>
+  </div>
+  <p class="lead">Если у части дня есть день недели, побеждает <b>on</b>: не <i>in the morning on Monday</i>, а <b>on Monday morning</b>.</p>
+
+  <h2><span class="num">10</span>Три рядом: время</h2>
+
+  <table class="rules forms">
+    <thead><tr><th>Предлог</th><th>С чем</th><th>Примеры</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">точка и устойчивое</td></tr>
+      <tr><td class="a">at</td><td>часы, еда, выходные, ночь</td><td class="ex">at nine in the morning, at the weekend, at night</td></tr>
+      <tr class="grp"><td colspan="3">отрезок</td></tr>
+      <tr><td class="a">in</td><td>часть дня, месяц, сезон, год</td><td class="ex">in the afternoon, in March, in winter, in 2026</td></tr>
+      <tr class="grp"><td colspan="3">день</td></tr>
+      <tr><td class="a">on</td><td>день недели, дата</td><td class="ex">on Saturday, on 2 December, on my birthday</td></tr>
+      <tr class="grp"><td colspan="3">ничего не ставим</td></tr>
+      <tr><td class="no">-</td><td>today, tomorrow, next, last, this, every</td><td class="ex">next week, last year, this morning, every day</td></tr>
+    </tbody>
+  </table>
+
+  <div class="wrong-right">
+    <div class="wr n">at nine morning<small>in the week, on last year</small></div>
+    <div class="wr y">at nine in the morning<small>next week, last year</small></div>
+  </div>
+
+  <h2><span class="num">11</span>Предлоги места: in, on, at</h2>
+
+  <table class="rules forms">
+    <thead><tr><th>Предлог</th><th>Смысл</th><th>Примеры</th></tr></thead>
+    <tbody>
+      <tr><td class="a">in</td><td>внутри объёма</td><td class="ex">in the wardrobe, in Helsinki, in a car, in the sea</td></tr>
+      <tr><td class="a">on</td><td>на поверхности и на линии</td><td class="ex">on the desk, on the floor, on the bus, on the river</td></tr>
+      <tr><td class="a">at</td><td>место для занятия, точка на карте</td><td class="ex">at work, at school, at a party, at the gate, at 15 Craig Street</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Транспорт делится странно.</b> Внутри машины и такси - <b>in a car</b>, <b>in a taxi</b>. А автобус, поезд, самолёт и велосипед - <b>on the bus</b>, <b>on the train</b>, <b>on the plane</b>, <b>on a bike</b>.</div>
+
+  <div class="wrong-right">
+    <div class="wr n">nearby city center<small>предлога nearby не бывает</small></div>
+    <div class="wr y">near the city centre<small>или closer to the centre</small></div>
+  </div>
+
+  <h2><span class="num">12</span>Глаголы, которым предлог не нужен</h2>
+  <p class="lead">Русский ставит предлог, английский нет. Это самое частое место, где фраза получается русской.</p>
+
+  <table class="rules">
+    <thead><tr><th>По-русски с предлогом</th><th>По-английски без</th></tr></thead>
+    <tbody>
+      <tr><td>встретиться <b>с</b> подругой</td><td class="ex">meet my friend</td></tr>
+      <tr><td>позвонить <b>кому-то</b></td><td class="ex">call / phone my mum</td></tr>
+      <tr><td>обсудить <b>что-то</b> с кем-то</td><td class="ex">discuss the price</td></tr>
+      <tr><td>ответить <b>на</b> вопрос</td><td class="ex">answer the question</td></tr>
+      <tr><td>войти <b>в</b> комнату</td><td class="ex">enter the room</td></tr>
+      <tr><td>подать документы</td><td class="ex">apply to a university</td></tr>
+      <tr><td>жениться <b>на</b> ком-то</td><td class="ex">marry him</td></tr>
+    </tbody>
+  </table>
+
+  <div class="wrong-right">
+    <div class="wr n">I'm meeting with my friend<small>apply the documents</small></div>
+    <div class="wr y">I'm meeting my friend<small>apply to a university, apply for a visa</small></div>
+  </div>
+
+  <h2><span class="num">13</span>Глаголы со своим предлогом</h2>
+  <p class="lead">Правила тут нет, предлог живёт вместе с глаголом. Поэтому учим не глагол, а глагол с предлогом целиком, сразу во фразе.</p>
+
+  <table class="rules">
+    <thead><tr><th>Предлог</th><th>Глаголы</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td class="a">to</td><td>listen, talk, speak, belong, apologise</td><td class="ex">She listens to the radio a lot.</td></tr>
+      <tr><td class="a">for</td><td>wait, look, ask, pay, apply, apologise</td><td class="ex">Can you wait for me?</td></tr>
+      <tr><td class="a">on</td><td>depend, concentrate, rely, agree</td><td class="ex">It depends on the price.</td></tr>
+      <tr><td class="a">about</td><td>think, worry, talk, forget</td><td class="ex">I'm thinking about the trip.</td></tr>
+      <tr><td class="a">with</td><td>agree, deal, help, share</td><td class="ex">I agree with Mike.</td></tr>
+      <tr><td class="a">in</td><td>believe, specialise, succeed, take part</td><td class="ex">She specialises in design.</td></tr>
+      <tr><td class="a">at</td><td>look, arrive (в маленькое место), be good</td><td class="ex">We arrive at the airport at six.</td></tr>
+      <tr><td class="a">from</td><td>suffer, recover, protect, borrow</td><td class="ex">He's recovering from the flu.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Приезд делится по размеру.</b> <b>arrive in</b> - в город или страну: <i>We arrive in Barcelona</i>. <b>arrive at</b> - в точку: <i>arrive at the airport, at the hotel</i>. И <b>arrive home</b> без всего.</div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">14</span>Сочетания, которые учим целиком</h2>
+  <p class="lead">Здесь артикль и предлог уже внутри, отдельно их не выбираем. Это те куски, из которых быстро собирается фраза.</p>
+  <div class="card"><div class="voc" id="voc1"></div></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">15</span>a, an, the или ничего</h2>
+  <p class="lead">Двенадцать предложений. Если сомневаешься, спроси себя: собеседник уже знает, о чём речь?</p>
+  <div class="card" id="ex1"></div>
+
+  <h2><span class="num">16</span>the или ничего: места и названия</h2>
+  <div class="card" id="ex2"></div>
+
+  <h2><span class="num">17</span>at, in или on: время</h2>
+  <div class="card" id="ex3"></div>
+
+  <h2><span class="num">18</span>at, in или on: место</h2>
+  <div class="card" id="ex4"></div>
+
+  <h2><span class="num">19</span>Какая фраза правильная</h2>
+  <p class="lead">В каждой паре одна фраза собрана по русской схеме.</p>
+  <div class="card" id="ex5"></div>
+
+  <h2><span class="num">20</span>Глагол и его предлог</h2>
+  <div class="card" id="ex6"></div>
+
+  <h2><span class="num">21</span>Собери фразу</h2>
+  <p class="lead">Нажимай слова по порядку. Все маленькие слова уже лежат в наборе, лишних нет.</p>
+  <div class="card build" id="ex7"></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">22</span>Подстановка: меняем только конец</h2>
+  <p class="lead">Конструкция одна, слово каждый раз новое. Проговариваем по кругу, не останавливаясь и не переводя с русского.</p>
+  <div class="card" id="dr1"></div>
+
+  <h2><span class="num">23</span>Неделя по часам</h2>
+  <p class="lead">Рассказываешь свою неделю, но каждое предложение обязано содержать время. Задача не вспомнить дела, а не промахнуться с предлогом.</p>
+  <div class="card" id="sp1"></div>
+
+  <h2><span class="num">24</span>Где это всё находится</h2>
+  <p class="lead">Отвечаешь полным предложением, предлог места в каждом.</p>
+  <div class="card" id="sp2"></div>
+
+  <h2><span class="num">25</span>Вопрос и ответ с предлогом</h2>
+  <p class="lead">Я спрашиваю, ты отвечаешь целым предложением и обязательно повторяешь глагол с его предлогом.</p>
+  <div class="card" id="sp3"></div>
+
+  <h2><span class="num">26</span>Минута без остановки</h2>
+  <p class="lead">Минута на тему, не замолкая. Ошибки по ходу не исправляем.</p>
+  <div class="card" id="sp4"></div>
+
+  <h2><span class="num">27</span>Переведи вслух</h2>
+  <p class="lead">Говорим сразу, без черновика.</p>
+  <div class="card" id="sp5"></div>
+
+  <div class="tag">итог</div>
+  <h2><span class="num">28</span>Фразы урока</h2>
+  <p class="lead">Двенадцать готовых кусков. Их не разбираем на части, их берём целиком.</p>
+  <div class="card" id="phrasesCard">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">I live near the city centre.</div><div class="ru">я живу недалеко от центра</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">I'm meeting a friend at six in the evening.</div><div class="ru">встречаюсь с подругой в шесть вечера</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">I have a class on Wednesday morning.</div><div class="ru">у меня занятие в среду утром</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">I go to work by bus.</div><div class="ru">я езжу на работу на автобусе</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">She's at university, she's studying design.</div><div class="ru">она учится в университете, на дизайнера</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">I'm going to apply to a university abroad.</div><div class="ru">я собираюсь подавать документы в зарубежный вуз</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">It depends on the weather.</div><div class="ru">это зависит от погоды</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">I'll take an exam in June.</div><div class="ru">я буду сдавать экзамен в июне</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">We're having dinner at their place on Friday.</div><div class="ru">мы ужинаем у них в пятницу</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">I'm waiting for an answer from the university.</div><div class="ru">жду ответ от университета</div></div></div>
+    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">I get home at about eight.</div><div class="ru">я прихожу домой около восьми</div></div></div>
+    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">I'm thinking about moving next year.</div><div class="ru">я думаю о переезде в следующем году</div></div></div>
+    <div class="bar">
+      <button class="btn" id="hideRu" type="button">Спрятать перевод</button>
+    </div>
+  </div>
+
+  <div class="foot">Урок 3 &middot; артикли и предлоги
+    <span class="ver">обновлено 02.12.2026</span></div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  var card = document.getElementById("phrasesCard");
+  var hideRu = document.getElementById("hideRu");
+  if(hideRu) hideRu.addEventListener("click", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.textContent = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  function listBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(t, i){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem line";
+      stem.innerHTML = '<span class="n2">' + (i < 9 ? "0" : "") + (i + 1) + '</span>' + t;
+      q.appendChild(stem);
+      host.appendChild(q);
+    });
+  }
+
+  function drillBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var d = document.createElement("div"); d.className = "frame";
+      var f = document.createElement("div"); f.className = "f"; f.innerHTML = it.f;
+      var b = document.createElement("div"); b.className = "bank";
+      b.innerHTML = "меняем: <b>" + it.bank.join("</b>, <b>") + "</b>";
+      d.appendChild(f); d.appendChild(b);
+      host.appendChild(d);
+    });
+  }
+
+  /* ========== 14. сочетания ========== */
+  vocab("voc1", [
+    ["take an exam","сдавать экзамен"],["pass an exam","сдать успешно"],
+    ["have dinner","ужинать"],["have a coffee","выпить кофе"],
+    ["do homework","делать домашку"],["make a decision","принять решение"],
+    ["take a taxi","поехать на такси"],["catch a bus","успеть на автобус"],
+    ["have a shower","принять душ"],["make a mistake","сделать ошибку"],
+    ["apply to a university","подавать документы в вуз"],["apply for a visa","подавать на визу"],
+    ["get home","добраться домой"],["go to work","ездить на работу"],
+    ["in the city centre","в центре города"],["near the centre","недалеко от центра"],
+    ["at nine in the morning","в девять утра"],["on Monday morning","в понедельник утром"],
+    ["at the weekend","на выходных"],["in two weeks","через две недели"]
+  ]);
+
+  /* ========== 15. артикли ========== */
+  choiceBlock("ex1", [
+    {stem:"She's <u></u> architect.", ru:"она архитектор", opts:["a","an","the","-"], ok:1, why:"Верно. Звук гласный, и профессия всегда с артиклем"},
+    {stem:"I need <u></u> umbrella, it's raining.", ru:"мне нужен зонт", opts:["a","an","the"], ok:1, why:"Верно. an перед гласным звуком"},
+    {stem:"It took me <u></u> hour to get home.", ru:"я добиралась домой час", opts:["a","an","the"], ok:1, why:"Верно. h не читается, слышно гласный"},
+    {stem:"He's studying at <u></u> university in Italy.", ru:"учится в университете в Италии", opts:["a","an","the"], ok:0, why:"Верно. Слышно «ю», это согласный звук"},
+    {stem:"I saw <u></u> good film yesterday. <u></u> film was about Japan.", ru:"видела хороший фильм, фильм был про Японию", opts:["a ... The","The ... A","a ... A"], ok:0, why:"Верно. Сначала впервые, потом уже известный"},
+    {stem:"Can you close <u></u> door, please?", ru:"закрой дверь", opts:["a","the"], ok:1, why:"Верно. Понятно, какую именно"},
+    {stem:"I don't like <u></u> spiders.", ru:"я не люблю пауков", opts:["the","-"], ok:1, why:"Верно. Пауки вообще, без артикля"},
+    {stem:"<u></u> water freezes at zero.", ru:"вода замерзает при нуле", opts:["The","-"], ok:1, why:"Верно. Вещество вообще"},
+    {stem:"She lives in <u></u> city centre.", ru:"она живёт в центре", opts:["a","the","-"], ok:1, why:"Верно. Центр в городе один"},
+    {stem:"My sister is <u></u> teacher, she teaches <u></u> English.", ru:"сестра учитель, преподаёт английский", opts:["a ... -","the ... the","a ... the"], ok:0, why:"Верно. Профессия с a, язык без артикля"},
+    {stem:"I'd like <u></u> coffee, please.", ru:"мне кофе, пожалуйста", opts:["a","the","-"], ok:0, why:"Верно. Одна порция"},
+    {stem:"<u></u> students get a discount here.", ru:"студентам тут скидка", opts:["The","-"], ok:1, why:"Верно. Студенты вообще"}
+  ]);
+
+  /* ========== 16. the или ничего ========== */
+  choiceBlock("ex2", [
+    {stem:"I go to <u></u> work by bus.", ru:"езжу на работу на автобусе", opts:["the work","work"], ok:1, why:"Верно. work без артикля"},
+    {stem:"She goes to <u></u> at eight.", ru:"уходит в школу в восемь", opts:["the school","school"], ok:1, why:"Верно. Она там учится"},
+    {stem:"I went to <u></u> to meet his teacher.", ru:"я ходила в школу поговорить с учителем", opts:["the school","school"], ok:0, why:"Верно. Ты там гостья, а не ученица"},
+    {stem:"I usually get <u></u> at about eight.", ru:"прихожу домой около восьми", opts:["to home","home"], ok:1, why:"Верно. home идёт вообще без предлога"},
+    {stem:"My grandmother is in <u></u>, she had an operation.", ru:"бабушка в больнице", opts:["the hospital","hospital"], ok:1, why:"Верно. Она там пациентка"},
+    {stem:"He's at <u></u>, studying economics.", ru:"он в университете, учится на экономиста", opts:["the university","university"], ok:1, why:"Верно. Он там студент"},
+    {stem:"They live in <u></u>.", ru:"они живут в Италии", opts:["the Italy","Italy"], ok:1, why:"Верно. Страны без артикля"},
+    {stem:"She's from <u></u>.", ru:"она из Великобритании", opts:["the UK","UK"], ok:0, why:"Верно. Государство из частей, нужен the"},
+    {stem:"We swam in <u></u> last summer.", ru:"плавали в Атлантике", opts:["the Atlantic","Atlantic"], ok:0, why:"Верно. Океаны и реки с the"},
+    {stem:"He studies at <u></u>.", ru:"учится в Оксфордском университете", opts:["the Oxford University","Oxford University"], ok:1, why:"Верно. Без of артикль не нужен"}
+  ]);
+
+  /* ========== 17. предлоги времени ========== */
+  choiceBlock("ex3", [
+    {stem:"My flight leaves <u></u> six fifty.", ru:"рейс в шесть пятьдесят", opts:["at","in","on"], ok:0, why:"Верно. Часы это at"},
+    {stem:"I'll call you <u></u> the evening.", ru:"позвоню вечером", opts:["at","in","on"], ok:1, why:"Верно. Часть дня это in"},
+    {stem:"We have a class <u></u> Wednesday.", ru:"занятие в среду", opts:["at","in","on"], ok:2, why:"Верно. День недели это on"},
+    {stem:"I'm taking my exam <u></u> nine <u></u> the morning.", ru:"экзамен в девять утра", opts:["at ... in","in ... at","on ... in"], ok:0, why:"Верно. Часы at, часть дня in"},
+    {stem:"She usually travels <u></u> summer.", ru:"обычно ездит летом", opts:["at","in","on"], ok:1, why:"Верно. Сезон это in"},
+    {stem:"My birthday is <u></u> 19 October.", ru:"день рождения девятнадцатого октября", opts:["at","in","on"], ok:2, why:"Верно. Дата это on"},
+    {stem:"I don't work <u></u> the weekend.", ru:"на выходных не работаю", opts:["at","in","on"], ok:0, why:"Верно. at the weekend"},
+    {stem:"She's a nurse, she works <u></u> night.", ru:"работает по ночам", opts:["at","in","on"], ok:0, why:"Верно. Ночь целиком это at night"},
+    {stem:"The baby woke up twice <u></u> the night.", ru:"просыпался два раза ночью", opts:["at","in","on"], ok:1, why:"Верно. Момент внутри ночи это in the night"},
+    {stem:"I'm flying to Rome <u></u> next week.", ru:"лечу в Рим на следующей неделе", opts:["in","on","-"], ok:2, why:"Верно. Перед next предлога нет"},
+    {stem:"We moved here <u></u> 2024.", ru:"переехали сюда в 2024", opts:["at","in","on"], ok:1, why:"Верно. Год это in"},
+    {stem:"I have a meeting <u></u> Monday morning.", ru:"встреча в понедельник утром", opts:["at","in","on"], ok:2, why:"Верно. Есть день недели, значит on"}
+  ]);
+
+  /* ========== 18. предлоги места ========== */
+  choiceBlock("ex4", [
+    {stem:"Your passport is <u></u> the bag.", ru:"паспорт в сумке", opts:["in","on","at"], ok:0, why:"Верно. Внутри"},
+    {stem:"I'm <u></u> work until six.", ru:"я на работе до шести", opts:["in","on","at"], ok:2, why:"Верно. at work"},
+    {stem:"The tickets are <u></u> the table.", ru:"билеты на столе", opts:["in","on","at"], ok:1, why:"Верно. На поверхности"},
+    {stem:"I'm <u></u> the bus, I'll call you later.", ru:"я в автобусе", opts:["in","on","at"], ok:1, why:"Верно. Автобус это on"},
+    {stem:"We're <u></u> a taxi, we'll be there in ten minutes.", ru:"мы в такси", opts:["in","on","at"], ok:0, why:"Верно. Машина и такси это in"},
+    {stem:"Let's meet <u></u> the gate.", ru:"встретимся у выхода на посадку", opts:["in","on","at"], ok:2, why:"Верно. Точка, где встречаются"},
+    {stem:"She lives <u></u> Barcelona.", ru:"она живёт в Барселоне", opts:["in","on","at"], ok:0, why:"Верно. Город это in"},
+    {stem:"I met him <u></u> a party.", ru:"познакомилась с ним на вечеринке", opts:["in","on","at"], ok:2, why:"Верно. Место для занятия это at"}
+  ]);
+
+  /* ========== 19. какая фраза правильная ========== */
+  choiceBlock("ex5", [
+    {stem:"1", opts:["I'm meeting with my friend at ten.","I'm meeting my friend at ten."], ok:1, why:"Верно. meet без with"},
+    {stem:"2", opts:["Tomorrow I'm taking an exam at nine in the morning.","Tomorrow I'm passing the exam at nine morning."], ok:0, why:"Верно. take an exam, и at nine in the morning"},
+    {stem:"3", opts:["I'm going to rent a flat near the city centre.","I'm going to rent a flat nearby city center."], ok:0, why:"Верно. near the centre"},
+    {stem:"4", opts:["Are you going to apply the documents this autumn?","Are you going to apply to a university this autumn?"], ok:1, why:"Верно. apply без «документов»"},
+    {stem:"5", opts:["We're having dinner at their place on Friday.","We're eating dinner at their place in Friday."], ok:0, why:"Верно. have dinner, on Friday"},
+    {stem:"6", opts:["We agreed on last week.","We agreed last week."], ok:1, why:"Верно. last week без предлога"},
+    {stem:"7", opts:["I go to the work by bus.","I go to work by bus."], ok:1, why:"Верно. work без артикля"},
+    {stem:"8", opts:["She's a teacher at a school in Moscow.","She's teacher at school in Moscow."], ok:0, why:"Верно. Профессия с артиклем"}
+  ], true);
+
+  /* ========== 20. глагол и предлог ========== */
+  choiceBlock("ex6", [
+    {stem:"It depends <u></u> the price.", ru:"это зависит от цены", opts:["on","from","of"], ok:0, why:"Верно. depend on"},
+    {stem:"Can you wait <u></u> me? I'll be ready in five minutes.", ru:"подожди меня", opts:["for","to","-"], ok:0, why:"Верно. wait for"},
+    {stem:"I listen <u></u> podcasts on the way to work.", ru:"слушаю подкасты по дороге", opts:["to","-","at"], ok:0, why:"Верно. listen to"},
+    {stem:"I'm thinking <u></u> moving abroad.", ru:"я думаю о переезде", opts:["about","on","for"], ok:0, why:"Верно. think about"},
+    {stem:"I agree <u></u> you.", ru:"я с тобой согласна", opts:["with","to","on"], ok:0, why:"Верно. agree with человеком"},
+    {stem:"We arrive <u></u> Barcelona at six.", ru:"прилетаем в Барселону в шесть", opts:["in","at","to"], ok:0, why:"Верно. arrive in в город"},
+    {stem:"We arrive <u></u> the airport two hours before the flight.", ru:"приезжаем в аэропорт за два часа", opts:["at","in","to"], ok:0, why:"Верно. arrive at в точку"},
+    {stem:"She's looking <u></u> a flat near the university.", ru:"она ищет квартиру рядом с университетом", opts:["for","at","after"], ok:0, why:"Верно. look for это искать"},
+    {stem:"I apologised <u></u> being late.", ru:"я извинилась за опоздание", opts:["for","about","of"], ok:0, why:"Верно. apologise for"},
+    {stem:"He answered <u></u> my question in two words.", ru:"он ответил на вопрос двумя словами", opts:["-","to","on"], ok:0, why:"Верно. answer без предлога"}
+  ]);
+
+  /* ========== 21. собери фразу ========== */
+  buildBlock("ex7", [
+    {ru:"Я встречаюсь с подругой в десять в субботу.",
+     words:["I'm","meeting","a","friend","at","ten","on","Saturday"],
+     ok:"I'm meeting a friend at ten on Saturday"},
+    {ru:"Я собираюсь подавать документы в университет этой осенью.",
+     words:["I'm","going","to","apply","to","a","university","this","autumn"],
+     ok:"I'm going to apply to a university this autumn"},
+    {ru:"Мы ужинаем у них дома в пятницу вечером.",
+     words:["We're","having","dinner","at","their","place","on","Friday","evening"],
+     ok:"We're having dinner at their place on Friday evening"},
+    {ru:"Я сдаю экзамен в девять утра.",
+     words:["I'm","taking","an","exam","at","nine","in","the","morning"],
+     ok:"I'm taking an exam at nine in the morning"},
+    {ru:"Она живёт недалеко от центра города.",
+     words:["She","lives","near","the","city","centre"],
+     ok:"She lives near the city centre"},
+    {ru:"Это зависит от погоды на выходных.",
+     words:["It","depends","on","the","weather","at","the","weekend"],
+     ok:"It depends on the weather at the weekend"}
+  ]);
+
+  /* ========== 22. подстановка ========== */
+  drillBlock("dr1", [
+    {f:"I'm meeting <b>a friend</b> at six.", bank:["my tutor","my sister","a client","the whole group"]},
+    {f:"I have a class <b>on Monday morning</b>.", bank:["on Wednesday evening","at nine on Friday","at the weekend","every Tuesday"]},
+    {f:"It depends on <b>the price</b>.", bank:["the weather","my schedule","how much time I have","what they say"]},
+    {f:"I'm going to apply to <b>a university</b> next year.", bank:["a language school","two universities","a programme in Spain"]},
+    {f:"She's <b>at work</b> until six.", bank:["at university","at home","in the office","on the bus"]},
+    {f:"I'll take <b>an exam</b> in June.", bank:["a taxi","a shower","a day off","a break"]}
+  ]);
+
+  /* ========== 23. неделя по часам ========== */
+  listBlock("sp1", [
+    "Во сколько ты встаёшь в будни и во сколько в выходные.",
+    "Что у тебя в среду и во сколько это начинается.",
+    "Когда ты обычно занимаешься английским: день, время.",
+    "Что ты делаешь по вечерам, а что только на выходных.",
+    "Когда у тебя следующий экзамен или зачёт.",
+    "Во сколько ты обычно добираешься домой."
+  ]);
+
+  /* ========== 24. места ========== */
+  listBlock("sp2", [
+    "Где лежит твой паспорт и где лежат документы.",
+    "Где ты сейчас и где будешь через два часа.",
+    "В каком городе ты живёшь и в какой части города.",
+    "Где вы обычно встречаетесь с друзьями.",
+    "На чём ты добираешься до работы и сколько это занимает.",
+    "Где ты учишься английскому: дома, в офисе, в дороге."
+  ]);
+
+  /* ========== 25. вопросы с предлогами ========== */
+  listBlock("sp3", [
+    "What does your week depend on?",
+    "What are you thinking about these days?",
+    "What do you usually listen to?",
+    "Who do you talk to when you need advice?",
+    "What are you waiting for right now?",
+    "What are you good at?",
+    "Which university would you like to apply to?",
+    "What do you usually worry about before an exam?"
+  ]);
+
+  /* ========== 26. минута без остановки ========== */
+  listBlock("sp4", [
+    "Твой обычный вторник с утра до вечера, по времени.",
+    "Квартира или комната, в которой ты сейчас находишься: что где стоит.",
+    "Город, в который ты хочешь поехать, и что там где находится."
+  ]);
+
+  /* ========== 27. переведи вслух ========== */
+  listBlock("sp5", [
+    "Я живу недалеко от центра.",
+    "В субботу я встречаюсь с подругой в десять.",
+    "Завтра я сдаю экзамен в девять утра.",
+    "Я езжу на работу на автобусе, это занимает полчаса.",
+    "Она в университете, учится на дизайнера.",
+    "Это зависит от погоды.",
+    "Я подаю документы в университет этой осенью.",
+    "Мы ужинаем у них в пятницу вечером.",
+    "Я жду ответ из университета.",
+    "Я прихожу домой около восьми.",
+    "Он в больнице, у него была операция.",
+    "Мы прилетаем в Барселону в шесть вечера.",
+    "Я думаю о переезде в следующем году.",
+    "На выходных я не работаю."
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
