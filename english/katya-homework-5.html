@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка после урока 4. Катя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; margin:32px 0 0}
+  .tag.ls{background:#f4f0ea; color:#6b5435}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .pl{width:100%; margin:4px 0 2px}
+  .steps{counter-reset:s; margin:6px 0 0}
+  .steps div{position:relative; padding:9px 0 9px 34px; font-size:16px; border-bottom:1px solid var(--line)}
+  .steps div:last-child{border-bottom:none}
+  .steps div::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:9px;
+    width:23px; height:23px; border-radius:50%; background:var(--tile-2); color:var(--deep);
+    font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .scr .t b{color:var(--accent); font-weight:800}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:12px 16px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; margin-top:12px}
+  .ans.show{display:block}
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:52px; font-weight:800; color:var(--accent)}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .scr .t{font-size:17px}
+  }
+  @media print{
+    body{background:#fff}
+    .card{box-shadow:none; border:1px solid var(--line)}
+    .scr,.note,.hw,.form{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    .rev{display:none}
+    .ans{display:block !important}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+  }
+
+  .pr{display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line)}
+  .pr:last-child{border-bottom:none}
+  .pr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .pr .t{flex:1}
+  .pr .one{font-size:17px; font-weight:700}
+  .pr .many{font-size:17px; font-weight:700; color:var(--deep); margin-top:7px}
+  .pr .many::before{content:"и то же, когда их много: "; font-weight:500; font-size:14px; color:var(--mute); display:block; margin-bottom:2px}
+  .gap{display:inline-block; min-width:104px; border-bottom:2px solid var(--line); margin-right:4px}
+  .hint{display:block; font-weight:500; color:var(--mute); font-size:14px; margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Домашка &middot; после урока 4</div>
+    <h1>Одна вещь<em>и много вещей</em></h1>
+    <p>Два письменных задания. Присылай текстом в телеграм, списком с номерами.</p>
+  </div>
+
+  <div class="note">Новой грамматики нет. Всё с занятия: <b>this is</b> и <b>these are</b>, буква <b>s</b> на конце, <b>it</b> и <b>they</b> вместо названия вещи.</div>
+
+  <div class="tag wd">письменно</div>
+  <h2><span class="num">01</span>Переведи парами</h2>
+  <p class="lead">Десять пар. В каждой сначала про одну вещь, потом то же самое, но вещей несколько. Пиши обе строки, по порядку.</p>
+
+  <div class="form">Это автобус. &rarr; <b>This is a bus.</b><span class="ex">Это автобусы. &rarr; <b>These are buses.</b> Поменялось три слова сразу: this стало these, is стало are, и к вещи добавилась s.</span></div>
+
+  <div class="card">
+    <div class="pr"><div class="n">1</div><div class="t"><div class="one">Это моя сумка.</div><div class="many">Это мои сумки.</div></div></div>
+    <div class="pr"><div class="n">2</div><div class="t"><div class="one">Эта сумка синяя.</div><div class="many">Эти сумки синие.</div></div></div>
+    <div class="pr"><div class="n">3</div><div class="t"><div class="one">Это мой друг.</div><div class="many">Это мои друзья.</div></div></div>
+    <div class="pr"><div class="n">4</div><div class="t"><div class="one">Это моё платье.</div><div class="many">Это мои платья.</div></div></div>
+    <div class="pr"><div class="n">5</div><div class="t"><div class="one">Эта фотография красивая.</div><div class="many">Эти фотографии красивые.</div></div></div>
+    <div class="pr"><div class="n">6</div><div class="t"><div class="one">Это не мой ключ.</div><div class="many">Это не мои ключи.</div></div></div>
+    <div class="pr"><div class="n">7</div><div class="t"><div class="one">Это город.</div><div class="many">Это города.</div></div></div>
+    <div class="pr"><div class="n">8</div><div class="t"><div class="one">Это женщина.</div><div class="many">Это женщины.</div></div></div>
+    <div class="pr"><div class="n">9</div><div class="t"><div class="one">Этот телефон новый.</div><div class="many">Эти телефоны новые.</div></div></div>
+    <div class="pr"><div class="n">10</div><div class="t"><div class="one">Это мой ребёнок.</div><div class="many">Это мои дети.</div></div></div>
+  </div>
+
+  <div class="note">Два места, где легко потерять букву: <b>платье</b> и <b>город</b>. И два слова, которые меняются целиком, а не буквой на конце.</div>
+
+  <div class="tag wd">письменно</div>
+  <h2><span class="num">02</span>Вставь начало фразы</h2>
+  <p class="lead">Восемь строк. В начало поставь <b>This is</b>, <b>These are</b>, <b>It is</b> или <b>They are</b> и выпиши фразу целиком. В скобках подсказано, о чём речь.</p>
+
+  <div class="form"><span class="gap"></span>my book. &rarr; <b>This is my book.</b><span class="ex"><span class="gap"></span>here. (она здесь, про книгу) &rarr; <b>It is here.</b> Вещь уже назвали, второй раз её не называем.</span></div>
+
+  <div class="card">
+    <div class="pr"><div class="n">1</div><div class="t"><div class="one"><span class="gap"></span>my camera.<span class="hint">это моя камера</span></div></div></div>
+    <div class="pr"><div class="n">2</div><div class="t"><div class="one"><span class="gap"></span>new.<span class="hint">она новая, про камеру</span></div></div></div>
+    <div class="pr"><div class="n">3</div><div class="t"><div class="one"><span class="gap"></span>my photos.<span class="hint">это мои фотографии</span></div></div></div>
+    <div class="pr"><div class="n">4</div><div class="t"><div class="one"><span class="gap"></span>nice.<span class="hint">они красивые, про фотографии</span></div></div></div>
+    <div class="pr"><div class="n">5</div><div class="t"><div class="one"><span class="gap"></span>my dress.<span class="hint">это моё платье</span></div></div></div>
+    <div class="pr"><div class="n">6</div><div class="t"><div class="one"><span class="gap"></span>blue.<span class="hint">оно синее, про платье</span></div></div></div>
+    <div class="pr"><div class="n">7</div><div class="t"><div class="one"><span class="gap"></span>my friends.<span class="hint">это мои друзья</span></div></div></div>
+    <div class="pr"><div class="n">8</div><div class="t"><div class="one"><span class="gap"></span>here.<span class="hint">они здесь, про друзей</span></div></div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - оба задания, списком с номерами. В первом по две строки на номер.</p>
+  </div>
+
+  <div class="foot">Катя &middot; домашка после урока 4</div>
+
+</div>
+</body>
+</html>
