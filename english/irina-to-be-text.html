@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашняя работа к уроку 3. Мы, они и это всё</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .pool{display:flex; gap:7px; flex-wrap:wrap; margin-top:4px}
+  .tok{border:1.5px solid var(--line); background:var(--tile); font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; color:var(--ink)}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0;
+    font-size:17px; font-weight:700; line-height:1.5}
+  .say{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
+  .say:last-child{border-bottom:none}
+  .say i{font-style:normal; font-size:13px; font-weight:800; color:var(--mute); min-width:22px; padding-top:3px}
+  .say div{font-size:18px; font-weight:600}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .steps{margin:0; padding-left:7mm; font-size:17px}
+  .steps li{margin:0 0 10px; padding-left:4px}
+  .steps li::marker{color:var(--accent); font-weight:800}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+  }
+  .foot .ver{display:block; margin-top:4px; font-size:.82em; opacity:.75}
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .chain{padding:14px 0; border-bottom:1px solid var(--line)}
+  .chain:last-child{border-bottom:none}
+  .chain .n{font-size:13px; font-weight:800; color:var(--mute); margin-bottom:6px}
+  .chain div.l{font-size:18px; font-weight:600; padding:3px 0}
+  .gap .q{padding:11px 0; border-bottom:1px solid var(--line)}
+  .gap .q:last-child{border-bottom:none}
+  .gap .line{font-size:17px; line-height:2.2}
+  .gap .n{font-size:12px; font-weight:800; color:var(--mute); margin-right:8px}
+  .gap input{font-family:inherit; font-size:16px; font-weight:700; color:var(--deep);
+    border:none; border-bottom:2px solid var(--line); background:transparent;
+    width:118px; padding:2px 4px; text-align:center; outline:none}
+  .gap input:focus{border-bottom-color:var(--accent)}
+  .gap input.y{border-bottom-color:var(--ok); color:var(--ok)}
+  .gap input.n{border-bottom-color:var(--no); color:var(--no)}
+  .gap input.wide{width:170px}
+  .gap .ru{display:block; color:var(--mute); font-size:14px; line-height:1.4; margin-top:-2px}
+  .score{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px;
+    padding-top:12px; border-top:1px solid var(--line)}
+  .score .cnt{font-size:14px; font-weight:800; color:var(--soft)}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:12px 18px}
+  .vi{font-size:17px; font-weight:800}
+  .vi span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:1px}
+  .form .ex{display:block; font-weight:700; color:var(--deep); margin-top:3px; font-size:16px}
+  @media (max-width:420px){
+    .gap input{width:104px; font-size:15px}
+    .gap .line{font-size:16px}
+    .voc{grid-template-columns:1fr}
+  }
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Тренажёр &middot; глагол to be</div>
+    <h1>Текст со скобками.<em>Поставьте глагол в нужную форму</em></h1>
+    <p>Один текст и один разговор. В скобках стоит <b>be</b>, а вы вписываете ту форму, которая нужна в этом месте: <b>am</b>, <b>is</b> или <b>are</b>, где-то с <b>not</b>, где-то в начало вопроса.</p>
+  </div>
+
+  <div class="tag wd">Слова</div>
+  <h2><span class="num">01</span>Шесть новых слов</h2>
+  <p class="lead">Все они дальше встретятся в тексте.</p>
+  <div class="card">
+    <div class="voc">
+      <div class="vi">a hotel<span>отель</span></div>
+      <div class="vi">on holiday<span>в отпуске</span></div>
+      <div class="vi">hungry<span>голодный, голодна</span></div>
+      <div class="vi">ready<span>готов, готова</span></div>
+      <div class="vi">warm<span>тёплый, тепло</span></div>
+      <div class="vi">clean<span>чистый</span></div>
+    </div>
+  </div>
+
+  <h2><span class="num">02</span>Что писать вместо скобок</h2>
+  <p class="lead">Три случая, всё это вы уже проходили.</p>
+  <div class="form">(be)<span class="ex">обычное предложение: I <b>am</b>, he <b>is</b>, they <b>are</b></span></div>
+  <div class="form">(be / not)<span class="ex">отрицание: I <b>am not</b>, he <b>isn't</b>, they <b>aren't</b></span></div>
+  <div class="form">скобка в начале строки<span class="ex">вопрос: <b>Is</b> he a driver? <b>Are</b> you tired?</span></div>
+  <div class="note">В вопросе форма выходит вперёд, а в отрицании остаётся на месте, и за ней встаёт <b>not</b>. Короткая форма и полная одинаково верны: <b>isn't</b> и <b>is not</b>.</div>
+
+  <div class="tag pr">Текст</div>
+  <h2><span class="num">03</span>On holiday</h2>
+  <p class="lead">Четырнадцать строк, один рассказ. Впишите форму и нажмите Enter, строка подсветится сама.</p>
+  <div class="card gap" id="g1"></div>
+
+  <div class="tag pr">Разговор</div>
+  <h2><span class="num">04</span>At the hotel</h2>
+  <p class="lead">Тот же глагол, но здесь много вопросов. Скобка в начале строки значит, что форма идёт первой.</p>
+  <div class="card gap" id="g2"></div>
+
+  <div class="foot">Тренажёр к глаголу to be &middot; текст со скобками</div>
+</div>
+<script>
+(function(){
+  "use strict";
+
+  function norm(s){
+    return s.toLowerCase().replace(/\u2019/g,"'").replace(/\s+/g," ").trim();
+  }
+  function expand(a){
+    var out = [];
+    a.forEach(function(v){
+      out.push(v);
+      var m = norm(v);
+      var pairs = [["isn't","is not"],["aren't","are not"],["i'm","i am"]];
+      pairs.forEach(function(p){
+        if(m.indexOf(p[0]) >= 0) out.push(m.split(p[0]).join(p[1]));
+        if(m.indexOf(p[1]) >= 0) out.push(m.split(p[1]).join(p[0]));
+      });
+    });
+    return out.map(norm);
+  }
+
+  function makeGap(item, idx){
+    var q = document.createElement("div"); q.className = "q";
+    var line = document.createElement("div"); line.className = "line";
+    var n = document.createElement("span"); n.className = "n";
+    n.textContent = (idx < 9 ? "0" : "") + (idx + 1);
+    line.appendChild(n);
+    var parts = item.s.split("%");
+    var answers = item.ok.slice();
+    parts.forEach(function(txt, i){
+      line.appendChild(document.createTextNode(txt));
+      if(i < parts.length - 1){
+        var inp = document.createElement("input");
+        inp.type = "text"; inp.setAttribute("autocapitalize","off");
+        inp.setAttribute("autocomplete","off"); inp.setAttribute("spellcheck","false");
+        if((answers[i] || "").length > 7) inp.className = "wide";
+        var ok = expand([answers[i]].concat(item.alt && item.alt[i] ? item.alt[i] : []));
+        (function(inp, ok){
+          function check(){
+            var v = norm(inp.value);
+            if(!v){ inp.classList.remove("y","n"); return; }
+            var right = ok.indexOf(v) >= 0;
+            inp.classList.toggle("y", right);
+            inp.classList.toggle("n", !right);
+          }
+          inp.addEventListener("blur", check);
+          inp.addEventListener("keydown", function(e){ if(e.key === "Enter") check(); });
+        })(inp, ok);
+        inp.dataset.ans = answers[i];
+        line.appendChild(inp);
+      }
+    });
+    q.appendChild(line);
+    if(item.ru){
+      var ru = document.createElement("span"); ru.className = "ru"; ru.textContent = item.ru;
+      q.appendChild(ru);
+    }
+    q._inputs = Array.prototype.slice.call(line.querySelectorAll("input"));
+    return q;
+  }
+
+  function gapBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    var all = [];
+    items.forEach(function(it, i){
+      var q = makeGap(it, i);
+      host.appendChild(q);
+      all = all.concat(q._inputs);
+    });
+    var bar = document.createElement("div"); bar.className = "score";
+    var cnt = document.createElement("span"); cnt.className = "cnt";
+    var chk = document.createElement("button"); chk.className = "btn"; chk.type = "button";
+    chk.textContent = "Проверить";
+    chk.addEventListener("click", function(){
+      var right = 0, filled = 0;
+      all.forEach(function(inp){
+        inp.dispatchEvent(new Event("blur"));
+        if(inp.value) filled++;
+        if(inp.classList.contains("y")) right++;
+      });
+      cnt.textContent = right + " из " + all.length + " верно" +
+        (filled < all.length ? ", пустых " + (all.length - filled) : "");
+    });
+    var btn = document.createElement("button"); btn.className = "btn"; btn.type = "button";
+    btn.textContent = "Показать ответы";
+    var shown = false;
+    btn.addEventListener("click", function(){
+      shown = !shown;
+      all.forEach(function(inp){
+        if(shown){
+          if(!inp.value){ inp.value = inp.dataset.ans; inp.dataset.filled = "1"; }
+          inp.classList.remove("n"); inp.classList.add("y");
+        } else if(inp.dataset.filled === "1"){
+          inp.value = ""; inp.dataset.filled = ""; inp.classList.remove("y","n");
+        }
+      });
+      btn.textContent = shown ? "Спрятать ответы" : "Показать ответы";
+      btn.classList.toggle("on", shown);
+    });
+    bar.appendChild(chk); bar.appendChild(btn); bar.appendChild(cnt);
+    host.appendChild(bar);
+  }
+
+  gapBlock("g1", [
+    {s:"Hello! My name (be) % Irina.", ok:["is"], ru:"здравствуйте, меня зовут Ирина"},
+    {s:"I (be) % from Khimki.", ok:["am"], ru:"я из Химок"},
+    {s:"I (be) % on holiday.", ok:["am"], ru:"я в отпуске"},
+    {s:"This (be) % my husband.", ok:["is"], ru:"это мой муж"},
+    {s:"He (be) % a driver.", ok:["is"], ru:"он водитель"},
+    {s:"We (be) % tired, but we (be) % happy.", ok:["are","are"], ru:"мы устали, но мы счастливы"},
+    {s:"This (be) % a hotel.", ok:["is"], ru:"это отель"},
+    {s:"My room (be) % warm and clean.", ok:["is"], ru:"моя комната тёплая и чистая"},
+    {s:"It (be / not) % expensive.", ok:["isn't"], ru:"это недорого"},
+    {s:"These (be) % my suitcases.", ok:["are"], ru:"это мои чемоданы"},
+    {s:"My suitcases (be / not) % small.", ok:["aren't"], ru:"мои чемоданы не маленькие"},
+    {s:"My children (be / not) % here.", ok:["aren't"], ru:"детей здесь нет"},
+    {s:"They (be) % at home.", ok:["are"], ru:"они дома"},
+    {s:"I (be) % hungry, but I (be / not) % ready.", ok:["am","am not"], alt:[[],["'m not","m not"]], ru:"я голодна, но я не готова"}
+  ]);
+
+  gapBlock("g2", [
+    {s:"(be) % you Irina?", ok:["Are"], ru:"вы Ирина?"},
+    {s:"Yes. My name (be) % Irina.", ok:["is"], ru:"да, меня зовут Ирина"},
+    {s:"(be) % this your room?", ok:["Is"], ru:"это ваша комната?"},
+    {s:"My room (be) % number twelve.", ok:["is"], ru:"моя комната номер двенадцать"},
+    {s:"(be) % these your keys?", ok:["Are"], ru:"это ваши ключи?"},
+    {s:"These (be / not) % my keys.", ok:["aren't"], ru:"это не мои ключи"},
+    {s:"(be) % your husband here?", ok:["Is"], ru:"ваш муж здесь?"},
+    {s:"He (be / not) % here.", ok:["isn't"], ru:"его здесь нет"},
+    {s:"(be) % you tired?", ok:["Are"], ru:"вы устали?"},
+    {s:"I (be) % tired and hungry.", ok:["am"], ru:"я устала и голодна"},
+    {s:"(be) % your room clean?", ok:["Is"], ru:"ваша комната чистая?"},
+    {s:"My room (be) % warm, but it (be / not) % clean.", ok:["is","isn't"], ru:"комната тёплая, но она не чистая"}
+  ]);
+})();
+</script>
+</body>
+</html>
