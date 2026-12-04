@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 4. There is, this is, it is</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .gap .q{padding:11px 0; border-bottom:1px solid var(--line)}
+  .gap .q:last-child{border-bottom:none}
+  .gap .line{font-size:17px; line-height:2.1}
+  .gap .n{font-size:12px; font-weight:800; color:var(--mute); margin-right:8px}
+  .gap input{font-family:inherit; font-size:16px; font-weight:700; color:var(--deep);
+    border:none; border-bottom:2px solid var(--line); background:transparent;
+    width:124px; padding:2px 4px; text-align:center; outline:none}
+  .gap input:focus{border-bottom-color:var(--accent)}
+  .gap input.y{border-bottom-color:var(--ok); color:var(--ok)}
+  .gap input.n{border-bottom-color:var(--no); color:var(--no)}
+  .gap input.wide{width:180px}
+  .gap .hint{color:var(--mute); font-size:15px; font-weight:600; margin-left:4px}
+  .gap .ru{display:block; color:var(--mute); font-size:14px; line-height:1.4; margin-top:-4px}
+
+  .score{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px;
+    padding-top:12px; border-top:1px solid var(--line)}
+  .score .cnt{font-size:14px; font-weight:800; color:var(--soft)}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .player{margin:0 0 4px}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+
+  .qlist{counter-reset:qn; list-style:none; margin:0; padding:0}
+  .qlist li{counter-increment:qn; position:relative; padding:11px 0 11px 34px; font-size:18px;
+    font-weight:700; border-bottom:1px solid var(--line)}
+  .qlist li:last-child{border-bottom:none}
+  .qlist li span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .qlist li:before{content:counter(qn); position:absolute; left:0; top:12px; width:24px; height:24px;
+    border-radius:50%; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center}
+
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:12px 15px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .rev:hover{background:var(--tile-2)}
+  .hid{display:none; margin-top:12px}
+  .hid.open{display:block}
+  .hid p{margin:0 0 10px; font-size:17px; line-height:1.6}
+  .hid p:last-child{margin-bottom:0}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .gap input{width:106px; font-size:15px}
+    .gap .line{font-size:16px}
+  }
+
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+  .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .res{font-size:14px; font-weight:700; margin-top:9px; min-height:19px}
+  .res.y{color:var(--ok)}
+  .res.n{color:var(--no)}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .tbl{width:100%; border-collapse:collapse; font-size:17px; margin:4px 0 2px}
+  .tbl td{padding:8px 6px; border-bottom:1px solid var(--line)}
+  .tbl td:first-child{font-weight:700; color:var(--deep); width:42%}
+  .tbl tr:last-child td{border-bottom:none}
+  .scr .t span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .wrong-right{display:flex; gap:10px; align-items:baseline; padding:10px 0;
+    border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .wrong-right:last-child{border-bottom:none}
+  .wrong-right .w{color:var(--no); font-weight:700; text-decoration:line-through}
+  .wrong-right .r{color:var(--ok); font-weight:700}
+  .wrong-right .c{color:var(--mute); font-size:14px; width:100%}
+</style><style>
+  .chain{padding:9px 0; border-bottom:1px solid var(--line)}
+  .chain:last-of-type{border-bottom:none}
+  .chain .n{color:var(--mute); font-size:15px}
+  .chain .l{font-size:18px; font-weight:700; color:var(--deep); margin-top:2px}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+  .q .stem{font-size:18px; font-weight:700}
+  .gap .q{padding:13px 0}
+  .ver{display:block; font-size:12px; color:var(--mute); margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Вероника &middot; домашка к уроку про отель</div>
+    <h1>There is, this is, it is<em>четыре начала, которые путаются</em></h1>
+    <p>Четыре задания. Первые два с кнопками прямо здесь, страница проверяет сама. Третье письменно, четвёртое голосовым.</p>
+  </div>
+
+  <div class="note">Все слова отсюда мы сегодня разобрали: номер, ванная, ресепшен, проблемы. Новых нет.</div>
+
+  <a class="lnk" href="hotel-lesson-1.html">
+    <div class="t">Если забылось, правило и слова тут &rarr;</div>
+    <div class="u">страница урока, разделы 01-02 и 03-04</div>
+  </a>
+
+  <div class="card">
+    <h3>Чем они отличаются</h3>
+    <div class="form">there is / there are<span class="ex">называешь в первый раз, что где есть: There is a kettle in the room. There are two beds.</span></div>
+    <div class="form">it is / they are<span class="ex">про то, что уже назвали: There is a kettle. It is new.</span></div>
+    <div class="form">this is / these are<span class="ex">показываешь на то, что рядом: This is my key card. These are my suitcases.</span></div>
+    <div class="form">this / these + слово<span class="ex">этот, эти: This room is noisy. These towels are dirty.</span></div>
+
+    <h3>Как выбрать за две секунды</h3>
+    <div class="chain">
+      <div class="n">Называю, что в номере есть, в первый раз?</div>
+      <div class="l">there is (один) &middot; there are (несколько)</div>
+    </div>
+    <div class="chain">
+      <div class="n">Про это уже сказали, и я продолжаю?</div>
+      <div class="l">it is (один) &middot; they are (несколько)</div>
+    </div>
+    <div class="chain">
+      <div class="n">Показываю рукой на то, что рядом?</div>
+      <div class="l">this is (один) &middot; these are (несколько)</div>
+    </div>
+    <div class="chain">
+      <div class="n">После «этот» идёт слово: этот номер, эти полотенца?</div>
+      <div class="l">this room &middot; these towels, без is</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Так не собирается</h3>
+    <div class="wrong-right">
+      <span class="w">There is very small.</span><span class="r">It is very small.</span>
+      <span class="c">про уже названное говорим it, а не there</span>
+    </div>
+    <div class="wrong-right">
+      <span class="w">This is towels.</span><span class="r">These are towels.</span>
+      <span class="c">полотенец несколько, значит these are</span>
+    </div>
+    <div class="wrong-right">
+      <span class="w">There are a kettle.</span><span class="r">There is a kettle.</span>
+      <span class="c">чайник один</span>
+    </div>
+    <div class="wrong-right">
+      <span class="w">It are clean.</span><span class="r">They are clean.</span>
+      <span class="c">it только про один предмет</span>
+    </div>
+    <div class="wrong-right">
+      <span class="w">This towels are dirty.</span><span class="r">These towels are dirty.</span>
+      <span class="c">перед словом во множественном стоит these</span>
+    </div>
+  </div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">01</span>Что тут в начале</h2>
+  <p class="lead">Двенадцать пунктов. Тыкаешь в вариант, страница сразу говорит, то или не то, и объясняет почему.</p>
+  <div class="card gap" id="c1"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">02</span>Вторая фраза</h2>
+  <p class="lead">Первое предложение дано. Выбери второе, которое к нему подходит.</p>
+  <div class="card gap" id="c2"></div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">03</span>Переведи восемь кусочков</h2>
+  <p class="lead">Самое важное задание. В каждом кусочке две-три фразы подряд: сначала называешь, потом говоришь про это же. Подсказок нет, где какое начало, решаешь сама.</p>
+
+  <div class="card">
+    <h3>Как это выглядит</h3>
+    <div class="chain">
+      <div class="n">В отеле есть бассейн. Он маленький.</div>
+      <div class="l">There is a pool in the hotel. It is small.</div>
+    </div>
+    <p class="small">Первая фраза называет, поэтому <b>there is</b>. Вторая про него же, поэтому <b>it is</b>.</p>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">В номере есть чайник. Он новый.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">В ванной есть полотенца. Они чистые.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Это моя ключ-карта. Она не работает.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Это полотенца. Они грязные. Можете принести чистые?</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">В номере есть балкон? Он большой?</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Этот номер шумный. Кондиционера тут нет.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">В отеле есть лифт? Нет, лифта нет.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">У кровати есть розетки. Они не работают.</div></div>
+  </div>
+
+  <div class="tag sp">голосовым</div>
+  <h2><span class="num">04</span>Расскажи про свой номер</h2>
+  <p class="lead">Минута вслух. Про тот номер, где ты сейчас, или про любой, в котором жила. Нужны все четыре начала.</p>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Что в номере есть: мебель, техника, вид из окна.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Про каждое скажи, какое оно: новое, чистое, маленькое, шумное.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Чего в номере нет, а тебе хотелось бы.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Что есть в самом отеле: лифт, завтрак, бассейн.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Что бы ты попросила на ресепшене прямо сейчас.</div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 3, восемь кусочков с номерами.</p>
+    <p><b>Голосовым</b> - задание 4, минута про номер.</p>
+    <p class="small">Задания 1 и 2 страница проверяет сама, присылать их не надо.</p>
+  </div>
+
+  <div class="foot">Вероника &middot; домашка к уроку про отель<span class="ver">05.12.2026</span></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  choiceBlock("c1", [
+    {stem:"<u></u> a kettle in the room.", ru:"в номере есть чайник", opts:["There is","It is","This is"], ok:0,
+      why:"Верно. Называешь в первый раз, что в номере есть.",
+      no:"Не то. It и this идут про то, что уже назвали или на что показываешь."},
+    {stem:"There is a balcony. <u></u> very big.", ru:"там есть балкон, он очень большой", opts:["It is","There is"], ok:0,
+      why:"Верно. Балкон уже назвали, дальше про него говорим it.",
+      no:"Не то. Второй раз there не повторяют."},
+    {stem:"<u></u> towels in the bathroom.", ru:"в ванной есть полотенца", opts:["There are","These are"], ok:0,
+      why:"Верно. Называешь, что в ванной есть.",
+      no:"Не то. These are это когда показываешь на них рукой."},
+    {stem:"<u></u> my key card.", ru:"это моя ключ-карта, протягиваешь её", opts:["This is","There is"], ok:0,
+      why:"Верно. Показываешь на то, что в руке.",
+      no:"Не то. There is про то, что где-то находится."},
+    {stem:"<u></u> two beds in the room.", ru:"в номере две кровати", opts:["There are","They are"], ok:0,
+      why:"Верно. Кроватей несколько, и ты называешь их впервые.",
+      no:"Не то. They are идёт про уже названное."},
+    {stem:"The towels are new. <u></u> clean.", ru:"полотенца новые, они чистые", opts:["They are","There are"], ok:0,
+      why:"Верно. Про уже названное и во множественном числе - they are.",
+      no:"Не то. There are снова называет, а они уже названы."},
+    {stem:"<u></u> pillows are dirty.", ru:"эти подушки грязные", opts:["These","This"], ok:0,
+      why:"Верно. Подушек несколько, значит these, и слово идёт сразу после.",
+      no:"Не то. This стоит перед одним предметом."},
+    {stem:"<u></u> room is very noisy.", ru:"этот номер очень шумный", opts:["This","These"], ok:0,
+      why:"Верно. Номер один.",
+      no:"Не то. These бывает только перед множественным числом."},
+    {stem:"Is <u></u> hot water in the bathroom?", ru:"в ванной есть горячая вода", opts:["there","it"], ok:0,
+      why:"Верно. Спрашиваешь, есть ли она вообще.",
+      no:"Не то. Is it про то, какое оно, а не есть ли оно."},
+    {stem:"The hairdryer is old. <u></u> broken.", ru:"фен старый, он сломан", opts:["It is","There is"], ok:0,
+      why:"Верно. Фен уже назвали.",
+      no:"Не то. There is начинает новое, а фен уже в разговоре."},
+    {stem:"<u></u> are my suitcases.", ru:"это мои чемоданы, показываешь на них", opts:["These","This"], ok:0,
+      why:"Верно. Чемоданов несколько.",
+      no:"Не то. This is бывает только про один."},
+    {stem:"<u></u> isn't a lift in the hotel.", ru:"в отеле нет лифта", opts:["There","It"], ok:0,
+      why:"Верно. Говоришь, что лифта нет вообще.",
+      no:"Не то. It isn't говорит, каким что-то не является."}
+  ]);
+
+  choiceBlock("c2", [
+    {stem:"There is a kettle in the room.", opts:["It is new.","There is new."], ok:0,
+      why:"Верно. Чайник назвали, дальше it.",
+      no:"Не то. There is снова начинает фразу с нуля."},
+    {stem:"There are two towels on the bed.", opts:["They are clean.","It is clean."], ok:0,
+      why:"Верно. Полотенец два, значит they are.",
+      no:"Не то. It про один предмет."},
+    {stem:"This is my key card.", opts:["It doesn't work.","They don't work."], ok:0,
+      why:"Верно. Карта одна.",
+      no:"Не то. They про несколько."},
+    {stem:"These are my suitcases.", opts:["They are heavy.","It is heavy."], ok:0,
+      why:"Верно. Чемоданов несколько.",
+      no:"Не то. It отвечает за один предмет."},
+    {stem:"There is a problem with the shower.", opts:["There is broken.","It is broken."], ok:1,
+      why:"Верно. Душ уже назвали, значит it is.",
+      no:"Не то. После there is должно идти то, что есть, а не какое оно."},
+    {stem:"There are sockets near the bed.", opts:["They don't work.","There don't work."], ok:0,
+      why:"Верно. Розетки назвали, дальше they.",
+      no:"Не то. There так не продолжают."}
+  ], true);
+
+})();
+</script>
+
+</body>
+</html>
