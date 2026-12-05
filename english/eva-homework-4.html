@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 4. Артикли и предлоги</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  h3{font-size:16px; font-weight:800; margin:0 0 8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+
+  .player{background:var(--tile); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 14px; margin:14px 0}
+  .player .cap{font-size:13px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--deep); margin-bottom:10px}
+  .player audio{width:100%; display:block}
+  .player .hint{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .dial{display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line)}
+  .dial:last-child{border-bottom:none}
+  .dial .who{font-size:13px; font-weight:800; color:var(--accent); min-width:44px; padding-top:3px}
+  .dial .txt{flex:1; font-size:17px}
+  .gap{display:inline-block; min-width:54px; border-bottom:2px dotted var(--accent);
+    text-align:center; color:var(--accent); font-weight:800; font-size:13px; margin:0 2px}
+
+  .ask{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .ask:last-child{border-bottom:none}
+  .ask .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .ask .t{flex:1; font-size:18px; font-weight:700}
+
+  .ru-line{padding:12px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .ru-line:last-child{border-bottom:none}
+  .ru-line .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:5px; margin-right:4px}
+  .ru-line .t{flex:1; font-size:18px; font-weight:600}
+
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px}
+  .voc div{border-bottom:1px solid var(--line); padding:8px 0; font-size:16px}
+  .voc div b{display:block; color:var(--deep); font-weight:800}
+  .voc div span{color:var(--mute); font-size:14px}
+
+  .must{margin:0; padding-left:20px}
+  .must li{margin:7px 0; font-size:17px}
+  .must li b{color:var(--deep)}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:26px 0 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px; margin:0}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.ls{background:#eef6fb; color:#1f5b80}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.pr{background:#f3eefa; color:#5b3a8a}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ask .t, .ru-line .t{font-size:17px}
+    .voc{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; домашка к уроку 4</div>
+    <h1>Артикли и предлоги<em>узнать, услышать, перевести</em></h1>
+    <p>Четыре задания: кнопки с проверкой, запись на слух, настроение недели и перевод.</p>
+  </div>
+
+  <div class="tag pr">с проверкой на странице</div>
+  <h2><span class="num">01</span>Пятнадцать предложений</h2>
+  <p class="lead">Артикли и предлоги вперемешку. Нажимай вариант, страница сразу говорит, верно или нет. Присылать ничего не нужно, но сделать надо до остальных заданий.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag ls">на слух</div>
+  <h2><span class="num">02</span>Разговор про неделю</h2>
+  <p class="lead">Мия и Дэн обсуждают, как прошла неделя. Послушай два раза, потом впиши пропущенные слова.</p>
+
+  <div class="player">
+    <div class="cap">Запись &middot; 1:07</div>
+    <audio controls preload="none" src="eva-week-talk.mp3?v=1"></audio>
+    <p class="hint">Первый раз слушай целиком, не останавливая. Второй раз можно с остановками.</p>
+  </div>
+
+  <div class="card">
+    <h3>Что писать в пропуски</h3>
+    <p class="lead" style="margin-bottom:0">В каждом пропуске одно маленькое слово: артикль (<b>a</b>, <b>an</b>, <b>the</b>) или предлог (<b>at</b>, <b>in</b>, <b>on</b>, <b>for</b>). В одном месте не нужно ничего - там пиши прочерк. Ответ присылаешь списком: <b>1 on, 2 the</b> и так далее.</p>
+  </div>
+
+  <div class="card">
+    <div class="dial"><div class="who">Dan</div><div class="txt">Hi Mia, how is your week going?</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt">Honestly, I'm drained. I have <span class="gap">1</span> exam <span class="gap">2</span> Friday, and I work on it every evening.</div></div>
+    <div class="dial"><div class="who">Dan</div><div class="txt"><span class="gap">3</span> Friday? Isn't it <span class="gap">4</span> December?</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt">They're moving it. I take <span class="gap">5</span> exam <span class="gap">6</span> nine <span class="gap">7</span> the morning, so I'm not going to sleep much.</div></div>
+    <div class="dial"><div class="who">Dan</div><div class="txt">And are you ready?</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt">Almost. If I pass it, I'm taking <span class="gap">8</span> taxi home instead of <span class="gap">9</span> bus.</div></div>
+    <div class="dial"><div class="who">Dan</div><div class="txt">Good plan. What about the weekend?</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt"><span class="gap">10</span> Saturday I'm staying <span class="gap">11</span> bed until eleven. <span class="gap">12</span> the afternoon I'm meeting my sister in the city centre.</div></div>
+    <div class="dial"><div class="who">Dan</div><div class="txt">Sounds chilled.</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt">It is. We're having lunch <span class="gap">13</span> a small place near the station, and then we're going to the cinema <span class="gap">14</span> foot.</div></div>
+    <div class="dial"><div class="who">Dan</div><div class="txt">I'm a bit overwhelmed this week. I have three deadlines.</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt">When is the first one?</div></div>
+    <div class="dial"><div class="who">Dan</div><div class="txt"><span class="gap">15</span> the end of the month. But my boss needs a decision <span class="gap">16</span> two weeks.</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt">Then make the decision <span class="gap">17</span> Monday morning and forget about it.</div></div>
+    <div class="dial"><div class="who">Dan</div><div class="txt">You're right. Let's have <span class="gap">18</span> coffee at the weekend.</div></div>
+    <div class="dial"><div class="who">Mia</div><div class="txt">Perfect. I'll wait <span class="gap">19</span> your message.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">03</span>Четыре вопроса по записи</h2>
+  <p class="lead">Коротко, но целым предложением.</p>
+
+  <div class="card">
+    <div class="ask"><div class="n">1</div><div class="t">When is Mia taking her exam?</div></div>
+    <div class="ask"><div class="n">2</div><div class="t">How is she getting home if she passes?</div></div>
+    <div class="ask"><div class="n">3</div><div class="t">What is she doing on Saturday afternoon?</div></div>
+    <div class="ask"><div class="n">4</div><div class="t">When does Dan need to make his decision?</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">04</span>Какой ты бываешь за неделю</h2>
+  <p class="lead">Слова с занятия. Девять предложений, по одному на каждое слово: когда ты такой бываешь и когда такой будешь.</p>
+
+  <div class="card">
+    <div class="voc">
+      <div><b>irritated</b><span>раздражённая</span></div>
+      <div><b>cheerful</b><span>весёлая, бодрая</span></div>
+      <div><b>overwhelmed</b><span>задавленная, не справляюсь</span></div>
+      <div><b>chilled</b><span>расслабленная</span></div>
+      <div><b>content</b><span>довольная</span></div>
+      <div><b>pensive</b><span>задумчивая</span></div>
+      <div><b>drained</b><span>выжатая, без сил</span></div>
+      <div><b>considerate</b><span>внимательная к другим</span></div>
+      <div><b>light-hearted</b><span>беззаботная</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Правила этого задания</h3>
+    <ul class="must">
+      <li>в каждом предложении <b>есть предлог времени</b>: <b>on Monday</b>, <b>at seven</b>, <b>in the evening</b>, <b>at the weekend</b>, <b>in December</b></li>
+      <li>три предложения из девяти - <b>про будущую неделю</b>: <b>I'm going to be drained on Friday because...</b></li>
+      <li>не просто «я такая», а почему: <b>I feel chilled on Sunday mornings because nobody writes to me</b></li>
+    </ul>
+    <p class="small">Образец: <b>I'm always irritated at seven in the morning, but I'm cheerful after coffee.</b></p>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">05</span>Перевод, десять предложений</h2>
+  <p class="lead">Те самые места, где предлог и артикль решают всё. Пиши сразу по-английски, не собирай фразу со слова на слово.</p>
+
+  <div class="card">
+    <div class="ru-line"><div class="n">1</div><div class="t">Я жду ответ из университета.</div></div>
+    <div class="ru-line"><div class="n">2</div><div class="t">В субботу утром я поеду в центр на автобусе.</div></div>
+    <div class="ru-line"><div class="n">3</div><div class="t">Я встречаю её каждое утро в автобусе, а не в такси.</div></div>
+    <div class="ru-line"><div class="n">4</div><div class="t">Если я опоздаю, я тебе напишу.</div></div>
+    <div class="ru-line"><div class="n">5</div><div class="t">Он вернётся через две недели.</div></div>
+    <div class="ru-line"><div class="n">6</div><div class="t">Она архитектор и работает в небольшой компании.</div></div>
+    <div class="ru-line"><div class="n">7</div><div class="t">Я не беру чемодан, только ручную кладь.</div></div>
+    <div class="ru-line"><div class="n">8</div><div class="t">Поезд всегда приходит вовремя.</div></div>
+    <div class="ru-line"><div class="n">9</div><div class="t">Я приму решение в понедельник утром.</div></div>
+    <div class="ru-line"><div class="n">10</div><div class="t">В конце месяца я подаю документы в университет.</div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 02, девятнадцать пропусков списком, задание 03, четыре ответа, задание 04, девять предложений, и задание 05, десять переводов.</p>
+    <p>Задание 01 проверяет себя само, присылать его не надо.</p>
+    <p class="small">И доделай, пожалуйста, задание 02 из прошлой домашки - те цепочки, которые остались.</p>
+  </div>
+
+  <div class="foot">Домашка к уроку 4 &middot; артикли и предлоги
+    <span class="ver">обновлено 05.12.2026</span></div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  choiceBlock("ex1", [
+    {stem:"I'm waiting <u></u> an answer from the university.", ru:"жду ответ из университета",
+     opts:["for","-","to"], ok:0, why:"Верно. По-русски предлога нет, по-английски wait всегда с for"},
+    {stem:"She goes to work <u></u> bus every day.", ru:"ездит на работу на автобусе",
+     opts:["by","on","in"], ok:0, why:"Верно. Способ добраться - by bus, by car, by train"},
+    {stem:"I meet my friend <u></u> the bus every morning.", ru:"встречаю подругу в автобусе",
+     opts:["on","in","at"], ok:0, why:"Верно. В большом транспорте on: on the bus, on the plane"},
+    {stem:"The train always comes <u></u> time, minute for minute.", ru:"поезд всегда приходит вовремя",
+     opts:["on","in","at"], ok:0, why:"Верно. on time - минута в минуту. in time - успеть к чему-то"},
+    {stem:"I'll be back <u></u> two weeks.", ru:"вернусь через две недели",
+     opts:["in","after","through"], ok:0, why:"Верно. Через столько-то времени вперёд - это in"},
+    {stem:"She's <u></u> honest person.", ru:"она честный человек",
+     opts:["an","a","the"], ok:0, why:"Верно. h не читается, слышно гласный"},
+    {stem:"I usually have <u></u> breakfast at eight.", ru:"обычно завтракаю в восемь",
+     opts:["-","a","the"], ok:0, why:"Верно. Еда в таких сочетаниях идёт без артикля"},
+    {stem:"He's studying at <u></u> university in Spain.", ru:"учится в университете в Испании",
+     opts:["a","an","the"], ok:0, why:"Верно. Слышно «ю», это согласный звук"},
+    {stem:"Let's have coffee <u></u> the weekend.", ru:"давай выпьем кофе на выходных",
+     opts:["at","on","in"], ok:0, why:"Верно. at the weekend - готовое сочетание"},
+    {stem:"My flight leaves <u></u> ten <u></u> the evening.", ru:"рейс в десять вечера",
+     opts:["at ... in","in ... at","on ... in"], ok:0, tall:true, why:"Верно. Точка на часах - at, часть суток - in"},
+    {stem:"I live <u></u> the city centre.", ru:"живу в центре города",
+     opts:["in","at","on"], ok:0, why:"Верно. Внутри пространства - in"},
+    {stem:"Can you turn on <u></u> radio?", ru:"включи радио",
+     opts:["the","a","-"], ok:0, why:"Верно. the radio, но watch TV без артикля"},
+    {stem:"<u></u> students get a discount here.", ru:"студентам тут скидка",
+     opts:["-","The"], ok:0, why:"Верно. Студенты вообще, как класс людей"},
+    {stem:"She's calling me <u></u> Monday morning.", ru:"она звонит мне в понедельник утром",
+     opts:["on","in","at"], ok:0, why:"Верно. Есть день недели - значит on, даже если дальше morning"},
+    {stem:"I'm going to apply <u></u> a visa <u></u> December.", ru:"буду подавать на визу в декабре",
+     opts:["for ... in","to ... on","for ... on"], ok:0, tall:true, why:"Верно. apply for a visa, но apply to a university"}
+  ], false);
+})();
+</script>
+
+</body>
+</html>
