@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка к уроку 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.rev,.screen-only{display:none !important}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- числа ---------- */
+  .numgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:0 16px; margin:4px 0}
+  .ni{display:flex; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--line)}
+  .ni b{min-width:28px; color:var(--accent); font-weight:800; font-size:15px}
+  .ni span{font-weight:700; font-size:16px}
+  .ni i{font-style:normal; color:var(--mute); font-size:13px; margin-left:auto}
+  @media (max-width:520px){ .numgrid{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English from scratch &middot; домашка к уроку 5</div>
+    <h1>Домашнее задание.<em>we, they, форма are и our, their</em></h1>
+    <p>Пять заданий, минут двадцать пять. Три делаешь прямо здесь, кнопками, присылать их не надо. Одно присылаешь голосовым, одно текстом.</p>
+  </div>
+
+  <div class="note"><b>Главное на эту домашку:</b> если их много, на слове стоит <b>s</b>, а глагол становится <b>are</b>. Две вещи сразу, и проверять надо обе.</div>
+
+  <div class="tag sp">задание 1</div>
+  <h2><span class="num">01</span>Расскажи про своих голосом</h2>
+  <p class="lead">Запиши голосовое на 20-30 секунд и пришли мне в телеграм. Про настоящих своих, не выдуманных.</p>
+
+  <div class="card">
+    <p>Что должно прозвучать:</p>
+    <div class="goals">
+      <div class="goal"><span>1</span><div>кто у тебя есть: дети, родители, друзья, коллеги. Фраза через <b>they</b> или через <b>my</b> плюс слово с <b>s</b></div></div>
+      <div class="goal"><span>2</span><div>где они сейчас: дома, на работе, здесь. Снова <b>they</b></div></div>
+      <div class="goal"><span>3</span><div>одна фраза про себя вместе с кем-то, через <b>we</b>: мы дома, мы заняты, мы вместе</div></div>
+      <div class="goal"><span>4</span><div><b>два отрицания</b> про нескольких: их нет дома, они сегодня не свободны, мы не на работе</div></div>
+      <div class="goal"><span>5</span><div>одна фраза со словом <b>our</b> или <b>their</b>: наши дети, их родители</div></div>
+    </div>
+    <div class="note">Не читай с листа. С паузами и своими словами лучше, чем гладко по бумажке.</div>
+  </div>
+
+  <div class="tag pr">задание 2</div>
+  <h2><span class="num">02</span>is или are</h2>
+  <p class="lead">Кнопками, присылать не надо. Смотри на слово перед пропуском: их один или несколько.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">задание 3</div>
+  <h2><span class="num">03</span>Чьё это</h2>
+  <p class="lead">Первая фраза подсказывает, чей. Напоминание: <b>our</b> когда я внутри, <b>their</b> когда меня там нет.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag pr">задание 4</div>
+  <h2><span class="num">04</span>Какая фраза собрана правильно</h2>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag wd">задание 5</div>
+  <h2><span class="num">05</span>Напиши текстом</h2>
+  <p class="lead">Три части. Пиши сама, в урок подглядывай только если совсем встала.</p>
+
+  <h3>Часть А. Переделай в множественное</h3>
+  <div class="card">
+    <p class="lead">Был один - стало несколько. Меняется слово и меняется глагол.</p>
+    <div class="note">Как это выглядит: <b>My son is here.</b> становится <b>My sons are here.</b></div>
+    <div class="goals">
+      <div class="goal"><span>1</span><div>My friend is nice.</div></div>
+      <div class="goal"><span>2</span><div>My sister is at home.</div></div>
+      <div class="goal"><span>3</span><div>My client is here.</div></div>
+      <div class="goal"><span>4</span><div>His kid is funny.</div></div>
+      <div class="goal"><span>5</span><div>Her brother is busy.</div></div>
+      <div class="goal"><span>6</span><div>My colleague is not free today.</div></div>
+    </div>
+  </div>
+
+  <h3>Часть Б. Напиши по-английски</h3>
+  <div class="card">
+    <div class="goals">
+      <div class="goal"><span>1</span><div>Мы дома.</div></div>
+      <div class="goal"><span>2</span><div>Они мои родители.</div></div>
+      <div class="goal"><span>3</span><div>Мои дети весёлые.</div></div>
+      <div class="goal"><span>4</span><div>Наши клиенты сегодня заняты.</div></div>
+      <div class="goal"><span>5</span><div>Их нет на работе.</div></div>
+      <div class="goal"><span>6</span><div>Мои коллеги не злятся.</div></div>
+    </div>
+  </div>
+
+  <h3>Часть В. Диалог целиком</h3>
+  <div class="card">
+    <p class="lead">Шесть реплик, переведи все. Каждую с новой строки.</p>
+    <div class="goals">
+      <div class="goal"><span>-</span><div>Привет! Как дела?</div></div>
+      <div class="goal"><span>-</span><div>Хорошо, но я занята. Мои дети дома.</div></div>
+      <div class="goal"><span>-</span><div>Сколько им лет?</div></div>
+      <div class="goal"><span>-</span><div>Сыну десять, дочери шесть.</div></div>
+      <div class="goal"><span>-</span><div>А твои родители? Как они?</div></div>
+      <div class="goal"><span>-</span><div>Они хорошо. Они сегодня не на работе.</div></div>
+    </div>
+  </div>
+
+  <div class="tag">итог</div>
+  <h2><span class="num">06</span>Что прислать</h2>
+
+  <div class="hw">
+    <h3>в телеграм</h3>
+    <p><b>Голосовым:</b> задание 1, рассказ про своих.</p>
+    <p><b>Текстом:</b> задание 5, все три части.</p>
+    <p class="small">Задания 2, 3 и 4 присылать не надо, они проверяются кнопками прямо здесь.</p>
+    <p class="small">Если осталась недоделанной прошлая домашка - сначала она. Она важнее новой: там то, на чём мы сейчас стоим.</p>
+  </div>
+
+  <div class="foot">Кристина &middot; английский для поездок и живого общения</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function onClick(id, fn){ var el = document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+  /* ---------- спрятать перевод ---------- */
+  var card = document.getElementById("phrasesCard");
+  onClick("hideRu", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  /* ---------- диалог ---------- */
+  var dlg = document.getElementById("dlg");
+  var hideBtns = document.querySelectorAll("[data-hide]");
+  for(var h=0;h<hideBtns.length;h++){
+    hideBtns[h].addEventListener("click", function(){
+      var on = dlg.classList.toggle("hide-" + this.getAttribute("data-hide"));
+      this.classList.toggle("on", on);
+    });
+  }
+
+  /* ---------- словарь ---------- */
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+  /* ---------- выбор варианта ---------- */
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  /* ---------- сборка фразы ---------- */
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.innerHTML = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  /* ---------- раскрывашки ---------- */
+  function revealBlock(id, items, withSound){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var w = document.createElement("div"); w.className = "pair";
+      var b = document.createElement("button"); b.className = "rev"; b.type = "button";
+      b.textContent = p.ru;
+      var a = document.createElement("div"); a.className = "ans";
+      a.innerHTML = withSound
+        ? p.en + ' '
+        : p.en;
+      b.addEventListener("click", function(){ a.classList.toggle("show"); });
+      w.appendChild(b); w.appendChild(a);
+      host.appendChild(w);
+    });
+  }
+
+
+  /* ========== 02. is или are ========== */
+  choiceBlock("ex1", [
+    {stem:'My parents <u></u> at work.', ru:'мои родители на работе', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'My brother <u></u> at home.', ru:'мой брат дома', opts:["is","are"], ok:0, why:"Верно. Брат один"},
+    {stem:'We <u></u> busy today.', ru:'мы сегодня заняты', opts:["is","are"], ok:1, why:"Верно. У we всегда are"},
+    {stem:'Their kids <u></u> funny.', ru:'их дети весёлые', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'Her daughter <u></u> here.', ru:'её дочь здесь', opts:["is","are"], ok:0, why:"Верно. Дочь одна"},
+    {stem:'They <u></u> my colleagues.', ru:'они мои коллеги', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'Our clients <u></u> not free today.', ru:'наши клиенты сегодня не свободны', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'My friend <u></u> not angry.', ru:'мой друг не злится', opts:["is","are"], ok:0, why:"Верно. Друг один"}
+  ]);
+
+  /* ========== 03. чьё это ========== */
+  choiceBlock("ex2", [
+    {stem:'She is my mom. <u></u> name is Olga.', ru:'её зовут Ольга', opts:["His","Her","Their"], ok:1, why:"Верно"},
+    {stem:'My friends and I are at work. <u></u> clients are here.', ru:'наши клиенты здесь', opts:["Our","Their","My"], ok:0, why:"Верно. Я внутри, значит our"},
+    {stem:'They are my colleagues. <u></u> kids are at home.', ru:'их дети дома', opts:["Our","Their","His"], ok:1, why:"Верно. Меня там нет"},
+    {stem:'He is my husband. <u></u> parents are nice.', ru:'его родители хорошие', opts:["His","Her","Our"], ok:0, why:"Верно"},
+    {stem:'I am Lyuba. <u></u> kids are funny.', ru:'мои дети весёлые', opts:["My","Our","Your"], ok:0, why:"Верно. Я одна, значит my"},
+    {stem:'You are my client. <u></u> daughter is six.', ru:'вашей дочери шесть', opts:["Your","Her","Their"], ok:0, why:"Верно"},
+    {stem:'My husband and I are here. <u></u> friends are at home.', ru:'наши друзья дома', opts:["Their","Our","My"], ok:1, why:"Верно"},
+    {stem:'My parents are at home. <u></u> names are Anna and Ivan.', ru:'их зовут Анна и Иван', opts:["His","Our","Their"], ok:2, why:"Верно"}
+  ]);
+
+  /* ========== 04. какая фраза собрана правильно ========== */
+  choiceBlock("ex3", [
+    {stem:'Мои коллеги хорошие.', opts:["My colleagues is nice.","My colleagues are nice.","My colleague are nice."], ok:1, why:"Верно. И s на слове, и are"},
+    {stem:'Моя подруга хорошая.', opts:["My friend is nice.","My friends are nice."], ok:0, why:"Верно. Она одна, s не нужна"},
+    {stem:'Мы не дома.', opts:["We is not at home.","We not are at home.","We are not at home."], ok:2, why:"Верно. not после глагола"},
+    {stem:'Их дети здесь.', opts:["Their kids are here.","Their kid are here.","Their kids is here."], ok:0, why:"Верно"},
+    {stem:'Наши родители сегодня свободны.', opts:["Our parents is free today.","Our parents are free today."], ok:1, why:"Верно"},
+    {stem:'Они мои клиенты.', opts:["They are my client.","They is my clients.","They are my clients."], ok:2, why:"Верно. Их много в обоих местах фразы"}
+  ], true);
+
+})();
+</script>
+</body>
+</html>
