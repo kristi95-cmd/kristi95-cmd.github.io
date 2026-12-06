@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 5. Множественное: we, they, our, their</title>
+<title>Урок 5. we, they, our, their и множественное</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -202,6 +202,35 @@
   .tag.sp{background:#f4f0ea; color:#6b5435}
   .tag + h2{margin-top:6px}
   .tag + h2 + .lead{margin-top:2px}
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent); padding:0 12px 9px 0; border-bottom:2px solid var(--line); white-space:nowrap}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800}
+  .tbl .v{font-weight:800; color:var(--deep); white-space:nowrap}
+  .tbl .r{color:var(--soft); font-size:15px}
+  .tbl .ex{color:var(--mute); font-size:15px}
+  .tbl .no{color:var(--mute); font-size:14px; font-style:italic}
+  @media (max-width:540px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .r, .tbl .ex{font-size:13px}
+  .wr-row{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--line)}
+  .wr-row:last-child{border-bottom:none}
+  .wr-row .one{font-weight:700; font-size:17px}
+  .wr-row .one em{display:block; font-style:normal; font-weight:500; color:var(--soft); font-size:14px; margin-top:2px}
+  .wr-row input{font:inherit; font-size:17px; font-weight:700; color:var(--deep);
+    width:100%; padding:9px 12px; border:2px solid var(--line); border-radius:10px;
+    background:#fff; outline:none; transition:border-color .15s, background .15s}
+  .wr-row input:focus{border-color:var(--accent)}
+  .wr-row input.ok{border-color:var(--ok); background:var(--ok-bg); color:var(--ok)}
+  @media (max-width:520px){ .wr-row{grid-template-columns:1fr; gap:6px} }
+  @media print{ .wr-row input{border:none; border-bottom:1.5px solid #bbb; border-radius:0; background:none}
+    .wr-row input::placeholder{color:transparent} }
 </style>
 </head>
 <body>
@@ -210,15 +239,15 @@
 
   <div class="top">
     <div class="kicker">English from scratch &middot; урок 5</div>
-    <h1>Когда их много.<em>we, they, форма are и притяжательные our, their</em></h1>
-    <p>До сих пор ты говорила про одного: я, ты, он, она. Сегодня учимся говорить про нескольких сразу: мои родители, наши клиенты, мы, они. Правило тут одно, и дальше оно просто повторяется.</p>
+    <h1>Когда их много.<em>we и they, потом our и their, потом буква s</em></h1>
+    <p>Занятие идёт тремя шагами, и каждый закрывается упражнениями. Сначала два новых местоимения и глагол к ним. Потом притяжательные к этим местоимениям. И только в конце, отдельно и подробно, как слово превращается во множественное.</p>
   </div>
 
   <div class="card goals">
-    <div class="goal"><span>&rarr;</span><div>Когда людей или вещей много, к слову добавляется <b>s</b>: friend &rarr; friends. А глагол становится <b>are</b>.</div></div>
-    <div class="goal"><span>&rarr;</span><div>Два новых слова вместо имён: <b>we</b> (мы) и <b>they</b> (они). У обоих тоже <b>are</b>, и эту форму ты уже знаешь по <b>you</b>.</div></div>
-    <div class="goal"><span>&rarr;</span><div>Притяжательные к ним: <b>our</b> (наш) и <b>their</b> (их). Заодно соберём всю таблицу целиком, от my до their.</div></div>
-    <div class="goal"><span>&rarr;</span><div>И восемь новых слов, которые без множественного не живут: родители, дети, клиенты, коллеги.</div></div>
+    <div class="goal"><span>1</span><div><b>Шаг первый.</b> <b>we</b> и <b>they</b>, и какая у них форма глагола. Разделы 02-06.</div></div>
+    <div class="goal"><span>2</span><div><b>Шаг второй.</b> <b>our</b> и <b>their</b>, и вся таблица притяжательных целиком. Разделы 07-09.</div></div>
+    <div class="goal"><span>3</span><div><b>Шаг третий.</b> Как из одного слова получается много: <b>s</b>, <b>es</b>, <b>ies</b> и четыре слова-исключения. Разделы 10-13.</div></div>
+    <div class="goal"><span>4</span><div>И в конце всё вместе: собрать фразу, сказать вслух, поговорить. Разделы 14-15.</div></div>
   </div>
 
   <div class="tag pr">разогрев</div>
@@ -232,123 +261,160 @@
       <div class="goal"><span>3</span><div>Скажи про сестру или брата: где он, свободен ли сегодня.</div></div>
       <div class="goal"><span>4</span><div>И старое, то, что мы чиним каждый раз: откуда ты, по словам. Where + are + you + from.</div></div>
     </div>
-    <div class="note"><b>Про isn't ты дошла сама.</b> Ты написала, что поняла: <b>isn't</b> это то же самое, что <b>is not</b>, просто сжатое. Это именно то, как надо. Правило, до которого дошла сама, уже не забудешь.</div>
-    <div class="note">Домашку к прошлому занятию разбираем здесь же. Если осталась недоделанной, доделываем вслух вместе, это не повод её пропускать.</div>
+    <div class="note"><b>Про isn't ты дошла сама.</b> Ты написала, что поняла: <b>isn't</b> это то же самое, что <b>is not</b>, просто сжатое. Правило, до которого дошла сама, уже не забудешь.</div>
+    <div class="note">Домашку к прошлому занятию разбираем здесь же. Если осталась недоделанной, доделываем вслух вместе.</div>
   </div>
 
-  <div class="tag">напоминание</div>
-  <h2><span class="num">02</span>Что у нас было до сегодня</h2>
+  <div class="tag">шаг первый</div>
+  <h2><span class="num">02</span>Формы глагола, их всего три</h2>
 
   <div class="card">
+    <p>Вот что у тебя уже есть. Три формы, и ни одной новой сегодня не появится.</p>
     <div class="conj">
       <div class="p">I</div><div class="v">am</div><div class="r">I am at home.</div>
       <div class="p">you</div><div class="v">are</div><div class="r">You are my friend.</div>
       <div class="p">he, she, it</div><div class="v">is</div><div class="r">She is at work.</div>
     </div>
-    <p>Сегодня мы в эту таблицу дописываем одну строчку. И форма в ней уже знакомая: та же <b>are</b>, что у <b>you</b>.</p>
   </div>
 
-  <div class="tag">новое правило</div>
-  <h2><span class="num">03</span>Много чего-то: к слову добавляется s</h2>
+  <div class="tag">шаг первый</div>
+  <h2><span class="num">03</span>Два новых слова: we и they</h2>
 
   <div class="card">
-    <p>В русском слово меняется целиком: друг - друзья, ребёнок - дети. В английском почти всегда просто добавляется <b>s</b> в конец, и всё.</p>
-    <div class="form">слово <span class="plus">+</span> s <span class="plus">=</span> их много
-      <span class="ex">friend &rarr; friends &nbsp;&nbsp; sister &rarr; sisters &nbsp;&nbsp; client &rarr; clients</span></div>
-    <p>И вот главное, ради чего мы здесь. Если их много, глагол становится <b>are</b>.</p>
+    <p>Пока ты умела говорить только про одного. Сегодня добавляются два слова про нескольких.</p>
     <div class="conj">
-      <div class="p">My friend</div><div class="v">is</div><div class="r">nice. один друг</div>
-      <div class="p">My friends</div><div class="v">are</div><div class="r">nice. друзей несколько</div>
+      <div class="p">we</div><div class="v">мы</div><div class="r">я и ещё кто-то: я и муж, я и сестра, я и коллеги</div>
+      <div class="p">they</div><div class="v">они</div><div class="r">несколько других, я в них не вхожу</div>
+    </div>
+    <p>Признак, по которому выбирать, один: <b>я внутри или нет</b>. Если я внутри, это <b>we</b>. Если меня там нет, это <b>they</b>.</p>
+
+    <h3>Какой у них глагол</h3>
+    <p>Тот же самый <b>are</b>, который ты знаешь по <b>you</b>. Новой формы нет, просто к ней добавились два слова.</p>
+    <div class="conj">
+      <div class="p">I</div><div class="v">am</div><div class="r">I am busy.</div>
+      <div class="p">he, she, it</div><div class="v">is</div><div class="r">He is busy.</div>
+      <div class="p">you, we, they</div><div class="v">are</div><div class="r">You are busy. We are busy. They are busy.</div>
+    </div>
+    <div class="wrong-right">
+      <div class="wr n">We is at home<small>у we форма are, как у you</small></div>
+      <div class="wr y">We are at home</div>
+      <div class="wr n">They at home<small>глагол не выкидываем, он нужен всегда</small></div>
+      <div class="wr y">They are at home</div>
+    </div>
+    <div class="note">По-русски мы говорим «мы дома», без всякого глагола. По-английски он стоит обязательно. Это та же ловушка, что была с <b>I am</b>, просто в новом месте.</div>
+    <div class="note">Вопросы, которые ты уже умеешь, работают и тут, меняется только слово: <b>How are they?</b>, <b>Where are they?</b>, <b>How old are they?</b></div>
+  </div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">04</span>Три слова, которые понадобятся сегодня</h2>
+  <div class="card"><div class="voc" id="voc0"></div></div>
+  <div class="card">
+    <div class="note"><b>nice и fine это не одно и то же.</b> <b>fine</b> про самочувствие, это ответ на «как дела». <b>nice</b> про человека или вещь: хороший, приятный. <b>My friend is nice</b>, но <b>I am fine</b>.</div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">05</span>Каким словом их назвать</h2>
+  <p class="lead">Проверяй по признаку: я внутри или нет.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">06</span>am, is или are</h2>
+  <p class="lead">Все три формы вперемешку, старые и новые слова вместе.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag">шаг второй</div>
+  <h2><span class="num">07</span>Притяжательные: our и their</h2>
+
+  <div class="card">
+    <p>У каждого местоимения есть своя пара: слово, которое отвечает на вопрос «чей». Четыре таких у тебя уже есть, сегодня добавляются последние два, и таблица закрывается полностью.</p>
+    <div class="conj conj4">
+      <div class="p">I</div><div class="v">my</div><div class="sh">мой, моя, мои</div><div class="r">My sister is at home.</div>
+      <div class="p">you</div><div class="v">your</div><div class="sh">твой, ваш</div><div class="r">Your brother is nice.</div>
+      <div class="p">he</div><div class="v">his</div><div class="sh">его</div><div class="r">His son is here.</div>
+      <div class="p">she</div><div class="v">her</div><div class="sh">её</div><div class="r">Her name is Anna.</div>
+      <div class="p">it</div><div class="v">its</div><div class="sh">его, её про вещь</div><div class="r">пока просто узнавай, в упражнениях сегодня не будет</div>
+      <div class="p">we</div><div class="v">our</div><div class="sh">наш, наша, наши</div><div class="r">Our daughter is six.</div>
+      <div class="p">they</div><div class="v">their</div><div class="sh">их</div><div class="r">Their mom is at work.</div>
+    </div>
+    <div class="note">Признак тот же, что был с <b>we</b> и <b>they</b>: я внутри - <b>our</b>, меня там нет - <b>their</b>.</div>
+    <div class="note"><b>our</b> читается как «ауэ», <b>their</b> как «зэа». Второе звучит ровно как <b>there</b>, но пишется иначе. Сегодня нам нужно только <b>their</b>.</div>
+    <div class="note">Притяжательное всегда стоит <b>перед</b> своим словом и само не меняется: <b>our son</b>, <b>our daughter</b>, <b>our friend</b>. Меняется то, что после него.</div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">08</span>Чьё это</h2>
+  <p class="lead">Первая фраза подсказывает, чей. Выбирай по ней, а не по переводу.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">09</span>Собери фразу</h2>
+  <p class="lead">Нажимай слова по порядку. Слово из строки можно вернуть назад.</p>
+  <div class="card build" id="ex4"></div>
+
+  <div class="tag">шаг третий</div>
+  <h2><span class="num">10</span>Когда их много: буква s на конце</h2>
+
+  <div class="card">
+    <p>В русском «друг - друзья, сестра - сёстры, ребёнок - дети»: слово меняется по-разному, и предсказать трудно. В английском почти всегда одно действие: добавить <b>s</b>.</p>
+    <div class="form">слово <span class="plus">+</span> s
+      <span class="ex">friend - friends &middot; sister - sisters &middot; client - clients &middot; son - sons</span></div>
+
+    <h3>Три случая, когда добавляется не s, а es</h3>
+    <p>Если слово кончается на шипящий или свистящий звук, одна <b>s</b> к нему не приклеивается, язык не успевает. Тогда ставим <b>es</b>, и получается лишний слог.</p>
+    <table class="tbl">
+      <tr><th>на что кончается</th><th>что добавляем</th><th>пример</th></tr>
+      <tr><td class="k">s, ss, x, ch, sh</td><td class="v">es</td><td class="ex">bus - buses, dress - dresses, box - boxes, watch - watches</td></tr>
+      <tr><td class="k">согласная и y</td><td class="v">y уходит, ставим ies</td><td class="ex">city - cities, family - families</td></tr>
+      <tr><td class="k">гласная и y</td><td class="v">просто s</td><td class="ex">day - days, key - keys</td></tr>
+    </table>
+
+    <h3>Четыре слова меняются целиком</h3>
+    <p>Их немного, и они как раз самые частые. Проще запомнить парами.</p>
+    <table class="tbl">
+      <tr><th>один</th><th>несколько</th><th>перевод</th></tr>
+      <tr><td class="k">man</td><td class="v">men</td><td class="r">мужчина - мужчины</td></tr>
+      <tr><td class="k">woman</td><td class="v">women</td><td class="r">женщина - женщины</td></tr>
+      <tr><td class="k">child</td><td class="v">children</td><td class="r">ребёнок - дети</td></tr>
+      <tr><td class="k">person</td><td class="v">people</td><td class="r">человек - люди</td></tr>
+    </table>
+    <div class="note"><b>people</b> это уже «люди», поэтому <b>peoples</b> не говорят. И глагол с ним <b>are</b>: <b>People are nice</b>.</div>
+    <div class="note"><b>children</b> знать надо, но в речи чаще скажут <b>kids</b>. Оно собирается как все: kid, kids.</div>
+
+    <h3>И сразу главное, ради чего мы здесь</h3>
+    <p>Если их много, глагол становится <b>are</b>. Слово во множественном это те же самые «они», просто названные.</p>
+    <div class="conj">
+      <div class="p">My friend</div><div class="v">is</div><div class="r">nice. он один</div>
+      <div class="p">My friends</div><div class="v">are</div><div class="r">nice. их несколько, то есть they</div>
     </div>
     <div class="wrong-right">
       <div class="wr n">My friends is nice<small>их много, значит are</small></div>
       <div class="wr y">My friends are nice</div>
-      <div class="wr n">My parents nice<small>глагол не выкидываем, он нужен всегда</small></div>
-      <div class="wr y">My parents are nice</div>
+      <div class="wr n">They are my client<small>если их несколько, s нужна в обоих местах</small></div>
+      <div class="wr y">They are my clients</div>
     </div>
-    <div class="note">По-русски мы говорим «мои родители хорошие», без всякого глагола. По-английски глагол стоит обязательно, и он здесь <b>are</b>. Это та же ловушка, что была с <b>I am</b>, просто в новом месте.</div>
   </div>
-
-  <div class="tag">новое правило</div>
-  <h2><span class="num">04</span>we и they: мы и они</h2>
-
-  <div class="card">
-    <p>Чтобы не повторять каждый раз «мои родители», «мои клиенты», есть два коротких слова.</p>
-    <div class="conj">
-      <div class="p">we</div><div class="v">мы</div><div class="r">я и ещё кто-то: я и муж, я и сестра, я и коллеги</div>
-      <div class="p">they</div><div class="v">они</div><div class="r">несколько других: и про людей, и про вещи</div>
-    </div>
-    <p>Форма у обоих одна и та же, и она тебе знакома:</p>
-    <div class="conj">
-      <div class="p">I</div><div class="v">am</div><div class="r">I am busy.</div>
-      <div class="p">he, she, it</div><div class="v">is</div><div class="r">He is busy.</div>
-      <div class="p">you, we, they</div><div class="v">are</div><div class="r">We are busy. They are busy.</div>
-    </div>
-    <div class="note"><b>Формы всего три, новых нет.</b> Сегодня ты не учишь новый глагол, ты только узнаёшь, кому ещё достаётся <b>are</b>.</div>
-    <div class="note">Вопросы, которые ты уже умеешь, здесь работают так же, меняется только слово: <b>How are they?</b>, <b>How old are they?</b>, <b>Where are they?</b></div>
-  </div>
-
-  <div class="tag">новое правило</div>
-  <h2><span class="num">05</span>Вся таблица притяжательных целиком</h2>
-
-  <div class="card">
-    <p>Про своих ты уже говорила: <b>my</b>, <b>your</b>, <b>his</b>, <b>her</b>. Сегодня добавляются последние два, и таблица закрывается полностью.</p>
-    <div class="conj conj4">
-      <div class="p">I</div><div class="v">my</div><div class="sh">мой, моя, мои</div><div class="r">My parents are at home.</div>
-      <div class="p">you</div><div class="v">your</div><div class="sh">твой, ваш</div><div class="r">Your kids are nice.</div>
-      <div class="p">he</div><div class="v">his</div><div class="sh">его</div><div class="r">His sister is at work.</div>
-      <div class="p">she</div><div class="v">her</div><div class="sh">её</div><div class="r">Her name is Anna.</div>
-      <div class="p">it</div><div class="v">its</div><div class="sh">его, её про вещь</div><div class="r">пока просто узнавай, в упражнениях сегодня не будет</div>
-      <div class="p">we</div><div class="v">our</div><div class="sh">наш, наша, наши</div><div class="r">Our clients are here.</div>
-      <div class="p">they</div><div class="v">their</div><div class="sh">их</div><div class="r">Their kids are at home.</div>
-    </div>
-    <div class="note"><b>Слово после них не меняется.</b> Что мой друг, что мои друзья - притяжательное одно и то же: <b>my friend</b>, <b>my friends</b>. Меняется только само слово и глагол.</div>
-    <div class="note"><b>our читается как «ауэ», their как «зэа».</b> Второе звучит ровно как <b>there</b>, но пишется иначе. Сегодня нам нужно только <b>their</b>.</div>
-  </div>
-
-  <div class="tag pr">практика</div>
-  <h2><span class="num">06</span>is или are</h2>
-  <p class="lead">Жми на вариант, сразу увидишь, верно или нет.</p>
-  <div class="card" id="ex1"></div>
-
-  <div class="tag pr">практика</div>
-  <h2><span class="num">07</span>Какая фраза собрана правильно</h2>
-  <p class="lead">Здесь сразу две вещи: буква s на слове и форма глагола.</p>
-  <div class="card" id="ex2"></div>
 
   <div class="tag wd">слова</div>
-  <h2><span class="num">08</span>Восемь новых слов</h2>
-  <p class="lead">Первые пять почти всегда стоят во множественном, поэтому с ними сразу are.</p>
-  <div class="card"><div class="voc" id="voc1"></div></div>
-
-  <div class="card">
-    <div class="note"><b>kids, а не children.</b> Есть слово <b>children</b>, но оно меняется не по правилу, и мы его пока не трогаем. <b>kids</b> живое, обычное и собирается как все: kid &rarr; kids.</div>
-    <div class="note"><b>colleagues</b> пишется страшно, а читается просто: «кОлигз». Выучи его как картинку, не по буквам.</div>
-    <div class="note"><b>nice и fine это не одно и то же.</b> <b>fine</b> про самочувствие, это ответ на «как дела». <b>nice</b> про человека или вещь: хороший, приятный. <b>My friends are nice</b>, но <b>I am fine</b>.</div>
-  </div>
+  <h2><span class="num">11</span>Сделай из одного несколько</h2>
+  <p class="lead">Слева слово, когда он один. Впиши справа то же слово, когда их много. Правило только что разобрали: обычно <b>s</b>, после шипящего <b>es</b>, согласная и y дают <b>ies</b>. Рамка зеленеет, когда верно.</p>
+  <div class="card" id="voc1"></div>
 
   <div class="tag pr">практика</div>
-  <h2><span class="num">09</span>Каким словом их назвать</h2>
-  <p class="lead">Я называю людей, ты выбираешь местоимение.</p>
-  <div class="card" id="ex3"></div>
+  <h2><span class="num">12</span>Один или несколько</h2>
+  <div class="card" id="ex5"></div>
 
   <div class="tag pr">практика</div>
-  <h2><span class="num">10</span>Чьё это: my, your, his, her, our, their</h2>
-  <p class="lead">Главное упражнение на притяжательные. Смотри на первую фразу, она подсказывает, чьё.</p>
-  <div class="card" id="ex4"></div>
-
-  <div class="tag pr">практика</div>
-  <h2><span class="num">11</span>Собери фразу</h2>
-  <p class="lead">Нажимай слова по порядку. Слово из строки можно вернуть назад.</p>
-  <div class="card build" id="ex5"></div>
-
-  <div class="tag pr">практика</div>
-  <h2><span class="num">12</span>Скажи вслух по-английски</h2>
-  <p class="lead">Сначала говоришь сама, вслух, и только потом открываешь ответ.</p>
+  <h2><span class="num">13</span>is или are, когда их много</h2>
+  <p class="lead">Смотри на слово перед пропуском: он один или их несколько.</p>
   <div class="card" id="ex6"></div>
 
+  <div class="tag pr">всё вместе</div>
+  <h2><span class="num">14</span>Скажи вслух по-английски</h2>
+  <p class="lead">Главное упражнение на странице. Сначала говоришь сама, вслух, и только потом открываешь ответ.</p>
+  <div class="card" id="ex7"></div>
+
   <div class="tag sp">разговор</div>
-  <h2><span class="num">13</span>Диалог: про своих</h2>
+  <h2><span class="num">15</span>Диалог: про своих</h2>
   <p class="lead">Читаем вслух по ролям, потом прячем одну роль и ты говоришь за неё сама.</p>
 
   <div class="card">
@@ -377,36 +443,36 @@
   <div class="note"><b>Второй круг - про тебя по-настоящему.</b> Я спрашиваю про твоих, ты отвечаешь как есть. В каждом ответе должно быть одно множественное: мои дети, мои родители, мои клиенты, мы.</div>
 
   <div class="tag sp">домашка</div>
-  <h2><span class="num">14</span>Домашнее задание</h2>
+  <h2><span class="num">16</span>Домашнее задание</h2>
 
   <div class="hw">
     <h3>домашка на отдельной странице</h3>
     <p>Все задания здесь: <a href="https://kristi95-cmd.github.io/english/we-they-homework.html" style="color:#ffd1e2">we-they-homework</a></p>
-    <p class="small">Пять заданий. Три делаются прямо на той странице кнопками, присылать их не надо. Голосовым идёт рассказ про своих, текстом - перевод.</p>
+    <p class="small">Шесть заданий, и они идут теми же тремя шагами, что и занятие. Четыре делаются прямо на той странице кнопками, присылать их не надо. Голосовым идёт рассказ про своих, текстом - перевод.</p>
     <p class="small">Делай двумя подходами в разные дни. И если прошлая домашка осталась недоделанной - сначала она, она важнее новой.</p>
   </div>
 
   <div class="tag">итог</div>
-  <h2><span class="num">15</span>Фразы урока</h2>
-  <p class="lead">Всё сегодняшнее одним списком. Кнопка «спрятать перевод» пригодится дома.</p>
+  <h2><span class="num">17</span>Фразы урока</h2>
+  <p class="lead">Всё сегодняшнее одним списком, по тем же трём шагам. Кнопка «спрятать перевод» пригодится дома.</p>
 
   <div class="card" id="phrasesCard">
     <div class="ph"><div class="n">01</div><div class="txt"><div class="en">We are at home.</div><div class="ru">мы дома</div></div></div>
-    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">They are my parents.</div><div class="ru">они мои родители</div></div></div>
-    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">My friends are nice.</div><div class="ru">мои друзья хорошие</div></div></div>
-    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">My kids are here.</div><div class="ru">мои дети здесь</div></div></div>
-    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">Our clients are here.</div><div class="ru">наши клиенты здесь</div></div></div>
-    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">Their names are Anna and Ivan.</div><div class="ru">их зовут Анна и Иван</div></div></div>
-    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">We are not at work.</div><div class="ru">мы не на работе</div></div></div>
-    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">They are not at home.</div><div class="ru">их нет дома</div></div></div>
-    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">We are busy today.</div><div class="ru">мы сегодня заняты</div></div></div>
-    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">They are free today.</div><div class="ru">они сегодня свободны</div></div></div>
-    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">My colleagues are nice.</div><div class="ru">мои коллеги хорошие</div></div></div>
-    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">We are together.</div><div class="ru">мы вместе</div></div></div>
-    <div class="ph"><div class="n">13</div><div class="txt"><div class="en">They are funny.</div><div class="ru">они весёлые</div></div></div>
-    <div class="ph"><div class="n">14</div><div class="txt"><div class="en">How old are they?</div><div class="ru">сколько им лет</div></div></div>
-    <div class="ph"><div class="n">15</div><div class="txt"><div class="en">How are your parents?</div><div class="ru">как твои родители</div></div></div>
-    <div class="ph"><div class="n">16</div><div class="txt"><div class="en">My parents are at work.</div><div class="ru">мои родители на работе</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">We are busy today.</div><div class="ru">мы сегодня заняты</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">We are together.</div><div class="ru">мы вместе</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">They are at work.</div><div class="ru">они на работе</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">They are not here.</div><div class="ru">их здесь нет</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">Our daughter is six.</div><div class="ru">нашей дочери шесть</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">Our son is at home.</div><div class="ru">наш сын дома</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Their mom is at work.</div><div class="ru">их мама на работе</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">Their names are Anna and Ivan.</div><div class="ru">их зовут Анна и Иван</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">My friends are nice.</div><div class="ru">мои друзья хорошие</div></div></div>
+    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">My kids are here.</div><div class="ru">мои дети здесь</div></div></div>
+    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">My parents are at home.</div><div class="ru">мои родители дома</div></div></div>
+    <div class="ph"><div class="n">13</div><div class="txt"><div class="en">Our clients are here.</div><div class="ru">наши клиенты здесь</div></div></div>
+    <div class="ph"><div class="n">14</div><div class="txt"><div class="en">My colleagues are funny.</div><div class="ru">мои коллеги весёлые</div></div></div>
+    <div class="ph"><div class="n">15</div><div class="txt"><div class="en">People are nice.</div><div class="ru">люди хорошие</div></div></div>
+    <div class="ph"><div class="n">16</div><div class="txt"><div class="en">How old are they?</div><div class="ru">сколько им лет</div></div></div>
     <div class="bar"><button class="btn" id="hideRu" type="button">Спрятать перевод</button></div>
   </div>
 
@@ -532,90 +598,135 @@
     });
   }
 
+  function writeBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var r = document.createElement("div"); r.className = "wr-row";
+      var one = document.createElement("div"); one.className = "one";
+      one.innerHTML = it.one + '<em>' + it.ru + '</em>';
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.placeholder = "когда их много";
+      inp.setAttribute("autocomplete", "off");
+      inp.setAttribute("autocapitalize", "off");
+      inp.spellcheck = false;
+      inp.addEventListener("input", function(){
+        var v = inp.value.trim().toLowerCase();
+        if(v === it.many) inp.className = "ok"; else inp.className = "";
+      });
+      r.appendChild(one); r.appendChild(inp);
+      host.appendChild(r);
+    });
+  }
 
 
-  /* ========== 06. is или are ========== */
-  choiceBlock("ex1", [
-    {stem:'My friends <u></u> nice.', ru:'мои друзья хорошие', opts:["is","are"], ok:1, why:"Верно. Друзей много, значит are"},
-    {stem:'We <u></u> at home.', ru:'мы дома', opts:["is","are"], ok:1, why:"Верно. У we всегда are"},
-    {stem:'My sister <u></u> at work.', ru:'моя сестра на работе', opts:["is","are"], ok:0, why:"Верно. Сестра одна, значит is"},
-    {stem:'They <u></u> my parents.', ru:'они мои родители', opts:["is","are"], ok:1, why:"Верно. У they всегда are"},
-    {stem:'My kids <u></u> here.', ru:'мои дети здесь', opts:["is","are"], ok:1, why:"Верно"},
-    {stem:'He <u></u> my brother.', ru:'он мой брат', opts:["is","are"], ok:0, why:"Верно. Он один"},
-    {stem:'Our clients <u></u> busy today.', ru:'наши клиенты сегодня заняты', opts:["is","are"], ok:1, why:"Верно"},
-    {stem:'Her daughter <u></u> six.', ru:'её дочери шесть', opts:["is","are"], ok:0, why:"Верно. Дочь одна"}
-  ]);
-
-  /* ========== 07. какая фраза собрана правильно ========== */
-  choiceBlock("ex2", [
-    {stem:'Мои друзья хорошие.', opts:["My friend is nice.","My friends is nice.","My friends are nice."], ok:2, why:"Верно. И s на слове, и are"},
-    {stem:'Мой друг хороший.', opts:["My friend is nice.","My friends are nice."], ok:0, why:"Верно. Друг один, s не нужна"},
-    {stem:'Мои родители дома.', opts:["My parents is at home.","My parents are at home.","My parents at home."], ok:1, why:"Верно"},
-    {stem:'Мы не на работе.', opts:["We are not at work.","We is not at work.","We not are at work."], ok:0, why:"Верно. not после глагола, как в прошлый раз"},
-    {stem:'Они мои коллеги.', opts:["They are my colleague.","They is my colleagues.","They are my colleagues."], ok:2, why:"Верно. Их много в обоих местах фразы"},
-    {stem:'Её дети здесь.', opts:["Her kids is here.","Her kids are here."], ok:1, why:"Верно"},
-    {stem:'Наши клиенты сегодня не свободны.', opts:["Our clients are not free today.","Our clients is not free today."], ok:0, why:"Верно"},
-    {stem:'Их дети весёлые.', opts:["Their kids are funny.","Their kid are funny.","Their kids is funny."], ok:0, why:"Верно"}
-  ], true);
-
-  /* ========== 08. новые слова ========== */
-  vocab("voc1", [
-    ["parents", "родители"],
-    ["kids", "дети"],
-    ["friends", "друзья"],
-    ["clients", "клиенты"],
-    ["colleagues", "коллеги, кОлигз"],
+  /* ========== 04. три слова ========== */
+  vocab("voc0", [
     ["nice", "хороший, приятный"],
     ["funny", "весёлый, смешной"],
     ["together", "вместе"]
   ]);
 
-  /* ========== 09. каким словом их назвать ========== */
-  choiceBlock("ex3", [
+  /* ========== 05. каким словом их назвать ========== */
+  choiceBlock("ex1", [
     {stem:'Я и моя сестра.', opts:["we","they","she"], ok:0, why:"Верно. Я внутри, значит we"},
-    {stem:'Мои родители.', opts:["we","they","he"], ok:1, why:"Верно. Меня там нет, значит they"},
+    {stem:'Моя мама и мой папа.', opts:["we","they","he"], ok:1, why:"Верно. Меня там нет, значит they"},
     {stem:'Моя дочь.', opts:["they","she","we"], ok:1, why:"Верно. Она одна"},
-    {stem:'Мои клиенты.', opts:["they","we","it"], ok:0, why:"Верно"},
-    {stem:'Я и мой муж.', opts:["they","we","you"], ok:1, why:"Верно. Я внутри, значит we"},
-    {stem:'Мой брат.', opts:["they","we","he"], ok:2, why:"Верно"},
-    {stem:'Мои коллеги.', opts:["they","we","she"], ok:0, why:"Верно"},
-    {stem:'Я и мои друзья.', opts:["they","she","we"], ok:2, why:"Верно"}
+    {stem:'Я и мой муж.', opts:["they","we","you"], ok:1, why:"Верно. Я внутри"},
+    {stem:'Мой брат и его друг.', opts:["they","we","he"], ok:0, why:"Верно. Их двое, и меня там нет"},
+    {stem:'Мой сын.', opts:["they","we","he"], ok:2, why:"Верно"},
+    {stem:'Я и мои подруги.', opts:["they","she","we"], ok:2, why:"Верно. Я внутри, значит we"},
+    {stem:'Моя сестра и её муж.', opts:["they","we","she"], ok:0, why:"Верно. Меня там нет"}
   ]);
 
-  /* ========== 10. чьё это ========== */
-  choiceBlock("ex4", [
-    {stem:'I am Lyuba. <u></u> friends are nice.', ru:'мои друзья хорошие', opts:["My","Our","Their"], ok:0, why:"Верно. Я одна, значит my"},
-    {stem:'He is my brother. <u></u> kids are at home.', ru:'его дети дома', opts:["His","Her","Our"], ok:0, why:"Верно. Хозяин он, значит his"},
+  /* ========== 06. am, is или are ========== */
+  choiceBlock("ex2", [
+    {stem:'We <u></u> at home.', ru:'мы дома', opts:["am","is","are"], ok:2, why:"Верно. У we форма are"},
+    {stem:'I <u></u> busy today.', ru:'я сегодня занята', opts:["am","is","are"], ok:0, why:"Верно. У I своя форма"},
+    {stem:'They <u></u> at work.', ru:'они на работе', opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'She <u></u> my sister.', ru:'она моя сестра', opts:["am","is","are"], ok:1, why:"Верно. Она одна"},
+    {stem:'We <u></u> not late.', ru:'мы не опоздали', opts:["am","is","are"], ok:2, why:"Верно. not встаёт после глагола, как в прошлый раз"},
+    {stem:'He <u></u> at home today.', ru:'он сегодня дома', opts:["am","is","are"], ok:1, why:"Верно"},
+    {stem:'They <u></u> funny.', ru:'они весёлые', opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'You <u></u> my friend.', ru:'ты мой друг', opts:["am","is","are"], ok:2, why:"Верно. У you всегда are"}
+  ]);
+
+  /* ========== 08. чьё это ========== */
+  choiceBlock("ex3", [
+    {stem:'I am Lyuba. <u></u> sister is at home.', ru:'моя сестра дома', opts:["My","Our","Their"], ok:0, why:"Верно. Я одна, значит my"},
+    {stem:'He is my brother. <u></u> son is here.', ru:'его сын здесь', opts:["His","Her","Our"], ok:0, why:"Верно. Хозяин он"},
     {stem:'She is my sister. <u></u> name is Anna.', ru:'её зовут Анна', opts:["His","Her","Their"], ok:1, why:"Верно"},
-    {stem:'My husband and I are at home. <u></u> kids are here.', ru:'наши дети здесь', opts:["Our","Their","Your"], ok:0, why:"Верно. Я внутри, значит our"},
-    {stem:'They are my friends. <u></u> kids are funny.', ru:'их дети весёлые', opts:["Their","Our","His"], ok:0, why:"Верно. Меня там нет, значит their"},
+    {stem:'My husband and I are at home. <u></u> daughter is six.', ru:'нашей дочери шесть', opts:["Our","Their","Your"], ok:0, why:"Верно. Я внутри, значит our"},
+    {stem:'They are my friends. <u></u> mom is at work.', ru:'их мама на работе', opts:["Their","Our","His"], ok:0, why:"Верно. Меня там нет"},
     {stem:'You are my client. <u></u> name is Olga.', ru:'вас зовут Ольга', opts:["Your","My","Her"], ok:0, why:"Верно"},
-    {stem:'My parents are at home. <u></u> names are Anna and Ivan.', ru:'их зовут Анна и Иван', opts:["Their","Our","His"], ok:0, why:"Верно"},
-    {stem:'My sister and I are busy. <u></u> clients are here.', ru:'наши клиенты здесь', opts:["Our","Their","My"], ok:0, why:"Верно. Я внутри, значит our"}
+    {stem:'My sister and I are busy. <u></u> day is not free.', ru:'наш день не свободен', opts:["Our","Their","My"], ok:0, why:"Верно. Я внутри, значит our"},
+    {stem:'My mom and dad are at work. <u></u> day is busy.', ru:'их день занят', opts:["Our","Their","His"], ok:1, why:"Верно. Меня там нет, значит their"}
   ]);
 
-  /* ========== 11. собери фразу ========== */
-  buildBlock("ex5", [
-    {ru:'мои друзья хорошие', words:["are","My","nice","friends"], ok:"My friends are nice"},
+  /* ========== 09. собери фразу ========== */
+  buildBlock("ex4", [
     {ru:'мы дома', words:["are","We","home","at"], ok:"We are at home"},
-    {ru:'они мои родители', words:["They","my","are","parents"], ok:"They are my parents"},
-    {ru:'её дети здесь', words:["kids","Her","here","are"], ok:"Her kids are here"},
-    {ru:'мы не на работе', words:["are","We","not","work","at"], ok:"We are not at work"},
-    {ru:'их детей нет дома', words:["Their","are","kids","not","home","at"], ok:"Their kids are not at home"}
+    {ru:'они на работе', words:["work","They","at","are"], ok:"They are at work"},
+    {ru:'наш сын здесь', words:["son","Our","here","is"], ok:"Our son is here"},
+    {ru:'их мама не на работе', words:["mom","Their","not","at","is","work"], ok:"Their mom is not at work"},
+    {ru:'мы сегодня не заняты', words:["are","We","busy","not","today"], ok:"We are not busy today"},
+    {ru:'нашей дочери шесть', words:["is","daughter","Our","six"], ok:"Our daughter is six"}
   ]);
 
-  /* ========== 12. скажи вслух ========== */
-  revealBlock("ex6", [
+  /* ========== 11. сделай из одного несколько ========== */
+  writeBlock("voc1", [
+    {one:"friend", ru:"друг, подруга", many:"friends"},
+    {one:"sister", ru:"сестра", many:"sisters"},
+    {one:"son", ru:"сын", many:"sons"},
+    {one:"parent", ru:"родитель", many:"parents"},
+    {one:"kid", ru:"ребёнок", many:"kids"},
+    {one:"client", ru:"клиент", many:"clients"},
+    {one:"colleague", ru:"коллега, кОлигз", many:"colleagues"},
+    {one:"day", ru:"день", many:"days"},
+    {one:"bus", ru:"автобус", many:"buses"},
+    {one:"dress", ru:"платье", many:"dresses"},
+    {one:"city", ru:"город", many:"cities"},
+    {one:"family", ru:"семья", many:"families"},
+    {one:"woman", ru:"женщина", many:"women"},
+    {one:"child", ru:"ребёнок", many:"children"}
+  ]);
+
+  /* ========== 12. один или несколько ========== */
+  choiceBlock("ex5", [
+    {stem:'My <u></u> are nice.', ru:'мои друзья хорошие', opts:["friend","friends"], ok:1, why:"Верно. Их несколько, добавляем s"},
+    {stem:'My <u></u> is at home.', ru:'моя сестра дома', opts:["sister","sisters"], ok:0, why:"Верно. Она одна, s не нужна"},
+    {stem:'They are my <u></u>.', ru:'они мои клиенты', opts:["client","clients"], ok:1, why:"Верно"},
+    {stem:'Moscow and Rome are <u></u>.', ru:'Москва и Рим это города', opts:["citys","cities"], ok:1, why:"Верно. Согласная и y на конце, значит ies"},
+    {stem:'They are <u></u>.', ru:'они женщины', opts:["womans","women"], ok:1, why:"Верно. Это слово меняется целиком"},
+    {stem:'Her <u></u> are nice.', ru:'её платья красивые', opts:["dress","dresses"], ok:1, why:"Верно. После ss ставим es"},
+    {stem:'They are nice <u></u>.', ru:'они хорошие люди', opts:["persons","people"], ok:1, why:"Верно. Люди это people, и s к нему не добавляют"},
+    {stem:'Our <u></u> are at home.', ru:'наши дети дома', opts:["kid","kids"], ok:1, why:"Верно"}
+  ]);
+
+  /* ========== 13. is или are, когда их много ========== */
+  choiceBlock("ex6", [
+    {stem:'My parents <u></u> at work.', ru:'мои родители на работе', opts:["is","are"], ok:1, why:"Верно. Их несколько, значит are"},
+    {stem:'My brother <u></u> at home.', ru:'мой брат дома', opts:["is","are"], ok:0, why:"Верно. Он один"},
+    {stem:'Their kids <u></u> funny.', ru:'их дети весёлые', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'Her daughter <u></u> here.', ru:'её дочь здесь', opts:["is","are"], ok:0, why:"Верно. Дочь одна"},
+    {stem:'Our clients <u></u> not free today.', ru:'наши клиенты сегодня не свободны', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'My colleague <u></u> nice.', ru:'мой коллега хороший', opts:["is","are"], ok:0, why:"Верно. Он один"},
+    {stem:'People <u></u> nice.', ru:'люди хорошие', opts:["is","are"], ok:1, why:"Верно. people это уже несколько"},
+    {stem:'My friends <u></u> together.', ru:'мои друзья вместе', opts:["is","are"], ok:1, why:"Верно"}
+  ]);
+
+  /* ========== 14. скажи вслух ========== */
+  revealBlock("ex7", [
     {ru:'Мы дома.', en:'We are at home.'},
-    {ru:'Они мои родители.', en:'They are my parents.'},
+    {ru:'Они на работе.', en:'They are at work.'},
+    {ru:'Мы сегодня заняты.', en:'We are busy today.'},
+    {ru:'Их здесь нет.', en:'They are not here.'},
+    {ru:'Наш сын дома.', en:'Our son is at home.'},
+    {ru:'Их мама на работе.', en:'Their mom is at work.'},
     {ru:'Мои друзья хорошие.', en:'My friends are nice.'},
     {ru:'Мои дети здесь.', en:'My kids are here.'},
-    {ru:'Мы сегодня заняты.', en:'We are busy today.'},
-    {ru:'Они сегодня свободны.', en:'They are free today.'},
+    {ru:'Мои родители дома.', en:'My parents are at home.'},
     {ru:'Наши клиенты здесь.', en:'Our clients are here.'},
-    {ru:'Их зовут Анна и Иван.', en:'Their names are Anna and Ivan.'},
-    {ru:'Мы не на работе.', en:'We are not at work.'},
-    {ru:'Их нет дома.', en:'They are not at home.'},
     {ru:'Мои коллеги весёлые.', en:'My colleagues are funny.'},
     {ru:'Сколько им лет?', en:'How old are they?'}
   ]);

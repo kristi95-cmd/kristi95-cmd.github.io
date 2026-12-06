@@ -202,6 +202,19 @@
   .tag.sp{background:#f4f0ea; color:#6b5435}
   .tag + h2{margin-top:6px}
   .tag + h2 + .lead{margin-top:2px}
+  .wr-row{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--line)}
+  .wr-row:last-child{border-bottom:none}
+  .wr-row .one{font-weight:700; font-size:17px}
+  .wr-row .one em{display:block; font-style:normal; font-weight:500; color:var(--soft); font-size:14px; margin-top:2px}
+  .wr-row input{font:inherit; font-size:17px; font-weight:700; color:var(--deep);
+    width:100%; padding:9px 12px; border:2px solid var(--line); border-radius:10px;
+    background:#fff; outline:none; transition:border-color .15s, background .15s}
+  .wr-row input:focus{border-color:var(--accent)}
+  .wr-row input.ok{border-color:var(--ok); background:var(--ok-bg); color:var(--ok)}
+  @media (max-width:520px){ .wr-row{grid-template-columns:1fr; gap:6px} }
+  @media print{ .wr-row input{border:none; border-bottom:1.5px solid #bbb; border-radius:0; background:none}
+    .wr-row input::placeholder{color:transparent} }
 </style>
 </head>
 <body>
@@ -210,69 +223,80 @@
 
   <div class="top">
     <div class="kicker">English from scratch &middot; домашка к уроку 5</div>
-    <h1>Домашнее задание.<em>we, they, форма are и our, their</em></h1>
-    <p>Пять заданий, минут двадцать пять. Три делаешь прямо здесь, кнопками, присылать их не надо. Одно присылаешь голосовым, одно текстом.</p>
+    <h1>Домашнее задание.<em>we и they, потом our и their, потом буква s</em></h1>
+    <p>Шесть заданий, минут тридцать. Идут теми же тремя шагами, что и занятие. Четыре делаешь прямо здесь, кнопками, присылать их не надо. Одно присылаешь голосовым, одно текстом.</p>
   </div>
 
-  <div class="note"><b>Главное на эту домашку:</b> если их много, на слове стоит <b>s</b>, а глагол становится <b>are</b>. Две вещи сразу, и проверять надо обе.</div>
+  <div class="note"><b>Как устроена страница:</b> задания 1 и 2 про <b>we</b> и <b>they</b>, задание 3 про <b>our</b> и <b>their</b>, задания 4 и 5 про букву <b>s</b>. Шестое на всё сразу.</div>
 
-  <div class="tag sp">задание 1</div>
-  <h2><span class="num">01</span>Расскажи про своих голосом</h2>
+  <div class="tag pr">шаг первый</div>
+  <h2><span class="num">01</span>am, is или are</h2>
+  <p class="lead">Кнопками, присылать не надо. Напоминание: у <b>we</b> и <b>they</b> форма такая же, как у <b>you</b>.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">шаг первый</div>
+  <h2><span class="num">02</span>Каким словом их назвать</h2>
+  <p class="lead">Признак один: я внутри или нет.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag pr">шаг второй</div>
+  <h2><span class="num">03</span>Чьё это</h2>
+  <p class="lead">Первая фраза подсказывает, чей. <b>our</b> когда я внутри, <b>their</b> когда меня там нет.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag wd">шаг третий</div>
+  <h2><span class="num">04</span>Сделай из одного несколько</h2>
+  <p class="lead">Слева слово, когда он один. Впиши справа то же слово, когда их много. Рамка зеленеет, когда верно. Присылать не надо.</p>
+  <div class="card" id="voc1"></div>
+
+  <div class="tag pr">шаг третий</div>
+  <h2><span class="num">05</span>Один или несколько</h2>
+  <div class="card" id="ex4"></div>
+
+  <div class="tag sp">задание 6</div>
+  <h2><span class="num">06</span>Расскажи про своих голосом</h2>
   <p class="lead">Запиши голосовое на 20-30 секунд и пришли мне в телеграм. Про настоящих своих, не выдуманных.</p>
 
   <div class="card">
     <p>Что должно прозвучать:</p>
     <div class="goals">
-      <div class="goal"><span>1</span><div>кто у тебя есть: дети, родители, друзья, коллеги. Фраза через <b>they</b> или через <b>my</b> плюс слово с <b>s</b></div></div>
-      <div class="goal"><span>2</span><div>где они сейчас: дома, на работе, здесь. Снова <b>they</b></div></div>
+      <div class="goal"><span>1</span><div>кто у тебя есть: дети, родители, друзья, коллеги. Слово с <b>s</b> и глагол <b>are</b></div></div>
+      <div class="goal"><span>2</span><div>где они сейчас: дома, на работе, здесь. Теперь через <b>they</b></div></div>
       <div class="goal"><span>3</span><div>одна фраза про себя вместе с кем-то, через <b>we</b>: мы дома, мы заняты, мы вместе</div></div>
       <div class="goal"><span>4</span><div><b>два отрицания</b> про нескольких: их нет дома, они сегодня не свободны, мы не на работе</div></div>
-      <div class="goal"><span>5</span><div>одна фраза со словом <b>our</b> или <b>their</b>: наши дети, их родители</div></div>
+      <div class="goal"><span>5</span><div>одна фраза со словом <b>our</b> и одна со словом <b>their</b></div></div>
     </div>
     <div class="note">Не читай с листа. С паузами и своими словами лучше, чем гладко по бумажке.</div>
   </div>
 
-  <div class="tag pr">задание 2</div>
-  <h2><span class="num">02</span>is или are</h2>
-  <p class="lead">Кнопками, присылать не надо. Смотри на слово перед пропуском: их один или несколько.</p>
-  <div class="card" id="ex1"></div>
+  <div class="tag wd">задание 7</div>
+  <h2><span class="num">07</span>Напиши текстом</h2>
+  <p class="lead">Три части, и они тоже по шагам: сначала местоимения, потом притяжательные, потом множественное.</p>
 
-  <div class="tag pr">задание 3</div>
-  <h2><span class="num">03</span>Чьё это</h2>
-  <p class="lead">Первая фраза подсказывает, чей. Напоминание: <b>our</b> когда я внутри, <b>their</b> когда меня там нет.</p>
-  <div class="card" id="ex2"></div>
-
-  <div class="tag pr">задание 4</div>
-  <h2><span class="num">04</span>Какая фраза собрана правильно</h2>
-  <div class="card" id="ex3"></div>
-
-  <div class="tag wd">задание 5</div>
-  <h2><span class="num">05</span>Напиши текстом</h2>
-  <p class="lead">Три части. Пиши сама, в урок подглядывай только если совсем встала.</p>
-
-  <h3>Часть А. Переделай в множественное</h3>
+  <h3>Часть А. Напиши по-английски</h3>
   <div class="card">
-    <p class="lead">Был один - стало несколько. Меняется слово и меняется глагол.</p>
+    <p class="lead">Здесь только we, they и глагол. Множественного в словах пока нет.</p>
+    <div class="goals">
+      <div class="goal"><span>1</span><div>Мы дома.</div></div>
+      <div class="goal"><span>2</span><div>Они на работе.</div></div>
+      <div class="goal"><span>3</span><div>Мы сегодня не заняты.</div></div>
+      <div class="goal"><span>4</span><div>Их здесь нет.</div></div>
+      <div class="goal"><span>5</span><div>Наш сын дома.</div></div>
+      <div class="goal"><span>6</span><div>Их мама не на работе.</div></div>
+    </div>
+  </div>
+
+  <h3>Часть Б. Переделай в множественное</h3>
+  <div class="card">
+    <p class="lead">Был один, стало несколько. Меняется и слово, и глагол.</p>
     <div class="note">Как это выглядит: <b>My son is here.</b> становится <b>My sons are here.</b></div>
     <div class="goals">
       <div class="goal"><span>1</span><div>My friend is nice.</div></div>
       <div class="goal"><span>2</span><div>My sister is at home.</div></div>
-      <div class="goal"><span>3</span><div>My client is here.</div></div>
-      <div class="goal"><span>4</span><div>His kid is funny.</div></div>
-      <div class="goal"><span>5</span><div>Her brother is busy.</div></div>
+      <div class="goal"><span>3</span><div>Their client is here.</div></div>
+      <div class="goal"><span>4</span><div>Our kid is funny.</div></div>
+      <div class="goal"><span>5</span><div>Her dress is nice.</div></div>
       <div class="goal"><span>6</span><div>My colleague is not free today.</div></div>
-    </div>
-  </div>
-
-  <h3>Часть Б. Напиши по-английски</h3>
-  <div class="card">
-    <div class="goals">
-      <div class="goal"><span>1</span><div>Мы дома.</div></div>
-      <div class="goal"><span>2</span><div>Они мои родители.</div></div>
-      <div class="goal"><span>3</span><div>Мои дети весёлые.</div></div>
-      <div class="goal"><span>4</span><div>Наши клиенты сегодня заняты.</div></div>
-      <div class="goal"><span>5</span><div>Их нет на работе.</div></div>
-      <div class="goal"><span>6</span><div>Мои коллеги не злятся.</div></div>
     </div>
   </div>
 
@@ -290,13 +314,13 @@
   </div>
 
   <div class="tag">итог</div>
-  <h2><span class="num">06</span>Что прислать</h2>
+  <h2><span class="num">08</span>Что прислать</h2>
 
   <div class="hw">
     <h3>в телеграм</h3>
-    <p><b>Голосовым:</b> задание 1, рассказ про своих.</p>
-    <p><b>Текстом:</b> задание 5, все три части.</p>
-    <p class="small">Задания 2, 3 и 4 присылать не надо, они проверяются кнопками прямо здесь.</p>
+    <p><b>Голосовым:</b> задание 6, рассказ про своих.</p>
+    <p><b>Текстом:</b> задание 7, все три части.</p>
+    <p class="small">Задания 1, 2, 3, 4 и 5 присылать не надо, они проверяются прямо здесь.</p>
     <p class="small">Если осталась недоделанной прошлая домашка - сначала она. Она важнее новой: там то, на чём мы сейчас стоим.</p>
   </div>
 
@@ -422,40 +446,90 @@
     });
   }
 
+  function writeBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var r = document.createElement("div"); r.className = "wr-row";
+      var one = document.createElement("div"); one.className = "one";
+      one.innerHTML = it.one + '<em>' + it.ru + '</em>';
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.placeholder = "когда их много";
+      inp.setAttribute("autocomplete", "off");
+      inp.setAttribute("autocapitalize", "off");
+      inp.spellcheck = false;
+      inp.addEventListener("input", function(){
+        var v = inp.value.trim().toLowerCase();
+        if(v === it.many) inp.className = "ok"; else inp.className = "";
+      });
+      r.appendChild(one); r.appendChild(inp);
+      host.appendChild(r);
+    });
+  }
 
-  /* ========== 02. is или are ========== */
+  /* ========== 01. am, is или are ========== */
   choiceBlock("ex1", [
-    {stem:'My parents <u></u> at work.', ru:'мои родители на работе', opts:["is","are"], ok:1, why:"Верно"},
-    {stem:'My brother <u></u> at home.', ru:'мой брат дома', opts:["is","are"], ok:0, why:"Верно. Брат один"},
-    {stem:'We <u></u> busy today.', ru:'мы сегодня заняты', opts:["is","are"], ok:1, why:"Верно. У we всегда are"},
-    {stem:'Their kids <u></u> funny.', ru:'их дети весёлые', opts:["is","are"], ok:1, why:"Верно"},
-    {stem:'Her daughter <u></u> here.', ru:'её дочь здесь', opts:["is","are"], ok:0, why:"Верно. Дочь одна"},
-    {stem:'They <u></u> my colleagues.', ru:'они мои коллеги', opts:["is","are"], ok:1, why:"Верно"},
-    {stem:'Our clients <u></u> not free today.', ru:'наши клиенты сегодня не свободны', opts:["is","are"], ok:1, why:"Верно"},
-    {stem:'My friend <u></u> not angry.', ru:'мой друг не злится', opts:["is","are"], ok:0, why:"Верно. Друг один"}
+    {stem:'We <u></u> at work.', ru:'мы на работе', opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'They <u></u> here.', ru:'они здесь', opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'I <u></u> free today.', ru:'я сегодня свободна', opts:["am","is","are"], ok:0, why:"Верно. У I своя форма"},
+    {stem:'He <u></u> my brother.', ru:'он мой брат', opts:["am","is","are"], ok:1, why:"Верно. Он один"},
+    {stem:'We <u></u> not late.', ru:'мы не опоздали', opts:["am","is","are"], ok:2, why:"Верно. not встаёт после глагола"},
+    {stem:'She <u></u> at home today.', ru:'она сегодня дома', opts:["am","is","are"], ok:1, why:"Верно"},
+    {stem:'They <u></u> not busy.', ru:'они не заняты', opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'You <u></u> my client.', ru:'вы мой клиент', opts:["am","is","are"], ok:2, why:"Верно. У you всегда are"}
+  ]);
+
+  /* ========== 02. каким словом их назвать ========== */
+  choiceBlock("ex2", [
+    {stem:'Я и мой сын.', opts:["we","they","he"], ok:0, why:"Верно. Я внутри"},
+    {stem:'Моя мама и моя сестра.', opts:["we","they","she"], ok:1, why:"Верно. Меня там нет"},
+    {stem:'Мой муж.', opts:["they","he","we"], ok:1, why:"Верно. Он один"},
+    {stem:'Я и мои коллеги.', opts:["they","we","you"], ok:1, why:"Верно. Я внутри"},
+    {stem:'Мой брат и его жена.', opts:["they","we","she"], ok:0, why:"Верно"},
+    {stem:'Моя дочь.', opts:["they","we","she"], ok:2, why:"Верно"},
+    {stem:'Я и моя подруга.', opts:["they","she","we"], ok:2, why:"Верно"},
+    {stem:'Мои клиенты.', opts:["they","we","it"], ok:0, why:"Верно. Меня там нет"}
   ]);
 
   /* ========== 03. чьё это ========== */
-  choiceBlock("ex2", [
+  choiceBlock("ex3", [
     {stem:'She is my mom. <u></u> name is Olga.', ru:'её зовут Ольга', opts:["His","Her","Their"], ok:1, why:"Верно"},
-    {stem:'My friends and I are at work. <u></u> clients are here.', ru:'наши клиенты здесь', opts:["Our","Their","My"], ok:0, why:"Верно. Я внутри, значит our"},
-    {stem:'They are my colleagues. <u></u> kids are at home.', ru:'их дети дома', opts:["Our","Their","His"], ok:1, why:"Верно. Меня там нет"},
-    {stem:'He is my husband. <u></u> parents are nice.', ru:'его родители хорошие', opts:["His","Her","Our"], ok:0, why:"Верно"},
-    {stem:'I am Lyuba. <u></u> kids are funny.', ru:'мои дети весёлые', opts:["My","Our","Your"], ok:0, why:"Верно. Я одна, значит my"},
+    {stem:'My friend and I are at work. <u></u> day is busy.', ru:'наш день занятой', opts:["Our","Their","My"], ok:0, why:"Верно. Я внутри, значит our"},
+    {stem:'They are my colleagues. <u></u> client is here.', ru:'их клиент здесь', opts:["Our","Their","His"], ok:1, why:"Верно. Меня там нет"},
+    {stem:'He is my husband. <u></u> mom is nice.', ru:'его мама хорошая', opts:["His","Her","Our"], ok:0, why:"Верно"},
+    {stem:'I am Lyuba. <u></u> son is ten.', ru:'моему сыну десять', opts:["My","Our","Your"], ok:0, why:"Верно. Я одна, значит my"},
     {stem:'You are my client. <u></u> daughter is six.', ru:'вашей дочери шесть', opts:["Your","Her","Their"], ok:0, why:"Верно"},
-    {stem:'My husband and I are here. <u></u> friends are at home.', ru:'наши друзья дома', opts:["Their","Our","My"], ok:1, why:"Верно"},
-    {stem:'My parents are at home. <u></u> names are Anna and Ivan.', ru:'их зовут Анна и Иван', opts:["His","Our","Their"], ok:2, why:"Верно"}
+    {stem:'My husband and I are here. <u></u> daughter is at home.', ru:'наша дочь дома', opts:["Their","Our","My"], ok:1, why:"Верно"},
+    {stem:'My mom and dad are at work. <u></u> day is not free.', ru:'их день не свободен', opts:["His","Our","Their"], ok:2, why:"Верно"}
   ]);
 
-  /* ========== 04. какая фраза собрана правильно ========== */
-  choiceBlock("ex3", [
-    {stem:'Мои коллеги хорошие.', opts:["My colleagues is nice.","My colleagues are nice.","My colleague are nice."], ok:1, why:"Верно. И s на слове, и are"},
-    {stem:'Моя подруга хорошая.', opts:["My friend is nice.","My friends are nice."], ok:0, why:"Верно. Она одна, s не нужна"},
-    {stem:'Мы не дома.', opts:["We is not at home.","We not are at home.","We are not at home."], ok:2, why:"Верно. not после глагола"},
-    {stem:'Их дети здесь.', opts:["Their kids are here.","Their kid are here.","Their kids is here."], ok:0, why:"Верно"},
-    {stem:'Наши родители сегодня свободны.', opts:["Our parents is free today.","Our parents are free today."], ok:1, why:"Верно"},
-    {stem:'Они мои клиенты.', opts:["They are my client.","They is my clients.","They are my clients."], ok:2, why:"Верно. Их много в обоих местах фразы"}
-  ], true);
+  /* ========== 04. сделай из одного несколько ========== */
+  writeBlock("voc1", [
+    {one:"friend", ru:"друг, подруга", many:"friends"},
+    {one:"son", ru:"сын", many:"sons"},
+    {one:"parent", ru:"родитель", many:"parents"},
+    {one:"client", ru:"клиент", many:"clients"},
+    {one:"colleague", ru:"коллега", many:"colleagues"},
+    {one:"kid", ru:"ребёнок", many:"kids"},
+    {one:"day", ru:"день", many:"days"},
+    {one:"dress", ru:"платье", many:"dresses"},
+    {one:"bus", ru:"автобус", many:"buses"},
+    {one:"family", ru:"семья", many:"families"},
+    {one:"man", ru:"мужчина", many:"men"},
+    {one:"child", ru:"ребёнок", many:"children"}
+  ]);
+
+  /* ========== 05. один или несколько ========== */
+  choiceBlock("ex4", [
+    {stem:'My <u></u> are at work.', ru:'мои родители на работе', opts:["parent","parents"], ok:1, why:"Верно"},
+    {stem:'My <u></u> is at home.', ru:'мой брат дома', opts:["brother","brothers"], ok:0, why:"Верно. Он один"},
+    {stem:'They are my <u></u>.', ru:'они мои коллеги', opts:["colleague","colleagues"], ok:1, why:"Верно"},
+    {stem:'Moscow and Rome are <u></u>.', ru:'Москва и Рим это города', opts:["citys","cities"], ok:1, why:"Верно. Согласная и y, значит ies"},
+    {stem:'They are <u></u>.', ru:'они мужчины', opts:["mans","men"], ok:1, why:"Верно. Это слово меняется целиком"},
+    {stem:'My <u></u> are nice.', ru:'мои платья красивые', opts:["dress","dresses"], ok:1, why:"Верно. После ss ставим es"},
+    {stem:'They are nice <u></u>.', ru:'они хорошие люди', opts:["persons","people"], ok:1, why:"Верно. Люди это people"},
+    {stem:'Our <u></u> are funny.', ru:'наши дети весёлые', opts:["kid","kids"], ok:1, why:"Верно"}
+  ]);
 
 })();
 </script>
