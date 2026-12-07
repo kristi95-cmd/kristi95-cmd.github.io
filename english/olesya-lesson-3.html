@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 5. Артикль a, an и множественное число</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.rev,.screen-only{display:none !important}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- числа ---------- */
+  .numgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:0 16px; margin:4px 0}
+  .ni{display:flex; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--line)}
+  .ni b{min-width:28px; color:var(--accent); font-weight:800; font-size:15px}
+  .ni span{font-weight:700; font-size:16px}
+  .ni i{font-style:normal; color:var(--mute); font-size:13px; margin-left:auto}
+  @media (max-width:520px){ .numgrid{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent); padding:0 12px 9px 0; border-bottom:2px solid var(--line); white-space:nowrap}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800}
+  .tbl .v{font-weight:800; color:var(--deep); white-space:nowrap}
+  .tbl .r{color:var(--soft); font-size:15px}
+  .tbl .ex{color:var(--mute); font-size:15px}
+  .tbl .no{color:var(--mute); font-size:14px; font-style:italic}
+  @media (max-width:540px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .r, .tbl .ex{font-size:13px}
+  }
+  .wr-row{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--line)}
+  .wr-row:last-child{border-bottom:none}
+  .wr-row .one{font-weight:700; font-size:17px}
+  .wr-row .one em{display:block; font-style:normal; font-weight:500; color:var(--soft); font-size:14px; margin-top:2px}
+  .wr-row input{font:inherit; font-size:17px; font-weight:700; color:var(--deep);
+    width:100%; padding:9px 12px; border:2px solid var(--line); border-radius:10px;
+    background:#fff; outline:none; transition:border-color .15s, background .15s}
+  .wr-row input:focus{border-color:var(--accent)}
+  .wr-row input.ok{border-color:var(--ok); background:var(--ok-bg); color:var(--ok)}
+  @media (max-width:520px){ .wr-row{grid-template-columns:1fr; gap:6px} }
+  @media print{ .wr-row input{border:none; border-bottom:1.5px solid #bbb; border-radius:0; background:none}
+    .wr-row input::placeholder{color:transparent} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Олеся &middot; урок 5</div>
+    <h1>Одна вещь и много вещей.<em>сначала маленькое a, потом буква s на конце</em></h1>
+    <p>Первая половина занятия - повторение того, что ты уже брала: <b>we</b>, <b>they</b>, формы глагола и притяжательные. Новое начинается с середины: маленькое слово <b>a</b> перед вещью, когда она одна, и буква <b>s</b> на конце, когда их много.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>1</span><div><b>Повторяем.</b> <b>we</b> и <b>they</b>, три формы глагола, притяжательные целиком. Разделы 02-09, всё это у тебя уже есть.</div></div>
+    <div class="goal"><span>2</span><div><b>Новое, шаг первый.</b> Маленькое <b>a</b> и <b>an</b> перед вещью, когда она одна, и когда артикля нет вообще. Разделы 10-12.</div></div>
+    <div class="goal"><span>3</span><div><b>Новое, шаг второй.</b> Как из одного слова получается много: <b>s</b>, <b>es</b>, <b>ies</b> и четыре слова-исключения. Разделы 13-16.</div></div>
+    <div class="goal"><span>4</span><div>И в конце всё вместе: сказать вслух, поговорить. Разделы 17-18.</div></div>
+  </div>
+
+  <div class="tag pr">разогрев</div>
+  <h2><span class="num">01</span>Сначала вытащим прошлое занятие</h2>
+  <p class="lead">Десять минут, без листа. Прошлый раз были вопрос и короткие ответы, их и проверяем.</p>
+
+  <div class="card">
+    <div class="goals">
+      <div class="goal"><span>1</span><div>Задай мне три вопроса: про меня, про мою сестру, про моих соседей. Помни про перестановку: глагол выходит вперёд.</div></div>
+      <div class="goal"><span>2</span><div>Теперь я спрашиваю, ты отвечаешь коротко: <b>Yes, I am</b>, <b>No, he isn't</b>, <b>Yes, they are</b>.</div></div>
+      <div class="goal"><span>3</span><div>Скажи четыре фразы про своих: про брата, про сестру, про вас вместе, про соседей. В каждой должно быть <b>his</b>, <b>her</b>, <b>our</b> или <b>their</b>.</div></div>
+      <div class="goal"><span>4</span><div>И то, что мы чиним каждый раз: <b>we</b> и <b>they</b>. Я называю людей по-русски, ты говоришь, какое это слово.</div></div>
+    </div>
+    <div class="note">Домашку к прошлому занятию разбираем здесь же. Если осталась недоделанной, доделываем вслух вместе.</div>
+  </div>
+
+  <div class="tag">повторение</div>
+  <h2><span class="num">02</span>Формы глагола, их всего три</h2>
+
+  <div class="card">
+    <p>Вот что у тебя уже есть. Три формы, и ни одной новой сегодня не появится.</p>
+    <div class="conj">
+      <div class="p">I</div><div class="v">am</div><div class="r">I am at home.</div>
+      <div class="p">you</div><div class="v">are</div><div class="r">You are my friend.</div>
+      <div class="p">he, she, it</div><div class="v">is</div><div class="r">She is at work.</div>
+    </div>
+  </div>
+
+  <div class="tag">повторение</div>
+  <h2><span class="num">03</span>Два слова про нескольких: we и they</h2>
+
+  <div class="card">
+    <p>Ты их уже брала, и они пока идут тяжелее остальных. Поэтому смотрим ещё раз, спокойно.</p>
+    <div class="conj">
+      <div class="p">we</div><div class="v">мы</div><div class="r">я и ещё кто-то: я и муж, я и сестра, я и коллеги</div>
+      <div class="p">they</div><div class="v">они</div><div class="r">несколько других, я в них не вхожу</div>
+    </div>
+    <p>Признак, по которому выбирать, один: <b>я внутри или нет</b>. Если я внутри, это <b>we</b>. Если меня там нет, это <b>they</b>.</p>
+
+    <h3>Какой у них глагол</h3>
+    <p>Тот же самый <b>are</b>, который ты знаешь по <b>you</b>. Новой формы нет, просто к ней добавились два слова.</p>
+    <div class="conj">
+      <div class="p">I</div><div class="v">am</div><div class="r">I am busy.</div>
+      <div class="p">he, she, it</div><div class="v">is</div><div class="r">He is busy.</div>
+      <div class="p">you, we, they</div><div class="v">are</div><div class="r">You are busy. We are busy. They are busy.</div>
+    </div>
+    <div class="wrong-right">
+      <div class="wr n">We is at home<small>у we форма are, как у you</small></div>
+      <div class="wr y">We are at home</div>
+      <div class="wr n">They at home<small>глагол не выкидываем, он нужен всегда</small></div>
+      <div class="wr y">They are at home</div>
+    </div>
+    <div class="note">По-русски мы говорим «мы дома», без всякого глагола. По-английски он стоит обязательно. Это та же ловушка, что была с <b>I am</b>, просто в новом месте.</div>
+    <div class="note">Вопросы, которые ты уже умеешь, работают и тут, меняется только слово: <b>How are they?</b>, <b>Where are they?</b>, <b>How old are they?</b></div>
+  </div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">04</span>Три слова, которые понадобятся сегодня</h2>
+  <div class="card"><div class="voc" id="voc0"></div></div>
+  <div class="card">
+    <div class="note"><b>nice и fine это не одно и то же.</b> <b>fine</b> про самочувствие, это ответ на «как дела». <b>nice</b> про человека или вещь: хороший, приятный. <b>My friend is nice</b>, но <b>I am fine</b>.</div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">05</span>Каким словом их назвать</h2>
+  <p class="lead">Проверяй по признаку: я внутри или нет.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">06</span>am, is или are</h2>
+  <p class="lead">Все три формы вперемешку, старые и новые слова вместе.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag">повторение</div>
+  <h2><span class="num">07</span>Притяжательные: вся таблица</h2>
+
+  <div class="card">
+    <p>У каждого местоимения есть своя пара: слово, которое отвечает на вопрос «чей». Всю таблицу ты уже взяла в прошлый раз, здесь она целиком, чтобы было куда посмотреть.</p>
+    <div class="conj conj4">
+      <div class="p">I</div><div class="v">my</div><div class="sh">мой, моя, мои</div><div class="r">My sister is at home.</div>
+      <div class="p">you</div><div class="v">your</div><div class="sh">твой, ваш</div><div class="r">Your brother is nice.</div>
+      <div class="p">he</div><div class="v">his</div><div class="sh">его</div><div class="r">His son is here.</div>
+      <div class="p">she</div><div class="v">her</div><div class="sh">её</div><div class="r">Her name is Anna.</div>
+      <div class="p">it</div><div class="v">its</div><div class="sh">его, её про вещь</div><div class="r">пока просто узнавай, в упражнениях сегодня не будет</div>
+      <div class="p">we</div><div class="v">our</div><div class="sh">наш, наша, наши</div><div class="r">Our daughter is six.</div>
+      <div class="p">they</div><div class="v">their</div><div class="sh">их</div><div class="r">Their mom is at work.</div>
+    </div>
+    <div class="note">Признак тот же, что был с <b>we</b> и <b>they</b>: я внутри - <b>our</b>, меня там нет - <b>their</b>.</div>
+    <div class="note"><b>our</b> читается как «ауэ», <b>their</b> как «зэа». Второе звучит ровно как <b>there</b>, но пишется иначе. Сегодня нам нужно только <b>their</b>.</div>
+    <div class="note">Притяжательное всегда стоит <b>перед</b> своим словом и само не меняется: <b>our son</b>, <b>our daughter</b>, <b>our friend</b>. Меняется то, что после него.</div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">08</span>Чьё это</h2>
+  <p class="lead">Первая фраза подсказывает, чей. Выбирай по ней, а не по переводу.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">09</span>Собери фразу</h2>
+  <p class="lead">Нажимай слова по порядку. Слово из строки можно вернуть назад.</p>
+  <div class="card build" id="ex4"></div>
+
+  <div class="tag">шаг первый</div>
+  <h2><span class="num">10</span>Одна вещь и маленькое a</h2>
+
+  <div class="card">
+    <p>По-русски мы говорим «она учитель» и больше ничего не добавляем. По-английски перед словом, которое можно посчитать и которое сейчас одно, стоит маленькое <b>a</b>. Без него фраза звучит оборванной.</p>
+    <div class="form">a <span class="plus">+</span> одна вещь, которую можно посчитать
+      <span class="ex">a friend &middot; a city &middot; a teacher &middot; a phone</span></div>
+    <div class="wrong-right">
+      <div class="wr n">She is teacher<small>профессия всегда с артиклем</small></div>
+      <div class="wr y">She is a teacher</div>
+    </div>
+
+    <h3>a или an решает звук, а не буква</h3>
+    <p>Если слово начинается с гласного звука, язык не успевает перескочить, и к <b>a</b> добавляется <b>n</b>. Смотрим на звук, с которого слово начинается, а не на букву.</p>
+    <table class="tbl">
+      <tr><th>начало слова</th><th>что ставим</th><th>пример</th></tr>
+      <tr><td class="k">согласный звук</td><td class="v">a</td><td class="ex">a teacher, a cook, a doctor, a city</td></tr>
+      <tr><td class="k">гласный звук</td><td class="v">an</td><td class="ex">an artist, an engineer, an actor, an office</td></tr>
+    </table>
+    <div class="note"><b>Два слова-ловушки, пока просто узнавай.</b> <b>a university</b> пишется с u, а звучит «ю», это согласный звук. <b>an hour</b> пишется с h, но h не читается, слово начинается со звука «а». В упражнениях сегодня их нет.</div>
+
+    <h3>Когда артикля нет вообще</h3>
+    <table class="tbl">
+      <tr><th>случай</th><th>пример</th></tr>
+      <tr><td class="k">уже стоит my, your, his, her, our, their</td><td class="ex">my friend, her son, our city</td></tr>
+      <tr><td class="k">имя человека или название места</td><td class="ex">Anna, Moscow, Russia</td></tr>
+      <tr><td class="k">их много</td><td class="ex">friends, cities - это следующий шаг занятия</td></tr>
+    </table>
+    <div class="wrong-right">
+      <div class="wr n">She is a my sister<small>my уже сказало, чья она</small></div>
+      <div class="wr y">She is my sister</div>
+    </div>
+    <div class="note">Есть ещё <b>the</b>, оно про «тот самый». Его возьмём позже, сегодня оно не нужно.</div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">11</span>a или an</h2>
+  <p class="lead">Смотри на первый звук слова, которое идёт следом.</p>
+  <div class="card" id="ex8"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">12</span>a, an или ничего</h2>
+  <p class="lead">Сначала проверь, не стоит ли там уже my или your и не имя ли это. Если стоит или имя, артикль не нужен.</p>
+  <div class="card" id="ex9"></div>
+
+  <div class="tag">шаг второй</div>
+  <h2><span class="num">13</span>Когда их много: буква s на конце</h2>
+
+  <div class="card">
+    <p>В русском «друг - друзья, сестра - сёстры, ребёнок - дети»: слово меняется по-разному, и предсказать трудно. В английском почти всегда одно действие: добавить <b>s</b>.</p>
+    <div class="form">слово <span class="plus">+</span> s
+      <span class="ex">friend - friends &middot; sister - sisters &middot; client - clients &middot; son - sons</span></div>
+
+    <h3>Три случая, когда добавляется не s, а es</h3>
+    <p>Если слово кончается на шипящий или свистящий звук, одна <b>s</b> к нему не приклеивается, язык не успевает. Тогда ставим <b>es</b>, и получается лишний слог.</p>
+    <table class="tbl">
+      <tr><th>на что кончается</th><th>что добавляем</th><th>пример</th></tr>
+      <tr><td class="k">s, ss, x, ch, sh</td><td class="v">es</td><td class="ex">bus - buses, dress - dresses, box - boxes, watch - watches</td></tr>
+      <tr><td class="k">согласная и y</td><td class="v">y уходит, ставим ies</td><td class="ex">city - cities, family - families</td></tr>
+      <tr><td class="k">гласная и y</td><td class="v">просто s</td><td class="ex">day - days, key - keys</td></tr>
+    </table>
+
+    <h3>Четыре слова меняются целиком</h3>
+    <p>Их немного, и они как раз самые частые. Проще запомнить парами.</p>
+    <table class="tbl">
+      <tr><th>один</th><th>несколько</th><th>перевод</th></tr>
+      <tr><td class="k">man</td><td class="v">men</td><td class="r">мужчина - мужчины</td></tr>
+      <tr><td class="k">woman</td><td class="v">women</td><td class="r">женщина - женщины</td></tr>
+      <tr><td class="k">child</td><td class="v">children</td><td class="r">ребёнок - дети</td></tr>
+      <tr><td class="k">person</td><td class="v">people</td><td class="r">человек - люди</td></tr>
+    </table>
+    <div class="note"><b>people</b> это уже «люди», поэтому <b>peoples</b> не говорят. И глагол с ним <b>are</b>: <b>People are nice</b>.</div>
+    <div class="note"><b>children</b> знать надо, но в речи чаще скажут <b>kids</b>. Оно собирается как все: kid, kids.</div>
+
+    <h3>И сразу главное, ради чего мы здесь</h3>
+    <p>Если их много, глагол становится <b>are</b>. Слово во множественном это те же самые «они», просто названные.</p>
+    <div class="conj">
+      <div class="p">My friend</div><div class="v">is</div><div class="r">nice. он один</div>
+      <div class="p">My friends</div><div class="v">are</div><div class="r">nice. их несколько, то есть they</div>
+    </div>
+    <div class="wrong-right">
+      <div class="wr n">My friends is nice<small>их много, значит are</small></div>
+      <div class="wr y">My friends are nice</div>
+      <div class="wr n">They are my client<small>если их несколько, s нужна в обоих местах</small></div>
+      <div class="wr y">They are my clients</div>
+    </div>
+  </div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">14</span>Сделай из одного несколько</h2>
+  <p class="lead">Слева слово, когда он один. Впиши справа то же слово, когда их много. Правило только что разобрали: обычно <b>s</b>, после шипящего <b>es</b>, согласная и y дают <b>ies</b>. Рамка зеленеет, когда верно.</p>
+  <div class="card" id="voc1"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">15</span>Один или несколько</h2>
+  <div class="card" id="ex5"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">16</span>is или are, когда их много</h2>
+  <p class="lead">Смотри на слово перед пропуском: он один или их несколько.</p>
+  <div class="card" id="ex6"></div>
+
+  <div class="tag pr">всё вместе</div>
+  <h2><span class="num">17</span>Скажи вслух по-английски</h2>
+  <p class="lead">Главное упражнение на странице. Сначала говоришь сама, вслух, и только потом открываешь ответ.</p>
+  <div class="card" id="ex7"></div>
+
+  <div class="tag sp">разговор</div>
+  <h2><span class="num">18</span>Диалог: про своих</h2>
+  <p class="lead">Читаем вслух по ролям, потом прячем одну роль и ты говоришь за неё сама.</p>
+
+  <div class="card">
+    <div class="dlg" id="dlg">
+      <div class="a"><span class="who">A</span><span class="ln">Hello! How are you?</span><span class="tr">привет, как дела</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">I am fine, but I am busy. My kids are at home.</span><span class="tr">хорошо, но я занята, дети дома</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">How old are they?</span><span class="tr">сколько им лет</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">My son is ten, my daughter is six.</span><span class="tr">сыну десять, дочери шесть</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">And your husband? Where is he?</span><span class="tr">а муж, он где</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">He is at work. He is not free today.</span><span class="tr">он на работе, сегодня не свободен</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">How are your parents?</span><span class="tr">как твои родители</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">They are fine. Their names are Anna and Ivan.</span><span class="tr">хорошо, их зовут Анна и Иван</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">My parents are not at home. They are at work.</span><span class="tr">моих родителей нет дома, они на работе</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">And your friends?</span><span class="tr">а твои друзья</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">My friends are nice. We are colleagues.</span><span class="tr">мои друзья хорошие, мы коллеги</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Where are you?</span><span class="tr">вы где</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">We are at work. Our clients are here.</span><span class="tr">мы на работе, наши клиенты здесь</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Okay! See you!</span><span class="tr">понятно, увидимся</span></div>
+    </div>
+    <div class="bar">
+      <button class="btn" type="button" data-hide="a">Спрятать роль A</button>
+      <button class="btn" type="button" data-hide="b">Спрятать роль B</button>
+    </div>
+  </div>
+
+  <div class="note"><b>Второй круг - про тебя по-настоящему.</b> Я спрашиваю про твоих, ты отвечаешь как есть. В каждом ответе должно быть одно множественное: мои дети, мои родители, мои клиенты, мы.</div>
+
+  <div class="tag sp">домашка</div>
+  <h2><span class="num">19</span>Домашнее задание</h2>
+
+  <div class="hw">
+    <h3>домашка на отдельной странице</h3>
+    <p>Ссылку пришлю отдельно после занятия: задания соберу по тому, что мы сегодня успеем взять.</p>
+    <p class="small">Будет как обычно: часть кнопками прямо на странице, перевод текстом, одно голосовое. Делай двумя подходами в разные дни.</p>
+    <p class="small">Если прошлая домашка осталась недоделанной - сначала она, она важнее новой.</p>
+  </div>
+
+  <div class="tag">итог</div>
+  <h2><span class="num">20</span>Фразы урока</h2>
+  <p class="lead">Всё сегодняшнее одним списком, в том же порядке, что и занятие. Кнопка «спрятать перевод» пригодится дома.</p>
+
+  <div class="card" id="phrasesCard">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">We are at home.</div><div class="ru">мы дома</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">We are busy today.</div><div class="ru">мы сегодня заняты</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">We are together.</div><div class="ru">мы вместе</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">They are at work.</div><div class="ru">они на работе</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">They are not here.</div><div class="ru">их здесь нет</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">Our daughter is six.</div><div class="ru">нашей дочери шесть</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">Our son is at home.</div><div class="ru">наш сын дома</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Their mom is at work.</div><div class="ru">их мама на работе</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">Their names are Anna and Ivan.</div><div class="ru">их зовут Анна и Иван</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">She is a teacher.</div><div class="ru">она учитель</div></div></div>
+    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">He is an engineer.</div><div class="ru">он инженер</div></div></div>
+    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">My friend is a doctor.</div><div class="ru">мой друг врач</div></div></div>
+    <div class="ph"><div class="n">13</div><div class="txt"><div class="en">Anna is my sister.</div><div class="ru">Анна моя сестра, здесь артикля нет</div></div></div>
+    <div class="ph"><div class="n">14</div><div class="txt"><div class="en">My friends are nice.</div><div class="ru">мои друзья хорошие</div></div></div>
+    <div class="ph"><div class="n">15</div><div class="txt"><div class="en">My kids are here.</div><div class="ru">мои дети здесь</div></div></div>
+    <div class="ph"><div class="n">16</div><div class="txt"><div class="en">My parents are at home.</div><div class="ru">мои родители дома</div></div></div>
+    <div class="ph"><div class="n">17</div><div class="txt"><div class="en">Our clients are here.</div><div class="ru">наши клиенты здесь</div></div></div>
+    <div class="ph"><div class="n">18</div><div class="txt"><div class="en">My colleagues are funny.</div><div class="ru">мои коллеги весёлые</div></div></div>
+    <div class="ph"><div class="n">19</div><div class="txt"><div class="en">People are nice.</div><div class="ru">люди хорошие</div></div></div>
+    <div class="ph"><div class="n">20</div><div class="txt"><div class="en">How old are they?</div><div class="ru">сколько им лет</div></div></div>
+    <div class="bar"><button class="btn" id="hideRu" type="button">Спрятать перевод</button></div>
+  </div>
+
+  <div class="foot">Кристина &middot; английский для поездок и живого общения</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function onClick(id, fn){ var el = document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+  /* ---------- спрятать перевод ---------- */
+  var card = document.getElementById("phrasesCard");
+  onClick("hideRu", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  /* ---------- диалог ---------- */
+  var dlg = document.getElementById("dlg");
+  var hideBtns = document.querySelectorAll("[data-hide]");
+  for(var h=0;h<hideBtns.length;h++){
+    hideBtns[h].addEventListener("click", function(){
+      var on = dlg.classList.toggle("hide-" + this.getAttribute("data-hide"));
+      this.classList.toggle("on", on);
+    });
+  }
+
+  /* ---------- словарь ---------- */
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+  /* ---------- выбор варианта ---------- */
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  /* ---------- сборка фразы ---------- */
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.innerHTML = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  /* ---------- раскрывашки ---------- */
+  function revealBlock(id, items, withSound){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var w = document.createElement("div"); w.className = "pair";
+      var b = document.createElement("button"); b.className = "rev"; b.type = "button";
+      b.textContent = p.ru;
+      var a = document.createElement("div"); a.className = "ans";
+      a.innerHTML = withSound
+        ? p.en + ' '
+        : p.en;
+      b.addEventListener("click", function(){ a.classList.toggle("show"); });
+      w.appendChild(b); w.appendChild(a);
+      host.appendChild(w);
+    });
+  }
+
+  function writeBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var r = document.createElement("div"); r.className = "wr-row";
+      var one = document.createElement("div"); one.className = "one";
+      one.innerHTML = it.one + '<em>' + it.ru + '</em>';
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.placeholder = "когда их много";
+      inp.setAttribute("autocomplete", "off");
+      inp.setAttribute("autocapitalize", "off");
+      inp.spellcheck = false;
+      inp.addEventListener("input", function(){
+        var v = inp.value.trim().toLowerCase();
+        if(v === it.many) inp.className = "ok"; else inp.className = "";
+      });
+      r.appendChild(one); r.appendChild(inp);
+      host.appendChild(r);
+    });
+  }
+
+
+  /* ========== 04. три слова ========== */
+  vocab("voc0", [
+    ["nice", "хороший, приятный"],
+    ["funny", "весёлый, смешной"],
+    ["together", "вместе"]
+  ]);
+
+  /* ========== 05. каким словом их назвать ========== */
+  choiceBlock("ex1", [
+    {stem:'Я и моя сестра.', opts:["we","they","she"], ok:0, why:"Верно. Я внутри, значит we"},
+    {stem:'Моя мама и мой папа.', opts:["we","they","he"], ok:1, why:"Верно. Меня там нет, значит they"},
+    {stem:'Моя дочь.', opts:["they","she","we"], ok:1, why:"Верно. Она одна"},
+    {stem:'Я и мой муж.', opts:["they","we","you"], ok:1, why:"Верно. Я внутри"},
+    {stem:'Мой брат и его друг.', opts:["they","we","he"], ok:0, why:"Верно. Их двое, и меня там нет"},
+    {stem:'Мой сын.', opts:["they","we","he"], ok:2, why:"Верно"},
+    {stem:'Я и мои подруги.', opts:["they","she","we"], ok:2, why:"Верно. Я внутри, значит we"},
+    {stem:'Моя сестра и её муж.', opts:["they","we","she"], ok:0, why:"Верно. Меня там нет"}
+  ]);
+
+  /* ========== 06. am, is или are ========== */
+  choiceBlock("ex2", [
+    {stem:'We <u></u> at home.', ru:'мы дома', opts:["am","is","are"], ok:2, why:"Верно. У we форма are"},
+    {stem:'I <u></u> busy today.', ru:'я сегодня занята', opts:["am","is","are"], ok:0, why:"Верно. У I своя форма"},
+    {stem:'They <u></u> at work.', ru:'они на работе', opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'She <u></u> my sister.', ru:'она моя сестра', opts:["am","is","are"], ok:1, why:"Верно. Она одна"},
+    {stem:'We <u></u> not late.', ru:'мы не опоздали', opts:["am","is","are"], ok:2, why:"Верно. not встаёт после глагола, как в прошлый раз"},
+    {stem:'He <u></u> at home today.', ru:'он сегодня дома', opts:["am","is","are"], ok:1, why:"Верно"},
+    {stem:'They <u></u> funny.', ru:'они весёлые', opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'You <u></u> my friend.', ru:'ты мой друг', opts:["am","is","are"], ok:2, why:"Верно. У you всегда are"}
+  ]);
+
+  /* ========== 08. чьё это ========== */
+  choiceBlock("ex3", [
+    {stem:'I am Lyuba. <u></u> sister is at home.', ru:'моя сестра дома', opts:["My","Our","Their"], ok:0, why:"Верно. Я одна, значит my"},
+    {stem:'He is my brother. <u></u> son is here.', ru:'его сын здесь', opts:["His","Her","Our"], ok:0, why:"Верно. Хозяин он"},
+    {stem:'She is my sister. <u></u> name is Anna.', ru:'её зовут Анна', opts:["His","Her","Their"], ok:1, why:"Верно"},
+    {stem:'My husband and I are at home. <u></u> daughter is six.', ru:'нашей дочери шесть', opts:["Our","Their","Your"], ok:0, why:"Верно. Я внутри, значит our"},
+    {stem:'They are my friends. <u></u> mom is at work.', ru:'их мама на работе', opts:["Their","Our","His"], ok:0, why:"Верно. Меня там нет"},
+    {stem:'You are my client. <u></u> name is Olga.', ru:'вас зовут Ольга', opts:["Your","My","Her"], ok:0, why:"Верно"},
+    {stem:'My sister and I are busy. <u></u> day is not free.', ru:'наш день не свободен', opts:["Our","Their","My"], ok:0, why:"Верно. Я внутри, значит our"},
+    {stem:'My mom and dad are at work. <u></u> day is busy.', ru:'их день занят', opts:["Our","Their","His"], ok:1, why:"Верно. Меня там нет, значит their"}
+  ]);
+
+  /* ========== 09. собери фразу ========== */
+  buildBlock("ex4", [
+    {ru:'мы дома', words:["are","We","home","at"], ok:"We are at home"},
+    {ru:'они на работе', words:["work","They","at","are"], ok:"They are at work"},
+    {ru:'наш сын здесь', words:["son","Our","here","is"], ok:"Our son is here"},
+    {ru:'их мама не на работе', words:["mom","Their","not","at","is","work"], ok:"Their mom is not at work"},
+    {ru:'мы сегодня не заняты', words:["are","We","busy","not","today"], ok:"We are not busy today"},
+    {ru:'нашей дочери шесть', words:["is","daughter","Our","six"], ok:"Our daughter is six"}
+  ]);
+
+  /* ========== 11. сделай из одного несколько ========== */
+  writeBlock("voc1", [
+    {one:"friend", ru:"друг, подруга", many:"friends"},
+    {one:"sister", ru:"сестра", many:"sisters"},
+    {one:"son", ru:"сын", many:"sons"},
+    {one:"parent", ru:"родитель", many:"parents"},
+    {one:"kid", ru:"ребёнок", many:"kids"},
+    {one:"client", ru:"клиент", many:"clients"},
+    {one:"colleague", ru:"коллега, кОлигз", many:"colleagues"},
+    {one:"day", ru:"день", many:"days"},
+    {one:"bus", ru:"автобус", many:"buses"},
+    {one:"dress", ru:"платье", many:"dresses"},
+    {one:"city", ru:"город", many:"cities"},
+    {one:"family", ru:"семья", many:"families"},
+    {one:"woman", ru:"женщина", many:"women"},
+    {one:"child", ru:"ребёнок", many:"children"}
+  ]);
+
+  /* ========== 12. один или несколько ========== */
+  var AAN = ["a", "an"];
+  choiceBlock("ex8", [
+    {stem:'She is <u></u> teacher.', ru:'она учитель', opts:AAN, ok:0, why:"Верно. teacher начинается с согласного звука."},
+    {stem:'He is <u></u> artist.', ru:'он художник', opts:AAN, ok:1, why:"Верно. artist начинается с гласного звука, значит an."},
+    {stem:'My brother is <u></u> cook.', ru:'мой брат повар', opts:AAN, ok:0, why:"Верно. cook начинается с согласного."},
+    {stem:'My sister is <u></u> engineer.', ru:'моя сестра инженер', opts:AAN, ok:1, why:"Верно. engineer начинается с гласного звука."},
+    {stem:'Moscow is <u></u> big city.', ru:'Москва большой город', opts:AAN, ok:0, why:"Верно. Смотрим на слово сразу после артикля: big, согласный звук."},
+    {stem:'It is <u></u> old phone.', ru:'это старый телефон', opts:AAN, ok:1, why:"Верно. Здесь первым идёт old, гласный звук, значит an."},
+    {stem:'Her son is <u></u> actor.', ru:'её сын актёр', opts:AAN, ok:1, why:"Верно. actor начинается с гласного."},
+    {stem:'My friend is <u></u> doctor.', ru:'мой друг врач', opts:AAN, ok:0, why:"Верно. doctor начинается с согласного."}
+  ]);
+
+  var AAN0 = ["a", "an", "ничего"];
+  choiceBlock("ex9", [
+    {stem:'Anna is <u></u> my friend.', ru:'Анна моя подруга', opts:AAN0, ok:2, why:"Верно. Уже стоит my, артикль не нужен."},
+    {stem:'My mum is <u></u> teacher.', ru:'моя мама учитель', opts:AAN0, ok:0, why:"Верно. Профессия всегда с артиклем, teacher с согласного."},
+    {stem:'He is <u></u> engineer.', ru:'он инженер', opts:AAN0, ok:1, why:"Верно. Профессия с артиклем, engineer с гласного звука."},
+    {stem:'I am from <u></u> Russia.', ru:'я из России', opts:AAN0, ok:2, why:"Верно. Перед названием страны артикля нет."},
+    {stem:'It is <u></u> nice city.', ru:'это хороший город', opts:AAN0, ok:0, why:"Верно. Город один и его можно посчитать, nice с согласного."},
+    {stem:'Her name is <u></u> Lena.', ru:'её зовут Лена', opts:AAN0, ok:2, why:"Верно. Перед именем артикля нет."},
+    {stem:'Your brother is <u></u> artist.', ru:'твой брат художник', opts:AAN0, ok:1, why:"Верно. artist с гласного звука, значит an."},
+    {stem:'My boss is <u></u> woman.', ru:'мой начальник женщина', opts:AAN0, ok:0, why:"Верно. Женщина одна, woman с согласного звука."}
+  ]);
+
+  choiceBlock("ex5", [
+    {stem:'My <u></u> are nice.', ru:'мои друзья хорошие', opts:["friend","friends"], ok:1, why:"Верно. Их несколько, добавляем s"},
+    {stem:'My <u></u> is at home.', ru:'моя сестра дома', opts:["sister","sisters"], ok:0, why:"Верно. Она одна, s не нужна"},
+    {stem:'They are my <u></u>.', ru:'они мои клиенты', opts:["client","clients"], ok:1, why:"Верно"},
+    {stem:'Moscow and Rome are <u></u>.', ru:'Москва и Рим это города', opts:["citys","cities"], ok:1, why:"Верно. Согласная и y на конце, значит ies"},
+    {stem:'They are <u></u>.', ru:'они женщины', opts:["womans","women"], ok:1, why:"Верно. Это слово меняется целиком"},
+    {stem:'Her <u></u> are nice.', ru:'её платья красивые', opts:["dress","dresses"], ok:1, why:"Верно. После ss ставим es"},
+    {stem:'They are nice <u></u>.', ru:'они хорошие люди', opts:["persons","people"], ok:1, why:"Верно. Люди это people, и s к нему не добавляют"},
+    {stem:'Our <u></u> are at home.', ru:'наши дети дома', opts:["kid","kids"], ok:1, why:"Верно"}
+  ]);
+
+  /* ========== 13. is или are, когда их много ========== */
+  choiceBlock("ex6", [
+    {stem:'My parents <u></u> at work.', ru:'мои родители на работе', opts:["is","are"], ok:1, why:"Верно. Их несколько, значит are"},
+    {stem:'My brother <u></u> at home.', ru:'мой брат дома', opts:["is","are"], ok:0, why:"Верно. Он один"},
+    {stem:'Their kids <u></u> funny.', ru:'их дети весёлые', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'Her daughter <u></u> here.', ru:'её дочь здесь', opts:["is","are"], ok:0, why:"Верно. Дочь одна"},
+    {stem:'Our clients <u></u> not free today.', ru:'наши клиенты сегодня не свободны', opts:["is","are"], ok:1, why:"Верно"},
+    {stem:'My colleague <u></u> nice.', ru:'мой коллега хороший', opts:["is","are"], ok:0, why:"Верно. Он один"},
+    {stem:'People <u></u> nice.', ru:'люди хорошие', opts:["is","are"], ok:1, why:"Верно. people это уже несколько"},
+    {stem:'My friends <u></u> together.', ru:'мои друзья вместе', opts:["is","are"], ok:1, why:"Верно"}
+  ]);
+
+  /* ========== 14. скажи вслух ========== */
+  revealBlock("ex7", [
+    {ru:'Мы дома.', en:'We are at home.'},
+    {ru:'Они на работе.', en:'They are at work.'},
+    {ru:'Мы сегодня заняты.', en:'We are busy today.'},
+    {ru:'Их здесь нет.', en:'They are not here.'},
+    {ru:'Наш сын дома.', en:'Our son is at home.'},
+    {ru:'Их мама на работе.', en:'Their mom is at work.'},
+    {ru:'Мои друзья хорошие.', en:'My friends are nice.'},
+    {ru:'Мои дети здесь.', en:'My kids are here.'},
+    {ru:'Мои родители дома.', en:'My parents are at home.'},
+    {ru:'Наши клиенты здесь.', en:'Our clients are here.'},
+    {ru:'Мои коллеги весёлые.', en:'My colleagues are funny.'},
+    {ru:'Сколько им лет?', en:'How old are they?'}
+  ]);
+
+})();
+</script>
+</body>
+</html>
