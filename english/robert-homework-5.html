@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка к уроку 5. Роберт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --paper:#fff;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+  .card h3:first-child{margin-top:0}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:999px; margin:32px 0 0}
+  .tag.th{background:#eee8f3; color:#5c3d7a}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent); padding:0 12px 9px 0; border-bottom:2px solid var(--line); white-space:nowrap}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800; white-space:nowrap}
+  .tbl .v{font-weight:800; color:var(--deep); white-space:nowrap}
+  .tbl .r{color:var(--soft); font-size:15px; display:block; white-space:normal; font-weight:500; margin-top:3px}
+  @media (max-width:540px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .r{font-size:13px}
+    .tbl .v{white-space:normal}
+    .tbl .k{white-space:normal}
+  }
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .scr .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+
+  .chain{padding:14px 0; border-bottom:1px solid var(--line)}
+  .chain:last-child{border-bottom:none}
+  .chain .n{font-size:12px; font-weight:800; color:var(--mute); margin-bottom:6px}
+  .chain div.l{font-size:18px; font-weight:600; padding:3px 0}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; font-size:12px; margin-top:4px}
+
+  @media (max-width:520px){ .wrong-right{grid-template-columns:1fr} }
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+  }
+  @media print{
+    body{background:#fff}
+    .card{break-inside:auto; box-shadow:none; border:1px solid var(--line)}
+    .scr,.note,.hw,.form,.chain,.wrong-right{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Домашка &middot; урок 5</div>
+    <h1>Короткий ответ<em>и чьё это</em></h1>
+    <p>Сначала читаешь первую часть, там разобрано, зачем вообще нужны эти Yes, I am. Потом два задания письменно. Присылай текстом в телеграм, списком с номерами.</p>
+  </div>
+
+  <div class="note">Новых правил здесь нет. Всё то же: <b>to be</b>, вопрос перестановкой, короткий ответ и слова <b>my, your, his, her, our, their</b>. Первая часть просто объясняет то, что мы уже делали вслух.</div>
+
+  <div class="tag th">читаем</div>
+  <h2><span class="num">01</span>Зачем нужен короткий ответ</h2>
+  <p class="lead">Три минуты чтения. Присылать ничего не надо, но прочитай до задания, а не после.</p>
+
+  <div class="card">
+    <h3>Что это такое</h3>
+    <p>Короткий ответ это ответ на вопрос «да или нет» в два-три слова: <b>Yes, I am.</b> <b>No, he isn't.</b> Не одно «да», но и не целое предложение.</p>
+    <p>На вопрос <b>Are you from Russia?</b> есть три способа ответить:</p>
+    <div class="form">Yes.<span class="ex">слишком коротко. Звучит так, будто ты отвечаешь нехотя и разговор продолжать не хочешь</span></div>
+    <div class="form">Yes, I am from Russia.<span class="ex">слишком длинно. Так отвечают на экзамене, а не в разговоре</span></div>
+    <div class="form">Yes, I am.<span class="ex">то, что говорят на самом деле</span></div>
+    <p>Вот за этим они и нужны. Одно Yes в английском звучит сухо, целое предложение каждый раз никто не повторяет, а короткий ответ ровно посередине: вежливо и быстро.</p>
+  </div>
+
+  <div class="card">
+    <h3>Ещё одна причина, не про вежливость</h3>
+    <p>Короткий ответ показывает, что ты понял вопрос. В нём видно и лицо, и глагол, поэтому собеседнику сразу ясно, что ты услышал именно то, о чём спросили. Если в ответ идёт одно Yes или молчание, тебя переспросят.</p>
+  </div>
+
+  <div class="card">
+    <h3>Как он собирается</h3>
+    <p>Ничего нового брать не надо. Берёшь из вопроса тот же глагол и то же лицо и ставишь их наоборот: в вопросе глагол впереди, в ответе он уходит назад.</p>
+    <div class="form">Yes<span class="plus">+</span>кто<span class="plus">+</span>am / is / are<span class="ex">Are you a coach? &rarr; Yes, I am.</span></div>
+    <div class="form">No<span class="plus">+</span>кто<span class="plus">+</span>am not / isn't / aren't<span class="ex">Is he a driver? &rarr; No, he isn't.</span></div>
+    <table class="tbl">
+      <tr><th>Вопрос</th><th>Да</th><th>Нет</th></tr>
+      <tr><td class="k">Are you ...?</td><td class="v">Yes, I am.</td><td class="v">No, I'm not.</td></tr>
+      <tr><td class="k">Is he ...?</td><td class="v">Yes, he is.</td><td class="v">No, he isn't.</td></tr>
+      <tr><td class="k">Is she ...?</td><td class="v">Yes, she is.</td><td class="v">No, she isn't.</td></tr>
+      <tr><td class="k">Is it ...?</td><td class="v">Yes, it is.</td><td class="v">No, it isn't.</td></tr>
+      <tr><td class="k">Are we ...?</td><td class="v">Yes, we are.</td><td class="v">No, we aren't.</td></tr>
+      <tr><td class="k">Are they ...?</td><td class="v">Yes, they are.</td><td class="v">No, they aren't.</td></tr>
+      <tr><td class="k">Am I ...?</td><td class="v">Yes, you are.</td><td class="v">No, you aren't.<span class="r">отвечает другой человек, поэтому лицо меняется</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Три места, где обычно спотыкаются</h3>
+    <p><b>Первое.</b> В ответе «да» глагол не сокращают. Сокращение есть только в «нет».</p>
+    <div class="wrong-right">
+      <div class="wr n">Yes, he's.<small>так не говорят</small></div>
+      <div class="wr y">Yes, he is.<small>в «да» полная форма</small></div>
+    </div>
+    <p><b>Второе.</b> Если в вопросе стоит имя или «твоя сестра», в ответе на их место встаёт he, she, it или they. Повторять всё заново не надо.</p>
+    <div class="wrong-right">
+      <div class="wr n">Yes, your sister is.<small>так не говорят</small></div>
+      <div class="wr y">Yes, she is.<small>Is your sister a teacher?</small></div>
+    </div>
+    <p><b>Третье.</b> Про вещь спрашивают через this, а отвечают через it.</p>
+    <div class="form">Is this your bag?<span class="ex">Yes, it is.</span></div>
+  </div>
+
+  <div class="note">Короткий ответ бывает только на вопрос «да или нет». На <b>What is your name?</b> им не отвечают, там отвечаешь по делу: <b>My name is Robert.</b></div>
+
+  <div class="tag wd">письменно</div>
+  <h2><span class="num">02</span>Спроси и ответь</h2>
+  <p class="lead">Десять пунктов, на каждый две строки: сам вопрос по-английски и короткий ответ. Рядом написано, отвечать «да» или «нет». Получится двадцать строк.</p>
+
+  <div class="card">
+    <h3>Как это выглядит</h3>
+    <div class="chain">
+      <div class="n">Твой сосед водитель? ответь «нет»</div>
+      <div class="l">Is your neighbour a driver?</div>
+      <div class="l">No, he isn't.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Ты тренер?<span class="ru">ответь «да»</span></div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Твоя девушка блогер?<span class="ru">ответь «да»</span></div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Они твои друзья?<span class="ru">ответь «нет»</span></div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Его брат фотограф?<span class="ru">ответь «нет»</span></div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Мы дома?<span class="ru">ответь «да»</span></div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Её мама учитель?<span class="ru">ответь «да»</span></div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Твои соседи из Польши?<span class="ru">ответь «нет»</span></div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Это твоя сумка?<span class="ru">ответь «да», и помни про it</span></div></div>
+    <div class="scr"><div class="n">9</div><div class="t">Наш отель большой?<span class="ru">ответь «да»</span></div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Ты из Москвы?<span class="ru">ответь «нет»</span></div></div>
+  </div>
+
+  <div class="tag wd">письменно</div>
+  <h2><span class="num">03</span>Чьё это</h2>
+  <p class="lead">Десять пунктов. Первая строчка уже готова, она говорит, кто хозяин. Тебе надо перевести вторую. Пиши только её, первую переписывать не надо.</p>
+
+  <div class="card">
+    <h3>Главное правило</h3>
+    <p>Слово выбирается по <b>хозяину</b>, а не по предмету. Поэтому смотри не на то, что стоит дальше, а на того, кто в первой строчке.</p>
+    <div class="form">This is my sister Nina. Это её телефон.<span class="ex">This is her phone. Хозяйка Нина, значит her, хотя дальше идёт телефон.</span></div>
+    <div class="wrong-right">
+      <div class="wr n">This is his phone.<small>как будто хозяин мужчина</small></div>
+      <div class="wr y">This is her phone.<small>хозяйка Нина</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">This is my brother Max.<span class="ru">Это его девушка.</span></div></div>
+    <div class="scr"><div class="n">2</div><div class="t">This is my sister Anna.<span class="ru">Это её собака.</span></div></div>
+    <div class="scr"><div class="n">3</div><div class="t">These are my friends Max and Nina.<span class="ru">Это их спортзал.</span></div></div>
+    <div class="scr"><div class="n">4</div><div class="t">I am Robert and this is Katya.<span class="ru">Это наши друзья.</span></div></div>
+    <div class="scr"><div class="n">5</div><div class="t">You are a coach.<span class="ru">Это твой спортзал.</span></div></div>
+    <div class="scr"><div class="n">6</div><div class="t">This is my neighbour Victor.<span class="ru">Его семья в Польше.</span></div></div>
+    <div class="scr"><div class="n">7</div><div class="t">This is my mother.<span class="ru">Её имя Кармен.</span></div></div>
+    <div class="scr"><div class="n">8</div><div class="t">These are my parents.<span class="ru">Это их сосед.</span></div></div>
+    <div class="scr"><div class="n">9</div><div class="t">I am at work.<span class="ru">Это мой телефон.</span></div></div>
+    <div class="scr"><div class="n">10</div><div class="t">This is my girlfriend Katya.<span class="ru">Её сестра дома.</span></div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 2, двадцать строк: на каждый номер вопрос и ответ.</p>
+    <p><b>Текстом</b> - задание 3, десять строк.</p>
+    <p class="small">Часть 1 это чтение, присылать нечего. Прочитай её до того, как сядешь за задания.</p>
+  </div>
+
+  <div class="foot">English from scratch &middot; домашка к уроку 5<span class="ver">07.12.2026</span></div>
+
+</div>
+</body>
+</html>
