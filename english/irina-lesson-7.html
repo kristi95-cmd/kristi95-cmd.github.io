@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7. Сколько стоит и как заказать</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.rev,.screen-only{display:none !important}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* ---------- таблицы ---------- */
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--accent); padding:0 12px 9px 0; border-bottom:2px solid var(--line); white-space:nowrap}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800}
+  .tbl .v{font-weight:800; color:var(--deep); white-space:nowrap}
+  .tbl .r{color:var(--soft); font-size:15px}
+  .tbl .ex{color:var(--mute); font-size:15px}
+  .tbl .no{color:var(--mute); font-size:14px; font-style:italic}
+  @media (max-width:540px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .r, .tbl .ex{font-size:13px}
+    .tbl .v{white-space:normal}
+    .opts{gap:6px}
+    .opt{font-size:15px; padding:9px 11px}
+  }
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+  .foot .ver{display:block; margin-top:4px; font-size:.82em; opacity:.75}
+</style>
+<style>
+  /* числа */
+  .nums{display:grid; grid-template-columns:repeat(2,1fr); gap:0 16px; margin:2px 0}
+  .ni{display:flex; gap:10px; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--line)}
+  .ni .d{font-weight:800; color:var(--accent); min-width:28px; font-size:17px}
+  .ni .w{font-weight:700; font-size:17px}
+  .story{font-size:18px; line-height:1.85; margin:0}
+  .story p{margin:0 0 15px}
+  .story p:last-child{margin-bottom:0}
+  .story b{color:var(--deep)}
+  .story .nm{color:var(--accent); font-weight:800}
+
+  .say{display:flex; gap:10px; align-items:baseline; font-size:17px; font-weight:600;
+    padding:10px 0; border-bottom:1px solid var(--line)}
+  .say:last-child{border-bottom:none}
+  .say i{font-style:normal; color:var(--mute); font-weight:700; font-size:13px; min-width:28px}
+  .say .t{flex:1; font-weight:700}
+
+  .wr-row{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--line)}
+  .wr-row:last-child{border-bottom:none}
+  .wr-row .one{font-weight:700; font-size:17px}
+  .wr-row .one em{display:block; font-style:normal; font-weight:500; color:var(--soft); font-size:14px; margin-top:2px}
+  .wr-row input{font:inherit; font-size:17px; font-weight:700; color:var(--deep);
+    width:100%; padding:9px 12px; border:2px solid var(--line); border-radius:10px;
+    background:#fff; outline:none; transition:border-color .15s, background .15s}
+  .wr-row input:focus{border-color:var(--accent)}
+  .wr-row input.ok{border-color:var(--ok); background:var(--ok-bg); color:var(--ok)}
+  @media (max-width:520px){ .wr-row{grid-template-columns:1fr; gap:6px} }
+  @media print{ .wr-row input{border:none; border-bottom:1.5px solid #bbb; border-radius:0; background:none}
+    .wr-row input::placeholder{color:transparent} }
+
+</style>
+</head>
+<style>
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+</style>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for travel &middot; урок 7</div>
+    <h1>Сколько стоит.<em>Спросить цену и заказать себе еду</em></h1>
+    <p>Глагол <b>to be</b> мы закончили, и сегодня он начинает работать: вопрос о цене это тот же вопрос перестановкой, только впереди два слова. А дальше три вежливые отмычки, которыми в кафе заказывают что угодно.</p>
+  </div>
+
+  <div class="tag sp">разогрев</div>
+  <h2><span class="num">01</span>Три человека: теперь спрашиваю я</h2>
+  <p class="lead">Открываем тренажёр с фотографиями, раздел 04. Вопросы по Питеру, Эмме, Дэну и Мие: отвечаете вслух целиком, потом нажимаете и проверяете себя.</p>
+  <a class="lnk" href="https://kristi95-cmd.github.io/english/meeting-drill-1.html">
+    <div class="t">Тренажёр: три человека</div>
+    <div class="u">kristi95-cmd.github.io/english/meeting-drill-1.html</div>
+  </a>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">02</span>Еда и напитки</h2>
+  <p class="lead">Минимум, которого хватает, чтобы заказать себе завтрак и обед. Все они дальше встретятся на этой странице.</p>
+  <div class="voc" id="food"></div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">03</span>Это сумка и эта сумка</h2>
+  <p class="lead">Одно новое место, где можно споткнуться. Вы уже умеете <b>This is a bag</b>. Сегодня появится <b>this bag</b>, и это не одно и то же.</p>
+
+  <div class="card">
+    <div class="conj">
+      <div class="p">называем вещь</div><div class="v">This is a bag.</div><div class="r">это сумка</div>
+      <div class="p">говорим про названную</div><div class="v">This bag is expensive.</div><div class="r">эта сумка дорогая</div>
+      <div class="p">спрашиваем цену</div><div class="v">How much is this bag?</div><div class="r">сколько стоит эта сумка</div>
+    </div>
+    <div class="note"><b>Смотрите на слово сразу после this.</b> Если там <b>is</b>, то this это «это». Если там вещь, то this это «эта». Третьего не бывает.</div>
+  </div>
+
+  <div class="card">
+    <h3>То же самое, когда вещей несколько</h3>
+    <div class="conj">
+      <div class="p">называем</div><div class="v">These are my keys.</div><div class="r">это мои ключи</div>
+      <div class="p">говорим про них</div><div class="v">These keys are expensive.</div><div class="r">эти ключи дорогие</div>
+      <div class="p">спрашиваем цену</div><div class="v">How much are these tickets?</div><div class="r">сколько стоят эти билеты</div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">04</span>Сколько стоит: how much</h2>
+  <p class="lead">Это тот же вопрос, который вы уже умеете, только впереди стоят два слова: <b>how much</b>, «сколько».</p>
+
+  <div class="card">
+    <div class="conj">
+      <div class="p">одна вещь</div><div class="v">How much is this?</div><div class="r">сколько это стоит?</div>
+      <div class="p">несколько</div><div class="v">How much are these?</div><div class="r">сколько они стоят?</div>
+      <div class="p">с названием</div><div class="v">How much is this coffee?</div><div class="r">сколько стоит этот кофе?</div>
+      <div class="p">ответ</div><div class="v">It is ten dollars.</div><div class="r">десять долларов</div>
+    </div>
+    <div class="note">Выбор <b>is</b> или <b>are</b> ровно тот же, что был с <b>this</b> и <b>these</b>: одна вещь или несколько. Числа вы знаете, они тут и работают.</div>
+  </div>
+
+  <div class="card">
+    <h3>Послушайте, как это звучит</h3>
+    <div class="ph"><div class="n">1</div><div class="txt"><div class="en">How much is this coffee?</div><div class="ru">сколько стоит этот кофе</div></div></div>
+    <div class="ph"><div class="n">2</div><div class="txt"><div class="en">How much are these tickets?</div><div class="ru">сколько стоят эти билеты</div></div></div>
+    <div class="ph"><div class="n">3</div><div class="txt"><div class="en">It is three dollars.</div><div class="ru">три доллара</div></div></div>
+    <div class="ph"><div class="n">4</div><div class="txt"><div class="en">They are twenty dollars.</div><div class="ru">двадцать долларов</div></div></div>
+    <div class="ph"><div class="n">5</div><div class="txt"><div class="en">It is too expensive.</div><div class="ru">это слишком дорого</div></div></div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">05</span>is или are в цене</h2>
+  <p class="lead">Решает слово после пропуска: одна вещь или несколько.</p>
+  <div class="card" id="price"></div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">06</span>Как заказать: can I have и would like</h2>
+  <p class="lead">Три вежливые отмычки. Говорить можно любую, разница только в том, насколько официально звучит.</p>
+
+  <div class="card">
+    <div class="conj">
+      <div class="p">обычно</div><div class="v">Can I have a coffee, please?</div><div class="r">можно мне кофе</div>
+      <div class="p">вежливее</div><div class="v">Could I have a coffee, please?</div><div class="r">то же, но мягче</div>
+      <div class="p">в кафе и в ресторане</div><div class="v">I would like a coffee, please.</div><div class="r">я бы хотела кофе</div>
+      <div class="p">вживую</div><div class="v">I'd like a coffee, please.</div><div class="r">«айд лайк»</div>
+    </div>
+    <div class="note"><b>Please в конце, и больше ничего не нужно.</b> После этих слов всегда идёт сама вещь: <b>a coffee</b>, <b>a sandwich</b>, <b>water</b>. И никакого <b>to be</b>: тут другой глагол, сегодня берём его готовым блоком и не разбираем.</div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">07</span>Соберите заказ</h2>
+  <p class="lead">Слова те же, порядок другой. Нажимайте на слова по очереди, нажали не то - нажмите ещё раз, слово вернётся.</p>
+  <div class="card build" id="b3"></div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">08</span>Скажите по-английски</h2>
+  <p class="lead">Сначала говорите сами, потом нажимайте и проверяйте себя.</p>
+  <div class="card" id="say1"></div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">09</span>Диалог в кафе</h2>
+  <p class="lead">Прочитайте за обе роли, потом сыграем его со мной. Ваши строчки собраны только из того, что уже есть на этой странице.</p>
+
+  <div class="note">Его три фразы учить не нужно, их достаточно узнавать на слух: <b>Can I help you?</b> - чем могу помочь, <b>Of course</b> - конечно, <b>Anything else?</b> - что-нибудь ещё.</div>
+
+  <div class="card">
+    <div class="say"><i>он</i><div class="t">Hello! Can I help you?</div></div>
+    <div class="say"><i>вы</i><div class="t">Hello! Can I have a coffee and a sandwich, please?</div></div>
+    <div class="say"><i>он</i><div class="t">Of course. Anything else?</div></div>
+    <div class="say"><i>вы</i><div class="t">Yes, I would like a bottle of water, please. How much is it?</div></div>
+    <div class="say"><i>он</i><div class="t">It is eight dollars.</div></div>
+    <div class="say"><i>вы</i><div class="t">And how much is this cake?</div></div>
+    <div class="say"><i>он</i><div class="t">It is six dollars.</div></div>
+    <div class="say"><i>вы</i><div class="t">It is too expensive. Thank you!</div></div>
+  </div>
+
+  <div class="tag sp">итог</div>
+  <h2><span class="num">10</span>Фразы занятия</h2>
+  <p class="lead">Всё, что мы сегодня разобрали, одним списком. Нажмите на русскую строчку и проверьте себя. Кнопка открывает сразу все ответы, второе нажатие закрывает их обратно.</p>
+
+  <div class="bar screen-only"><button class="btn" id="showAll" type="button">Показать все ответы</button></div>
+  <div class="card" id="phrasesCard">
+    <div id="phrases"></div>
+  </div>
+
+  <div class="foot">English for travel &middot; урок 7<span class="ver">цены, how much, еда и заказ в кафе</span></div>
+</div>
+<script>
+(function(){
+  "use strict";
+
+function onClick(id, fn){ var el = document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+function vocab(id, items){
+  var host = document.getElementById(id);
+  if(!host) return;
+  items.forEach(function(p){
+    var d = document.createElement("div"); d.className = "vi";
+    d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+    host.appendChild(d);
+  });
+}
+
+function writeBlock(id, items){
+  var host = document.getElementById(id);
+  if(!host) return;
+  items.forEach(function(it){
+    var r = document.createElement("div"); r.className = "wr-row";
+    var one = document.createElement("div"); one.className = "one";
+    one.innerHTML = it.one + '<em>' + it.ru + '</em>';
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.placeholder = "когда их много";
+    inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("autocapitalize", "off");
+    inp.spellcheck = false;
+    inp.addEventListener("input", function(){
+      var v = inp.value.trim().toLowerCase();
+      if(v === it.many) inp.className = "ok"; else inp.className = "";
+    });
+    r.appendChild(one); r.appendChild(inp);
+    host.appendChild(r);
+  });
+}
+
+function choiceBlock(id, items, tall){
+  var host = document.getElementById(id);
+  if(!host) return;
+  items.forEach(function(it){
+    var q = document.createElement("div"); q.className = "q";
+    var stem = document.createElement("div"); stem.className = "stem";
+    stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+    q.appendChild(stem);
+    var opts = document.createElement("div"); opts.className = "opts";
+    var fb = document.createElement("div"); fb.className = "fb";
+    it.opts.forEach(function(o, idx){
+      var b = document.createElement("button");
+      b.className = "opt" + (tall ? " tall" : "");
+      b.type = "button"; b.textContent = o;
+      b.addEventListener("click", function(){
+        var right = idx === it.ok;
+        b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+        fb.className = "fb show " + (right ? "y" : "n");
+        fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуйте другой вариант");
+        if(right){
+          var all = opts.querySelectorAll(".opt");
+          for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+        }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb);
+    host.appendChild(q);
+  });
+}
+
+function buildBlock(id, items){
+  var host = document.getElementById(id);
+  if(!host) return;
+  items.forEach(function(b){
+    var q = document.createElement("div"); q.className = "q";
+    var ru = document.createElement("div"); ru.className = "stem"; ru.innerHTML = b.ru;
+    var slot = document.createElement("div"); slot.className = "slot";
+    var pool = document.createElement("div"); pool.className = "pool";
+    var res = document.createElement("div"); res.className = "res";
+    function check(){
+      var got = [], t = slot.querySelectorAll(".tok");
+      for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+      if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+      if(got.join(" ") === b.ok){
+        res.className = "res y"; res.textContent = "Верно: " + b.ok;
+      } else {
+        res.className = "res n"; res.textContent = "Пока не то. Верните слова и попробуйте иначе";
+      }
+    }
+    b.words.forEach(function(w){
+      var t = document.createElement("button");
+      t.className = "tok"; t.type = "button"; t.textContent = w;
+      t.addEventListener("click", function(){
+        if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+        check();
+      });
+      pool.appendChild(t);
+    });
+    q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+    host.appendChild(q);
+  });
+}
+
+function revealBlock(id, items){
+  var host = document.getElementById(id);
+  if(!host) return;
+  items.forEach(function(p){
+    var w = document.createElement("div"); w.className = "pair";
+    var b = document.createElement("button"); b.className = "rev"; b.type = "button";
+    b.textContent = p.ru;
+    var a = document.createElement("div"); a.className = "ans";
+    a.innerHTML = p.en;
+    b.addEventListener("click", function(){ a.classList.toggle("show"); });
+    w.appendChild(b); w.appendChild(a);
+    host.appendChild(w);
+  });
+}
+
+/* ========== 02. Том из домашки ========== */
+/* ========== 02. еда и напитки ========== */
+vocab("food", [
+  ["a coffee","кофе"],
+  ["a tea","чай"],
+  ["water","вода"],
+  ["a bottle of water","бутылка воды"],
+  ["a sandwich","сандвич"],
+  ["a salad","салат"],
+  ["a soup","суп"],
+  ["a cake","пирожное, торт"],
+  ["a juice","сок"],
+  ["too","слишком"],
+  ["a dollar","доллар"],
+  ["a euro","евро"]
+]);
+
+/* ========== 05. is или are в цене ========== */
+choiceBlock("price", [
+  {stem:"How much <u></u> this coffee?", opts:["is","are"], ok:0, why:"Верно, кофе один.", no:"Одна вещь, значит is."},
+  {stem:"How much <u></u> these tickets?", opts:["is","are"], ok:1, why:"Верно.", no:"Билетов несколько, значит are."},
+  {stem:"How much <u></u> this bag?", opts:["is","are"], ok:0, why:"Верно.", no:"Сумка одна."},
+  {stem:"How much <u></u> these keys?", opts:["is","are"], ok:1, why:"Верно.", no:"Ключей несколько."},
+  {stem:"How much <u></u> this soup?", opts:["is","are"], ok:0, why:"Верно.", no:"Суп один."},
+  {stem:"It <u></u> five dollars.", ru:"про одну вещь", opts:["is","are"], ok:0, why:"Верно.", no:"It берёт is."},
+  {stem:"They <u></u> twenty dollars.", ru:"про несколько", opts:["is","are"], ok:1, why:"Верно.", no:"They берёт are."},
+  {stem:"This cake <u></u> too expensive.", ru:"это пирожное слишком дорогое", opts:["is","are"], ok:0, why:"Верно, после this стоит вещь, а дальше is.", no:"Пирожное одно, значит is."}
+]);
+
+/* ========== 07. соберите заказ ========== */
+buildBlock("b3", [
+  {ru:"Можно мне кофе, пожалуйста?", words:["Can","I","have","a","coffee","please"], ok:"Can I have a coffee please"},
+  {ru:"Я бы хотела чай, пожалуйста.", words:["I","would","like","a","tea","please"], ok:"I would like a tea please"},
+  {ru:"Можно мне воды, пожалуйста?", words:["Could","I","have","water","please"], ok:"Could I have water please"},
+  {ru:"Я бы хотела салат и сок.", words:["I","would","like","a","salad","and","a","juice"], ok:"I would like a salad and a juice"},
+  {ru:"Сколько стоит этот сандвич?", words:["How","much","is","this","sandwich"], ok:"How much is this sandwich"},
+  {ru:"Сколько стоят эти билеты?", words:["How","much","are","these","tickets"], ok:"How much are these tickets"},
+  {ru:"Это слишком дорого.", words:["It","is","too","expensive"], ok:"It is too expensive"}
+]);
+
+/* ========== 08. скажите по-английски ========== */
+revealBlock("say1", [
+  {ru:"Сколько это стоит?", en:"How much is this?"},
+  {ru:"Сколько они стоят?", en:"How much are these?"},
+  {ru:"Сколько стоит этот суп?", en:"How much is this soup?"},
+  {ru:"Это восемь долларов.", en:"It is eight dollars."},
+  {ru:"Они пятнадцать евро.", en:"They are fifteen euros."},
+  {ru:"Можно мне чай, пожалуйста?", en:"Can I have a tea, please?"},
+  {ru:"Я бы хотела бутылку воды.", en:"I would like a bottle of water."},
+  {ru:"Это слишком дорого.", en:"It is too expensive."},
+  {ru:"Это пирожное дешёвое.", en:"This cake is cheap."},
+  {ru:"Можно мне сандвич и сок, пожалуйста?", en:"Can I have a sandwich and a juice, please?"}
+]);
+
+/* ========== 10. фразы занятия ========== */
+revealBlock("phrases", [
+  {ru:"это сумка / эта сумка дорогая", en:"This is a bag. / This bag is expensive."},
+  {ru:"сколько это стоит?", en:"How much is this?"},
+  {ru:"сколько они стоят?", en:"How much are these?"},
+  {ru:"сколько стоит этот кофе?", en:"How much is this coffee?"},
+  {ru:"сколько стоят эти билеты?", en:"How much are these tickets?"},
+  {ru:"это десять долларов", en:"It is ten dollars."},
+  {ru:"они двадцать евро", en:"They are twenty euros."},
+  {ru:"это слишком дорого", en:"It is too expensive."},
+  {ru:"это дёшево", en:"It is cheap."},
+  {ru:"можно мне кофе, пожалуйста?", en:"Can I have a coffee, please?"},
+  {ru:"можно мне воды, пожалуйста?", en:"Could I have water, please?"},
+  {ru:"я бы хотела чай, пожалуйста", en:"I would like a tea, please."},
+  {ru:"я бы хотела сандвич и салат", en:"I would like a sandwich and a salad."},
+  {ru:"спасибо", en:"Thank you!"}
+]);
+
+  onClick("showAll", function(){
+    var card = document.getElementById("phrasesCard");
+    var on = !card.classList.contains("all-open");
+    card.classList.toggle("all-open", on);
+    var all = card.querySelectorAll(".ans");
+    for(var i = 0; i < all.length; i++){ all[i].classList.toggle("show", on); }
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Спрятать все ответы" : "Показать все ответы";
+  });
+
+})();
+</script>
+
+</body>
+</html>
