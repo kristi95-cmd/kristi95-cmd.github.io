@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зачёт по уроку 4. To be, вопрос и множественное</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .pool{display:flex; gap:7px; flex-wrap:wrap; margin-top:4px}
+  .tok{border:1.5px solid var(--line); background:var(--tile); font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; color:var(--ink)}
+
+  .say{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
+  .say:last-child{border-bottom:none}
+  .say i{font-style:normal; font-size:13px; font-weight:800; color:var(--mute); min-width:22px; padding-top:3px}
+  .say div{font-size:18px; font-weight:600}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .steps{margin:0; padding-left:7mm; font-size:17px}
+  .steps li{margin:0 0 10px; padding-left:4px}
+  .steps li::marker{color:var(--accent); font-weight:800}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+  }
+
+  .player{margin:0 0 4px}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+  .aq{padding:16px 0; border-bottom:1px solid var(--line)}
+  .aq:last-child{border-bottom:none}
+  .aq .w{font-size:20px; font-weight:800}
+  .aq .w span{font-size:14px; font-weight:600; color:var(--mute); margin-left:8px}
+  .aq .player{margin:8px 0 10px}
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .form .plus{color:var(--accent); margin:0 10px}
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .scr .t .ru{display:block; font-weight:500; color:var(--soft); font-size:14px; letter-spacing:0; margin-top:2px}
+  .qlist{counter-reset:qn; list-style:none; margin:0; padding:0}
+  .qlist li{counter-increment:qn; position:relative; padding:11px 0 11px 34px; font-size:18px;
+    font-weight:700; border-bottom:1px solid var(--line)}
+  .qlist li:last-child{border-bottom:none}
+  .qlist li span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .qlist li:before{content:counter(qn); position:absolute; left:0; top:12px; width:24px; height:24px;
+    border-radius:50%; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center}
+
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--mute); padding:0 12px 9px 0; border-bottom:1.5px solid var(--line)}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800}
+  .tbl .v{font-weight:800; color:var(--deep); white-space:nowrap}
+  .tbl .ex{color:var(--mute); font-size:15px}
+  @media (max-width:420px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .ex{font-size:13px}
+    .tbl .v{white-space:normal}
+  }
+
+  .rd p{margin:0 0 12px; font-size:18px; line-height:1.6}
+  .rd p:last-child{margin-bottom:0}
+  .rd b{font-weight:800}
+  .pics{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:4px 0 0}
+  .pic{background:var(--tile); border:1.5px solid var(--line); border-radius:12px; padding:10px; text-align:center}
+  .pic img{width:100%; height:150px; object-fit:contain; display:block; border-radius:8px}
+  .pic .pb{display:flex; align-items:center; justify-content:center; gap:9px; margin-top:9px}
+  .pic .pn{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; flex:0 0 auto;
+    border-radius:50%; background:var(--deep); color:#fff; font-size:12px; font-weight:800}
+  .pic .pw{font-size:17px; font-weight:800; color:var(--ink)}
+  @media (max-width:420px){
+    .pic img{height:120px}
+  }
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="kicker">Домашняя работа к уроку 4</div>
+    <h1>Зачёт по всему уроку 4.<em>To be, вопрос, один и много</em></h1>
+    <p>Задания на неделю. Первые делаете прямо здесь, кнопками, следующие пишете текстом, последнее записываете голосовым. Делайте по одному заданию в день, не всё сразу.</p>
+  </div>
+
+  <a class="lnk" href="https://kristi95-cmd.github.io/english/meeting-lesson-4.html" target="_blank" rel="noopener">
+    <div class="t">Страница урока 4 &rarr;</div>
+    <div class="u">kristi95-cmd.github.io/english/meeting-lesson-4.html</div>
+  </a>
+
+  <div class="tag">правило</div>
+  <h2>Шпаргалка: всё, что проверяем</h2>
+  <p class="lead">Это не задание, а напоминание. Загляните сюда, если забыли форму, и возвращайтесь к упражнению.</p>
+
+  <div class="card">
+    <h3>Формы</h3>
+    <table class="tbl">
+      <tr><th>кто</th><th>форма</th><th>пример</th></tr>
+      <tr><td class="k">I</td><td class="v">am</td><td class="ex">I am a student.</td></tr>
+      <tr><td class="k">he, she, it, this</td><td class="v">is</td><td class="ex">This is my bag.</td></tr>
+      <tr><td class="k">you, we, they, these</td><td class="v">are</td><td class="ex">These are my keys.</td></tr>
+    </table>
+
+    <h3>Один и много</h3>
+    <table class="tbl">
+      <tr><th>один</th><th>много</th><th>как получилось</th></tr>
+      <tr><td class="k">a bag</td><td class="v">bags</td><td class="ex">просто s, и слово a пропадает</td></tr>
+      <tr><td class="k">a box</td><td class="v">boxes</td><td class="ex">после x, s, sh, ch добавляем es</td></tr>
+      <tr><td class="k">a city</td><td class="v">cities</td><td class="ex">y меняется на ies</td></tr>
+      <tr><td class="k">a man, a woman</td><td class="v">men, women</td><td class="ex">свои формы, их учим наизусть</td></tr>
+      <tr><td class="k">a child, a person</td><td class="v">children, people</td><td class="ex">тоже свои</td></tr>
+    </table>
+
+    <h3>Отрицание</h3>
+    <table class="tbl">
+      <tr><th>полностью</th><th>коротко</th><th>пример</th></tr>
+      <tr><td class="k">is not</td><td class="v">isn't</td><td class="ex">My cat isn't big.</td></tr>
+      <tr><td class="k">are not</td><td class="v">aren't</td><td class="ex">These aren't my books.</td></tr>
+      <tr><td class="k">am not</td><td class="v">I'm not</td><td class="ex">I'm not a doctor.</td></tr>
+    </table>
+
+    <h3>Вопрос и короткий ответ</h3>
+    <table class="tbl">
+      <tr><th>вопрос</th><th>да</th><th>нет</th></tr>
+      <tr><td class="k">Are you a cook?</td><td class="v">Yes, I am.</td><td class="ex">No, I'm not.</td></tr>
+      <tr><td class="k">Is she a nurse?</td><td class="v">Yes, she is.</td><td class="ex">No, she isn't.</td></tr>
+      <tr><td class="k">Is this your dog?</td><td class="v">Yes, it is.</td><td class="ex">No, it isn't.</td></tr>
+      <tr><td class="k">Are these your photos?</td><td class="v">Yes, they are.</td><td class="ex">No, they aren't.</td></tr>
+    </table>
+
+    <div class="note"><b>Главное про ответ.</b> Спросили <b>Is this...</b>, а отвечаем <b>Yes, it is</b>: вещь уже назвали, и она стала <b>it</b>. Спросили <b>Are these...</b> - отвечаем <b>Yes, they are</b>.</div>
+  </div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">01</span>Am, is или are в вопросе</h2>
+  <p class="lead">Выберите форму, которой не хватает в начале вопроса.</p>
+
+  <div class="card" id="qform"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">02</span>Выберите короткий ответ</h2>
+  <p class="lead">К каждому вопросу два ответа. Один из них в языке не говорят.</p>
+
+  <div class="card" id="ans"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">03</span>Когда их много</h2>
+  <p class="lead">Выберите ту форму, которая существует.</p>
+
+  <div class="card" id="plur"></div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">04</span>Сделайте из фразы вопрос и ответьте</h2>
+  <p class="lead">Сделайте из каждой фразы вопрос и допишите к нему короткий ответ. В скобках написано, какой.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">He is a cook. (да)<span class="plus">&rarr;</span>Is he a cook? Yes, he is.</div>
+    <div class="form">This is her photo. (нет)<span class="plus">&rarr;</span>Is this her photo? No, it isn't.</div>
+    <div class="form">These are her keys. (да)<span class="plus">&rarr;</span>Are these her keys? Yes, they are.</div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">You are a student.<span class="ru">(да)</span></div></div>
+    <div class="scr"><div class="n">2</div><div class="t">This is her bag.<span class="ru">(нет)</span></div></div>
+    <div class="scr"><div class="n">3</div><div class="t">These are your books.<span class="ru">(да)</span></div></div>
+    <div class="scr"><div class="n">4</div><div class="t">He is from Italy.<span class="ru">(нет)</span></div></div>
+    <div class="scr"><div class="n">5</div><div class="t">They are at home.<span class="ru">(да)</span></div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Your sister is a nurse.<span class="ru">(нет)</span></div></div>
+    <div class="scr"><div class="n">7</div><div class="t">It is your cat.<span class="ru">(да)</span></div></div>
+    <div class="scr"><div class="n">8</div><div class="t">These keys are big.<span class="ru">(нет)</span></div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">05</span>Был один, стало много</h2>
+  <p class="lead">Перепишите каждую фразу так, будто вещей несколько.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">This is my key.<span class="plus">&rarr;</span>These are my keys.</div>
+    <div class="form">This is a bag.<span class="plus">&rarr;</span>These are bags.</div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">This is my book.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">This is a box.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">This is her photo.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">This is a city.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">This is my dish.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">This is a man.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">This is my child.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">This is a bus.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">06</span>Прочитайте и ответьте на вопросы</h2>
+  <p class="lead">Сначала прочитайте текст вслух два раза, спокойно. Потом ответьте на вопросы письменно.</p>
+
+  <div class="card rd">
+    <p>Hello! My name is Lena. I am from Moscow. My home is in Spain. I am a nurse, and my work is in a big hospital.</p>
+    <p>These are my photos. This is my husband. His name is Victor. He is a driver. He is not young, he is forty-five.</p>
+    <p>This is my daughter. Her name is Olga. She is nine years old, and she is a student.</p>
+    <p>These are my cats. They are white and they are funny. My dog is not in my photos. His name is Max. He is big, but he is not bad.</p>
+    <p>This is my city. It is not big, but it is beautiful. These are my neighbours. They are not from Spain, they are from England. They are nice people.</p>
+  </div>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">Is Max a cat?<span class="plus">&rarr;</span>No, he isn't. He is a dog.</div>
+    <div class="form">Is Max big?<span class="plus">&rarr;</span>Yes, he is.</div>
+    <div class="form">Where is Lena from?<span class="plus">&rarr;</span>She is from Moscow.</div>
+  </div>
+
+  <div class="card">
+    <ol class="qlist">
+      <li>Is Lena a teacher?</li>
+      <li>Is her work in a hospital?</li>
+      <li>Is Victor a driver?</li>
+      <li>Is Victor young?</li>
+      <li>Are her cats white?</li>
+      <li>Is her city big?</li>
+      <li>Are her neighbours from Spain?</li>
+      <li>How old is Olga?</li>
+    </ol>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">07</span>Переведите на английский</h2>
+  <p class="lead">Где есть вопрос, пишите и вопрос, и короткий ответ к нему.</p>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Это моя сумка.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Это не мои ключи.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Вы учитель? - Да.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Это ваша кошка? - Нет.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Это ваши книги? - Да.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Мои дети не маленькие.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Он из Англии? - Нет, он из Испании.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Мне тридцать лет, я не студентка.</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">Это ваши фотографии? - Нет.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Эти мужчины не водители, они повара.</div></div>
+  </div>
+
+  <div class="tag sp">голосовым</div>
+  <h2><span class="num">08</span>Расскажите про картинки</h2>
+  <p class="lead">Одно голосовое на все картинки. На каждую по три предложения.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">картинка с телефоном<span class="plus">&rarr;</span>This is a phone. It is small. It isn't new.</div>
+    <div class="form">картинка со стульями<span class="plus">&rarr;</span>These are chairs. They are big. They aren't white.</div>
+  </div>
+
+  <div class="card">
+    <div class="pics">
+      <div class="pic"><img src="meeting-pic-bag.jpg" alt="Коричневая сумка"><div class="pb"><span class="pn">1</span><span class="pw">bag</span></div></div>
+      <div class="pic"><img src="meeting-pic-books.jpg" alt="Стопка книг"><div class="pb"><span class="pn">2</span><span class="pw">book</span></div></div>
+      <div class="pic"><img src="meeting-pic-cat.jpg" alt="Рыжая кошка"><div class="pb"><span class="pn">3</span><span class="pw">cat</span></div></div>
+      <div class="pic"><img src="meeting-pic-keys.jpg" alt="Связка ключей"><div class="pb"><span class="pn">4</span><span class="pw">key</span></div></div>
+      <div class="pic"><img src="meeting-pic-car.jpg" alt="Белая машина"><div class="pb"><span class="pn">5</span><span class="pw">car</span></div></div>
+      <div class="pic"><img src="meeting-pic-boxes.jpg" alt="Две картонные коробки"><div class="pb"><span class="pn">6</span><span class="pw">box</span></div></div>
+    </div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом в телеграм:</b> задание 04, вопросы с ответами.</p>
+    <p><b>Тоже текстом:</b> задание 05.</p>
+    <p><b>Тоже текстом:</b> задание 06, ответы по тексту.</p>
+    <p><b>Тоже текстом:</b> задание 07.</p>
+    <p><b>Голосовым:</b> задание 08, все картинки подряд, одной записью.</p>
+    <p class="small">Задания 01, 02 и 03 проверяются кнопками прямо здесь, присылать их не надо.</p>
+  </div>
+
+  <div class="foot">English from scratch &middot; зачёт по уроку 4</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function choiceBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt"; b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt " + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? it.why : it.no;
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k = 0; k < all.length; k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  var F = ["Am","Is","Are"];
+  choiceBlock("qform", [
+    {stem:"<u></u> you a student?", ru:"вы студентка?", opts:F, ok:2,
+      why:"Верно. У you всегда форма are, даже про одного человека.", no:"У you форма are."},
+    {stem:"<u></u> this your bag?", ru:"это ваша сумка?", opts:F, ok:1,
+      why:"Верно. Вещь одна, значит is.", no:"This это одна вещь, значит is."},
+    {stem:"<u></u> these your keys?", ru:"это ваши ключи?", opts:F, ok:2,
+      why:"Верно. These это несколько, значит are.", no:"These это несколько, значит are."},
+    {stem:"<u></u> she a nurse?", ru:"она медсестра?", opts:F, ok:1,
+      why:"Верно.", no:"У she форма is."},
+    {stem:"<u></u> they from Spain?", ru:"они из Испании?", opts:F, ok:2,
+      why:"Верно.", no:"У they форма are."},
+    {stem:"<u></u> I your friend?", ru:"я ваш друг?", opts:F, ok:0,
+      why:"Верно. У I своя форма, am, и в вопросе тоже.", no:"Речь о себе, значит am."},
+    {stem:"<u></u> your children at home?", ru:"ваши дети дома?", opts:F, ok:2,
+      why:"Верно. Children это много, значит are.", no:"Children это дети, их много. Значит are."},
+    {stem:"<u></u> it your cat?", ru:"это ваша кошка?", opts:F, ok:1,
+      why:"Верно.", no:"У it форма is."},
+    {stem:"<u></u> his work in a hospital?", ru:"его работа в больнице?", opts:F, ok:1,
+      why:"Верно. Work тут одно, значит is.", no:"Work это одно слово про одно, значит is."},
+    {stem:"<u></u> we late?", ru:"мы опаздываем?", opts:F, ok:2,
+      why:"Верно.", no:"У we форма are."},
+    {stem:"<u></u> your sisters students?", ru:"ваши сёстры студентки?", opts:F, ok:2,
+      why:"Верно. Sisters это несколько, значит are.", no:"Sisters это несколько, значит are."},
+    {stem:"<u></u> this your phone?", ru:"это ваш телефон?", opts:F, ok:1,
+      why:"Верно.", no:"This это одна вещь, значит is."}
+  ]);
+
+  choiceBlock("ans", [
+    {stem:"Are you a teacher?", ru:"ответ «да»", opts:["Yes, I am.","Yes, I is."], ok:0,
+      why:"Верно. У I форма am.", no:"У I форма am, значит Yes, I am."},
+    {stem:"Is this your bag?", ru:"ответ «да»", opts:["Yes, this is.","Yes, it is."], ok:1,
+      why:"Верно. Сумку уже назвали, и она стала it.", no:"В ответе this превращается в it: Yes, it is."},
+    {stem:"Are these your books?", ru:"ответ «да»", opts:["Yes, they are.","Yes, these are."], ok:0,
+      why:"Верно. These в ответе превращается в they.", no:"В ответе these превращается в they: Yes, they are."},
+    {stem:"Is she a doctor?", ru:"ответ «нет»", opts:["No, she isn't.","No, she aren't."], ok:0,
+      why:"Верно.", no:"У she форма is, значит isn't."},
+    {stem:"Are they from Italy?", ru:"ответ «нет»", opts:["No, they aren't.","No, they isn't."], ok:0,
+      why:"Верно.", no:"У they форма are, значит aren't."},
+    {stem:"Is it your cat?", ru:"ответ «да»", opts:["Yes, it is.","Yes, is it."], ok:0,
+      why:"Верно. В ответе слова встают обратно: сначала it, потом is.", no:"Порядок перевёрнут. В ответе сначала it, потом is."},
+    {stem:"Are your children students?", ru:"ответ «да»", opts:["Yes, they are.","Yes, we are."], ok:0,
+      why:"Верно. Дети это они, значит they.", no:"Спросили про ваших детей, а не про вас. Значит they."},
+    {stem:"Is your mother a cook?", ru:"ответ «нет»", opts:["No, she isn't.","No, it isn't."], ok:0,
+      why:"Верно. Мама это человек, значит she.", no:"It это про вещь или животное. Про маму - she."},
+    {stem:"Are these your photos?", ru:"ответ «нет»", opts:["No, they aren't.","No, these aren't."], ok:0,
+      why:"Верно.", no:"В ответе these превращается в they: No, they aren't."},
+    {stem:"Are you from Moscow?", ru:"ответ «нет»", opts:["No, I'm not.","No, I amn't."], ok:0,
+      why:"Верно. Это то самое исключение.", no:"Слова amn't в языке нет. Говорят I'm not."},
+    {stem:"Is this your phone?", ru:"ответ «нет»", opts:["No, it isn't.","No, this isn't."], ok:0,
+      why:"Верно.", no:"В ответе this превращается в it: No, it isn't."},
+    {stem:"Are we friends?", ru:"ответ «да»", opts:["Yes, we are.","Yes, you are."], ok:0,
+      why:"Верно. Спросили про нас обоих, значит we.", no:"Спросили про нас обоих, значит Yes, we are."}
+  ]);
+
+  choiceBlock("plur", [
+    {stem:"two <u></u>", ru:"две коробки", opts:["boxs","boxes"], ok:1,
+      why:"Верно. После x добавляем es.", no:"После x одной буквы s мало, нужно es: boxes."},
+    {stem:"three <u></u>", ru:"три города", opts:["cities","citys"], ok:0,
+      why:"Верно. Буква y уходит, вместо неё ies.", no:"У слов на y окончание ies: cities."},
+    {stem:"five <u></u>", ru:"пятеро детей", opts:["childs","children"], ok:1,
+      why:"Верно. Это слово со своей формой.", no:"У child своя форма: children."},
+    {stem:"two <u></u>", ru:"двое мужчин", opts:["men","mans"], ok:0,
+      why:"Верно. Тут меняется буква внутри слова.", no:"У man своя форма: men."},
+    {stem:"four <u></u>", ru:"четыре фотографии", opts:["photoes","photos"], ok:1,
+      why:"Верно. Тут хватает одной s.", no:"Photo берёт просто s: photos."},
+    {stem:"two <u></u>", ru:"две женщины", opts:["women","womans"], ok:0,
+      why:"Верно.", no:"У woman своя форма: women."},
+    {stem:"two <u></u>", ru:"две пары часов", opts:["watches","watchs"], ok:0,
+      why:"Верно. После ch добавляем es.", no:"После ch нужно es: watches."},
+    {stem:"many <u></u>", ru:"много людей", opts:["persons","people"], ok:1,
+      why:"Верно. Про много людей говорят people.", no:"У person своя форма: people."},
+    {stem:"two <u></u>", ru:"два автобуса", opts:["buses","buss"], ok:0,
+      why:"Верно. После s добавляем es.", no:"После s нужно es: buses."},
+    {stem:"five <u></u>", ru:"пять семей", opts:["familys","families"], ok:1,
+      why:"Верно.", no:"У слов на y окончание ies: families."}
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
