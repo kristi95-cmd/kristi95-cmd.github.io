@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 5. Чтение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  h3{font-size:16px; font-weight:800; margin:0 0 8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+
+  .story{background:var(--paper); border-radius:14px; padding:22px 20px 18px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .story .cap{font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:12px}
+  .story h3{font-size:22px; margin:0 0 14px; letter-spacing:-.01em}
+  .story p{margin:0 0 13px; font-size:18px; line-height:1.62}
+  .story p:last-child{margin-bottom:0}
+
+  .tf{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .tf:last-child{border-bottom:none}
+  .tf .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:5px; margin-right:4px}
+  .tf .t{flex:1; font-size:18px; font-weight:600}
+
+  .ask{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .ask:last-child{border-bottom:none}
+  .ask .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .ask .t{flex:1; font-size:18px; font-weight:700}
+
+  .must{margin:0; padding-left:20px}
+  .must li{margin:7px 0; font-size:17px}
+  .must li b{color:var(--deep)}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:26px 0 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px; margin:0}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.rd{background:#f0f6ee; color:#3c6b2f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .story p{font-size:17px}
+    .ask .t, .tf .t{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; домашка к уроку 5</div>
+    <h1>Чтение<em>Марко и книжный магазин</em></h1>
+    <p>Небольшая. Прочитать текст, ответить true или false и письменно ответить на вопросы.</p>
+  </div>
+
+  <div class="tag rd">читаем</div>
+  <h2><span class="num">01</span>Текст</h2>
+  <p class="lead">Прочитай два раза. Первый раз целиком, не останавливаясь на незнакомых словах. Второй раз медленно и обращай внимание на маленькие слова: a, an, the, at, in, on, by.</p>
+
+  <div class="story">
+    <div class="cap">Reading &middot; A2</div>
+    <h3>Marco and the little bookshop</h3>
+    <p>Marco is twenty-six, and he lives in Lisbon, in a small flat above a bakery. He works in a small bookshop in the city centre. The shop opens at nine in the morning and closes at seven in the evening.</p>
+    <p>Marco gets up at half past seven. He has breakfast in the kitchen and reads the news on his phone. Then he walks to work, because the shop is only ten minutes away from his flat. He takes the bus only when it rains.</p>
+    <p>In the morning the shop is usually quiet. Marco puts the new books on the shelves and waits for the first customers. At one o'clock he has lunch in a caf&eacute; near the river. He always orders the same thing: a sandwich and a glass of orange juice.</p>
+    <p>On Saturdays the shop is full of tourists. They ask him about the city, and he gives them a map, tells them where to eat and explains how to get to the castle on foot. He says the same things every Saturday, maybe thirty times, but he likes this part of the job.</p>
+    <p>On Sundays the shop is closed. Marco and his sister go to the beach by train, and they stay there until the evening.</p>
+    <p>Twice a week he studies Japanese in the evening. One day he wants to work in a bookshop in Tokyo. He has an exam in two weeks, and after the exam he is going to apply for a job there.</p>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">02</span>True or false</h2>
+  <p class="lead">Восемь предложений. Пиши номер и слово: <b>1 true</b>, <b>2 false</b>. Там, где false, допиши одним предложением, как на самом деле.</p>
+
+  <div class="card">
+    <div class="tf"><div class="n">1</div><div class="t">Marco works in a big bookshop in Tokyo.</div></div>
+    <div class="tf"><div class="n">2</div><div class="t">The shop opens at nine in the morning.</div></div>
+    <div class="tf"><div class="n">3</div><div class="t">He usually goes to work by bus.</div></div>
+    <div class="tf"><div class="n">4</div><div class="t">He lives ten minutes from the shop.</div></div>
+    <div class="tf"><div class="n">5</div><div class="t">He has lunch at home.</div></div>
+    <div class="tf"><div class="n">6</div><div class="t">On Saturdays there are a lot of tourists in the shop.</div></div>
+    <div class="tf"><div class="n">7</div><div class="t">The shop is open on Sundays.</div></div>
+    <div class="tf"><div class="n">8</div><div class="t">He has an exam in two weeks.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">03</span>Шесть вопросов по тексту</h2>
+  <p class="lead">Отвечай целым предложением, не одним словом. Это он, значит в глаголе есть <b>-s</b>: <b>he works</b>, <b>he goes</b>, <b>he has</b>. И следи за маленькими словами - предлог и артикль здесь важнее всего.</p>
+
+  <div class="card">
+    <div class="ask"><div class="n">1</div><div class="t">What time does the bookshop open and close?</div></div>
+    <div class="ask"><div class="n">2</div><div class="t">How does Marco get to work?</div></div>
+    <div class="ask"><div class="n">3</div><div class="t">Where does he have lunch, and what does he order?</div></div>
+    <div class="ask"><div class="n">4</div><div class="t">What does he do for the tourists on Saturdays?</div></div>
+    <div class="ask"><div class="n">5</div><div class="t">Why does he study Japanese?</div></div>
+    <div class="ask"><div class="n">6</div><div class="t">What is he going to do after the exam?</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">04</span>Три предложения про себя</h2>
+  <p class="lead">Коротко, по образцу текста.</p>
+
+  <div class="card">
+    <ul class="must">
+      <li>что ты делаешь <b>в будний день утром</b>: во сколько встаёшь, что пьёшь, как добираешься</li>
+      <li>что ты делаешь <b>по субботам</b></li>
+      <li>что у тебя будет <b>через две недели</b></li>
+    </ul>
+    <p class="small">В каждом предложении должен быть предлог времени: <b>at eight</b>, <b>in the morning</b>, <b>on Saturdays</b>, <b>in two weeks</b>. Образец: <b>On Saturdays I get up at eleven and have breakfast in bed.</b></p>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 02, восемь ответов true или false, задание 03, шесть ответов целыми предложениями, и задание 04, три предложения про себя.</p>
+    <p class="small">Голосового в этот раз нет. Если останутся силы, доделай, пожалуйста, задание 02 из домашки 3 - те цепочки, которые ещё висят.</p>
+  </div>
+
+  <div class="foot">Домашка к уроку 5 &middot; чтение, Present Simple, артикли и предлоги
+    <span class="ver">обновлено 10.12.2026</span></div>
+
+</div>
+
+</body>
+</html>
