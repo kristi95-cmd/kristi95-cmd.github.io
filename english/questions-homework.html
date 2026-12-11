@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка к уроку 7: разговор, вопросы и короткие ответы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800; min-width:18px}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.rev,.screen-only{display:none !important}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- числа ---------- */
+  .numgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:0 16px; margin:4px 0}
+  .ni{display:flex; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--line)}
+  .ni b{min-width:28px; color:var(--accent); font-weight:800; font-size:15px}
+  .ni span{font-weight:700; font-size:16px}
+  .ni i{font-style:normal; color:var(--mute); font-size:13px; margin-left:auto}
+  @media (max-width:520px){ .numgrid{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+  .wr-row{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--line)}
+  .wr-row:last-child{border-bottom:none}
+  .wr-row .one{font-weight:700; font-size:17px}
+  .wr-row .one em{display:block; font-style:normal; font-weight:500; color:var(--soft); font-size:14px; margin-top:2px}
+  .wr-row input{font:inherit; font-size:17px; font-weight:700; color:var(--deep);
+    width:100%; padding:9px 12px; border:2px solid var(--line); border-radius:10px;
+    background:#fff; outline:none; transition:border-color .15s, background .15s}
+  .wr-row input:focus{border-color:var(--accent)}
+  .wr-row input.ok{border-color:var(--ok); background:var(--ok-bg); color:var(--ok)}
+  @media (max-width:520px){ .wr-row{grid-template-columns:1fr; gap:6px} }
+  @media print{ .wr-row input{border:none; border-bottom:1.5px solid #bbb; border-radius:0; background:none}
+    .wr-row input::placeholder{color:transparent} }
+  .dlg .who{min-width:56px; padding-right:8px}
+  .pl{width:100%; margin:4px 0 2px}
+  .steps{counter-reset:s; margin:6px 0 0}
+  .steps div{position:relative; padding:9px 0 9px 34px; font-size:16px; border-bottom:1px solid var(--line)}
+  .steps div:last-child{border-bottom:none}
+  .steps div::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:9px;
+    width:23px; height:23px; border-radius:50%; background:var(--tile-2); color:var(--deep);
+    font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English from scratch &middot; домашка к уроку 7</div>
+    <h1>Домашнее задание.<em>слушаем разговор, отвечаем коротко и спрашиваем сами</em></h1>
+    <p>Пять заданий, минут тридцать. Начинается с записи: сначала слушаешь, потом три задания по ней письменно и одно голосовое.</p>
+  </div>
+
+  <div class="note"><b>Запись английская, разговор двух людей.</b> Внутри то же, что мы брали на занятии: вопросы, короткие ответы, отрицания. Новых слов в ней нет ни одного.</div>
+
+  <div class="tag sp">задание 1</div>
+  <h2><span class="num">01</span>Послушай разговор</h2>
+  <p class="lead">Анна и Том. Минута с небольшим.</p>
+
+  <div class="card">
+    <audio class="pl" controls preload="none" src="questions-dialogue.mp3"></audio>
+    <div class="steps">
+      <div>Послушай целиком, не останавливая.</div>
+      <div>Послушай второй раз и останавливай там, где не разобрала.</div>
+      <div>Переходи к заданиям 2, 3 и 4. Слушать можно сколько нужно.</div>
+      <div>Текст разговора лежит в самом низу страницы. Открывай его после того, как написала ответы.</div>
+    </div>
+  </div>
+
+  <div class="tag wd">задание 2</div>
+  <h2><span class="num">02</span>True or false</h2>
+  <p class="lead">Восемь предложений про Анну и её людей. Пиши ответы текстом, списком с номерами.</p>
+
+  <div class="card">
+    <div class="note"><b>Как отвечать.</b> Если так и есть, пишешь просто <b>true</b>. Если не так, пишешь <b>false</b> и следом то, как на самом деле, целым предложением. Вот так: <b>1 - true</b>, <b>2 - false. Her friend is at work.</b></div>
+    <div class="note">В записи Анна говорит про себя: <b>I am tired</b>. А в предложениях она названа по имени, поэтому и в ответе будет <b>she</b> и <b>her</b>: <b>Anna is tired</b>, <b>her son</b>.</div>
+    <div class="goals">
+      <div class="goal"><span>1</span><div>Anna is tired today.</div></div>
+      <div class="goal"><span>2</span><div>Anna is at home today.</div></div>
+      <div class="goal"><span>3</span><div>Anna is busy today.</div></div>
+      <div class="goal"><span>4</span><div>Mary is at work today.</div></div>
+      <div class="goal"><span>5</span><div>Mary is sick.</div></div>
+      <div class="goal"><span>6</span><div>Her parents are at home.</div></div>
+      <div class="goal"><span>7</span><div>Her kids are at home.</div></div>
+      <div class="goal"><span>8</span><div>Her clients are at home.</div></div>
+    </div>
+  </div>
+
+  <div class="tag wd">задание 3</div>
+  <h2><span class="num">03</span>Ответь коротко: да или нет</h2>
+  <p class="lead">Два-три слова, как вчера: <b>Yes, she is</b> или <b>No, they aren't</b>. Смотри, про кого вопрос, и этим словом отвечай.</p>
+
+  <div class="card">
+    <div class="note">Образец, которого в задании нет: <b>Is Tom at home? - No, he isn't.</b></div>
+    <div class="goals">
+      <div class="goal"><span>1</span><div>Is Anna tired?</div></div>
+      <div class="goal"><span>2</span><div>Is Anna at home today?</div></div>
+      <div class="goal"><span>3</span><div>Are her clients here?</div></div>
+      <div class="goal"><span>4</span><div>Is Mary at work?</div></div>
+      <div class="goal"><span>5</span><div>Is Pete her son?</div></div>
+      <div class="goal"><span>6</span><div>Are her parents at home?</div></div>
+      <div class="goal"><span>7</span><div>Is her son at home?</div></div>
+      <div class="goal"><span>8</span><div>Is her daughter ten?</div></div>
+    </div>
+  </div>
+
+  <div class="tag wd">задание 4</div>
+  <h2><span class="num">04</span>Ответь на вопросы</h2>
+  <p class="lead">Здесь коротким «да» не обойтись: спрашивают не про да или нет. Отвечай целым предложением.</p>
+
+  <div class="card">
+    <div class="goals">
+      <div class="goal"><span>1</span><div>How is Anna today?</div></div>
+      <div class="goal"><span>2</span><div>Where is Anna today?</div></div>
+      <div class="goal"><span>3</span><div>Where is Mary today?</div></div>
+      <div class="goal"><span>4</span><div>How old is Mary?</div></div>
+      <div class="goal"><span>5</span><div>Her son is ten. What is his name?</div></div>
+      <div class="goal"><span>6</span><div>How old is her daughter?</div></div>
+    </div>
+  </div>
+
+  <div class="tag sp">задание 5</div>
+  <h2><span class="num">05</span>Спроси меня голосовым</h2>
+  <p class="lead">Запиши голосовое на 20-30 секунд: пять вопросов мне, по одному на пункт. Рядом с каждым написано, с какого слова он собирается.</p>
+
+  <div class="card">
+    <div class="goals">
+      <div class="goal"><span>1</span><div>спроси, дома ли я &middot; <b>you</b></div></div>
+      <div class="goal"><span>2</span><div>спроси, занята ли я сегодня &middot; <b>you</b></div></div>
+      <div class="goal"><span>3</span><div>спроси про мою сестру: на работе ли она &middot; <b>she</b></div></div>
+      <div class="goal"><span>4</span><div>спроси про моих родителей: дома ли они &middot; <b>they</b></div></div>
+      <div class="goal"><span>5</span><div>спроси, сколько лет моему брату &middot; <b>how old</b></div></div>
+    </div>
+    <div class="note">Я отвечу на них голосовым, коротко. Послушаешь, какой глагол я беру в ответе.</div>
+  </div>
+
+  <div class="tag">итог</div>
+  <h2><span class="num">06</span>Что прислать</h2>
+
+  <div class="hw">
+    <h3>в телеграм</h3>
+    <p><b>Текстом:</b> задания 2, 3 и 4, списком с номерами.</p>
+    <p><b>Голосовым:</b> задание 5, пять вопросов.</p>
+    <p class="small">Задание 1 это слушание, присылать по нему нечего.</p>
+    <p class="small">Если осталась недоделанной прошлая домашка - сначала она.</p>
+  </div>
+
+  <h2><span class="num">07</span>Текст разговора</h2>
+  <p class="lead">Открывай после того, как написала ответы. Потом послушай запись ещё раз, уже с текстом перед глазами.</p>
+
+  <div class="card">
+    <button class="rev" type="button" id="tr">Показать текст разговора</button>
+    <div class="ans dlg" id="trans">
+      <div><span class="who">Anna</span>Hello, Tom! How are you today?</div>
+      <div><span class="who">Tom</span>Hello, Anna! I am fine. And you?</div>
+      <div><span class="who">Anna</span>I am tired. I am at work today.</div>
+      <div><span class="who">Tom</span>Are you busy?</div>
+      <div><span class="who">Anna</span>Yes, I am. My clients are here.</div>
+      <div><span class="who">Tom</span>Is your sister at work today?</div>
+      <div><span class="who">Anna</span>No, she isn't. She is at home. She is sick.</div>
+      <div><span class="who">Tom</span>I am sorry. What is her name?</div>
+      <div><span class="who">Anna</span>Her name is Mary. She is twenty-nine.</div>
+      <div><span class="who">Tom</span>Are your parents at home?</div>
+      <div><span class="who">Anna</span>No, they aren't. They are at work.</div>
+      <div><span class="who">Tom</span>And your kids? Are they at home?</div>
+      <div><span class="who">Anna</span>Yes, they are. My son and my daughter are together.</div>
+      <div><span class="who">Tom</span>How old is your son?</div>
+      <div><span class="who">Anna</span>He is ten. His name is Pete.</div>
+      <div><span class="who">Tom</span>Is your daughter ten?</div>
+      <div><span class="who">Anna</span>No, she isn't. She is six.</div>
+      <div><span class="who">Tom</span>Okay, Anna! See you!</div>
+      <div><span class="who">Anna</span>See you, Tom!</div>
+    </div>
+  </div>
+
+  <div class="foot">Кристина &middot; английский для поездок и живого общения</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("tr"), box = document.getElementById("trans");
+  btn.addEventListener("click", function(){
+    var on = box.classList.toggle("show");
+    btn.textContent = on ? "Спрятать текст разговора" : "Показать текст разговора";
+  });
+})();
+</script>
+</body>
+</html>
