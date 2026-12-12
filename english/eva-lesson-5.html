@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 5. Что где есть</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px; margin-right:8px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .q .line .n{margin-right:8px}
+  .n2{margin-right:10px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  .frame{padding:12px 0; border-bottom:1px solid var(--line)}
+  .frame:last-child{border-bottom:none}
+  .frame .f{font-size:18px; font-weight:700; color:var(--deep)}
+  .frame .bank{font-size:14px; color:var(--soft); margin-top:5px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:inline-block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .rules{width:100%; border-collapse:collapse; font-size:15px; background:#fff;
+    border:1px solid var(--line); line-height:1.45; margin:10px 0}
+  .rules thead th{background:var(--deep); color:#fff; text-align:left; font-weight:700;
+    font-size:14px; padding:13px 12px; border-right:1px solid rgba(255,255,255,.25)}
+  .rules thead th:last-child{border-right:none}
+  .rules td{padding:14px 12px; border-top:1px solid var(--line); border-right:1px solid var(--line);
+    vertical-align:middle; color:var(--ink)}
+  .rules td:last-child{border-right:none}
+  .rules td.ex{font-style:italic; color:var(--deep)}
+  .rules td.a{color:var(--accent); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules td.no{color:var(--mute); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules.forms td.no{white-space:normal}
+  .rules .grp td{background:var(--tile); color:var(--deep); font-weight:800; font-size:12px;
+    letter-spacing:.07em; text-transform:uppercase; padding:9px 12px; font-style:normal}
+  .rules caption{caption-side:top; text-align:left; font-weight:800; font-size:16px;
+    color:var(--ink); padding:0 0 8px}
+  @media (max-width:420px){ .rules{font-size:14px} .rules td{padding:11px 7px} .rules thead th{padding:11px 7px; font-size:13px}
+    .rules.forms{table-layout:fixed}
+    .rules.forms td{font-size:13px; line-height:1.35; padding:10px 6px}
+    .rules.forms td:first-child{width:24%}
+    .rules.forms td:nth-child(2){width:36%}
+    .rules.forms td:nth-child(3){width:40%} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+</style></head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; урок 5</div>
+    <h1>Что где есть<em>there is, there are, some и any</em></h1>
+    <p>Сегодня учимся описывать место: что есть в комнате, что в холодильнике, что в твоём районе. Это один из самых частых оборотов в бытовом разговоре, и он же самый простой: одна конструкция закрывает половину описаний.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>&rarr;</span><div>Описываешь место: <b>There is a big window in my room.</b></div></div>
+    <div class="goal"><span>&rarr;</span><div>Спрашиваешь и коротко отвечаешь: <b>Is there a pharmacy near here? - Yes, there is.</b></div></div>
+    <div class="goal"><span>&rarr;</span><div>Не путаешь <b>some</b> и <b>any</b> и не ставишь артикль туда, где его не бывает.</div></div>
+  </div>
+
+  <div class="note"><b>Зачем это именно тебе.</b> У тебя уже есть предлоги места и артикли. <b>There is</b> - это рамка, в которую они вставляются: одна готовая заготовка, с которой можно начать любое описание и не собирать фразу по слову.</div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">01</span>Почему нельзя просто перевести с русского</h2>
+  <p class="lead">По-русски мы начинаем с места и часто выкидываем глагол: «в моей комнате большое окно». По-английски так нельзя: предложение не может остаться без глагола, и начинается оно со слова <b>there</b>.</p>
+
+  <div class="wrong-right">
+    <div class="wr n">In my room a big window.<small>нет глагола, фраза разваливается</small></div>
+    <div class="wr y">There is a big window in my room.<small>есть there, есть is, место ушло в конец</small></div>
+  </div>
+
+  <p class="lead">Слово <b>there</b> здесь не значит «там». Это служебное слово, оно просто открывает фразу. «Там» будет дальше, предлогом места.</p>
+
+  <table class="rules">
+    <thead><tr><th>По-русски</th><th>По-английски</th></tr></thead>
+    <tbody>
+      <tr><td>В моей комнате есть стол.</td><td class="a">There is a desk in my room.</td></tr>
+      <tr><td>На столе лампа.</td><td class="a">There is a lamp on the desk.</td></tr>
+      <tr><td>В холодильнике ничего нет.</td><td class="a">There is nothing in the fridge.</td></tr>
+      <tr><td>Рядом с домом есть аптека.</td><td class="a">There is a pharmacy near my house.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">02</span>There is или there are</h2>
+  <p class="lead">Выбор зависит от того, что идёт сразу после: один предмет или несколько.</p>
+
+  <div class="form">there is <span class="plus">+</span> один предмет <span class="plus">|</span> there are <span class="plus">+</span> несколько
+    <span class="ex">There is a chair. &middot; There are two chairs.</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Один</th><th>Несколько</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">There is a window.</td><td class="a">There are three windows.</td></tr>
+      <tr><td class="ex">There is a girl in the kitchen.</td><td class="a">There are some girls in the kitchen.</td></tr>
+      <tr><td class="ex">There is a cafe near the university.</td><td class="a">There are a lot of cafes near the university.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>В разговоре</b> почти всегда говорят <b>there's</b>: <b>There's a problem.</b> У <b>there are</b> короткой формы в речи практически нет, его так и произносят целиком.</div>
+
+  <h2><span class="num">03</span>Что ставим сразу после</h2>
+  <p class="lead">После <b>there is</b> и <b>there are</b> почти всегда стоит маленькое слово: артикль, число или <b>some</b>. Голое существительное бывает редко.</p>
+
+  <table class="rules">
+    <thead><tr><th>Что ставим</th><th>Когда</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td class="a">a / an</td><td>один предмет, называем впервые</td><td class="ex">There is a bus stop near here.</td></tr>
+      <tr><td class="a">число</td><td>знаем точно сколько</td><td class="ex">There are two beds in the room.</td></tr>
+      <tr><td class="a">some</td><td>несколько, точное число не важно</td><td class="ex">There are some chairs in the hall.</td></tr>
+      <tr><td class="a">some</td><td>неисчисляемое: не посчитать штуками</td><td class="ex">There is some water in the bottle.</td></tr>
+      <tr><td class="a">a lot of</td><td>много</td><td class="ex">There are a lot of people here.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">04</span>Что нельзя посчитать штуками</h2>
+  <p class="lead">Есть слова, которые не ставят во множественное число и не берут <b>a</b>: их меряют не штуками, а количеством. Это ровно те слова, на которых ты уже спотыкалась.</p>
+
+  <table class="rules">
+    <thead><tr><th>Не говорим</th><th>Говорим</th></tr></thead>
+    <tbody>
+      <tr><td class="no">a hand luggage</td><td class="a">hand luggage / some hand luggage</td></tr>
+      <tr><td class="no">an information</td><td class="a">some information</td></tr>
+      <tr><td class="no">an advice</td><td class="a">some advice</td></tr>
+      <tr><td class="no">a money, two moneys</td><td class="a">some money</td></tr>
+      <tr><td class="no">a bread</td><td class="a">some bread / a loaf of bread</td></tr>
+      <tr><td class="no">a furniture</td><td class="a">some furniture</td></tr>
+    </tbody>
+  </table>
+
+  <p class="lead">С такими словами всегда <b>there is</b>, даже если по-русски хочется множественное: <b>There is some milk in the fridge.</b> Если нужна штука, берём ёмкость или кусок: <b>a glass of water</b>, <b>a piece of advice</b>, <b>a bottle of milk</b>.</p>
+
+  <h2><span class="num">05</span>Отрицание: двумя способами</h2>
+  <p class="lead">Оба варианта правильные и оба живые. Первый встречается чаще.</p>
+
+  <div class="form">there isn't / there aren't <span class="plus">+</span> any <span class="plus">|</span> there is no / there are no
+    <span class="ex">There isn't any milk. = There is no milk.</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Через isn't и any</th><th>Через no</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">There isn't any coffee at home.</td><td class="a">There is no coffee at home.</td></tr>
+      <tr><td class="ex">There aren't any free rooms.</td><td class="a">There are no free rooms.</td></tr>
+      <tr><td class="ex">There isn't a lift in this house.</td><td class="a">There is no lift in this house.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="wrong-right">
+    <div class="wr n">There isn't no milk.<small>два отрицания сразу: так не говорят</small></div>
+    <div class="wr y">There isn't any milk.<small>одно отрицание на фразу</small></div>
+  </div>
+
+  <h2><span class="num">06</span>Вопрос и короткий ответ</h2>
+  <p class="lead">В вопросе <b>is</b> и <b>are</b> выходят вперёд, а в ответе повторяется та же связка. Отвечать просто «yes» не принято: голое «yes» звучит обрывисто.</p>
+
+  <table class="rules">
+    <thead><tr><th>Вопрос</th><th>Да</th><th>Нет</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">Is there a pharmacy near here?</td><td class="a">Yes, there is.</td><td class="a">No, there isn't.</td></tr>
+      <tr><td class="ex">Are there any shops on this street?</td><td class="a">Yes, there are.</td><td class="a">No, there aren't.</td></tr>
+      <tr><td class="ex">Is there any milk in the fridge?</td><td class="a">Yes, there is.</td><td class="a">No, there isn't.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Привычка, которую стоит завести.</b> К короткому ответу добавляй одну фразу: <b>Yes, there is. It's on the corner.</b> Или <b>No, there isn't, but there is a supermarket nearby.</b> Так разговор не обрывается после твоего ответа.</div>
+
+  <h2><span class="num">07</span>Сколько именно: how many и how much</h2>
+  <p class="lead">Вопрос про количество строится через те же <b>there are</b> и <b>there is</b>, просто связка уезжает в конец.</p>
+
+  <table class="rules">
+    <thead><tr><th>Что спрашиваем</th><th>Как</th></tr></thead>
+    <tbody>
+      <tr><td>штуки, можно посчитать</td><td class="a">How many rooms are there in your flat?</td></tr>
+      <tr><td>штуки</td><td class="a">How many people are there in your group?</td></tr>
+      <tr><td>неисчисляемое</td><td class="a">How much time is there before the exam?</td></tr>
+      <tr><td>неисчисляемое</td><td class="a">How much milk is there in the fridge?</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">08</span>Some и any: главное правило</h2>
+  <p class="lead">Оба слова значат «сколько-то, несколько» и оба обычно не переводятся на русский. Разница только в типе предложения.</p>
+
+  <div class="form">some <span class="plus">&rarr;</span> утверждение <span class="plus">|</span> any <span class="plus">&rarr;</span> вопрос и отрицание
+    <span class="ex">There are some apples. &middot; Are there any apples? &middot; There aren't any apples.</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Утверждение</th><th>Вопрос</th><th>Отрицание</th></tr></thead>
+    <tbody>
+      <tr><td class="a">I have some questions.</td><td class="ex">Do you have any questions?</td><td class="ex">I don't have any questions.</td></tr>
+      <tr><td class="a">There is some bread.</td><td class="ex">Is there any bread?</td><td class="ex">There isn't any bread.</td></tr>
+      <tr><td class="a">She needs some help.</td><td class="ex">Does she need any help?</td><td class="ex">She doesn't need any help.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="lead">И то и другое ставится как перед множественным числом, так и перед неисчисляемым: <b>some apples</b>, <b>some water</b>. Перед одним предметом вместо них будет артикль: <b>an apple</b>.</p>
+
+  <h2><span class="num">09</span>Когда some всё-таки стоит в вопросе</h2>
+  <p class="lead">Одно исключение, но очень частое: когда ты не спрашиваешь, а предлагаешь или просишь. Там всегда <b>some</b>.</p>
+
+  <table class="rules">
+    <thead><tr><th>Фраза</th><th>Что это</th></tr></thead>
+    <tbody>
+      <tr><td class="a">Would you like some tea?</td><td>предложение, а не вопрос</td></tr>
+      <tr><td class="a">Can I have some water, please?</td><td>просьба</td></tr>
+      <tr><td class="a">Could you give me some advice?</td><td>просьба</td></tr>
+      <tr><td class="ex">Do you have any plans for the weekend?</td><td>настоящий вопрос, поэтому any</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Как проверить себя.</b> Если на твой вопрос человек может ответить «да, вот, держи» - это просьба или предложение, значит <b>some</b>. Если ты правда не знаешь ответа - <b>any</b>.</div>
+
+  <h2><span class="num">10</span>Any в утверждении: любой</h2>
+  <p class="lead">В утвердительном предложении <b>any</b> тоже бывает, но значит уже другое: не «сколько-то», а «любой, неважно какой».</p>
+
+  <table class="rules">
+    <tbody>
+      <tr><td class="a">Any day is fine for me.</td><td>любой день подходит</td></tr>
+      <tr><td class="a">You can call me any time.</td><td>в любое время</td></tr>
+      <tr><td class="a">Any of these rooms is free.</td><td>любая из этих комнат</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">11</span>There is против it is и this is</h2>
+  <p class="lead">Самая частая путаница. <b>There is</b> вводит предмет в разговор впервые. <b>It is</b> и <b>this is</b> говорят про предмет, который уже назвали.</p>
+
+  <div class="wrong-right">
+    <div class="wr n">It is a cafe near my house.<small>так начинать нельзя: it ещё не на что указывать</small></div>
+    <div class="wr y">There is a cafe near my house. It is very small.<small>сначала ввели, потом про него</small></div>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Связка</th><th>Работа</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td class="a">there is</td><td>сообщает, что предмет вообще существует</td><td class="ex">There is a new cafe in our street.</td></tr>
+      <tr><td class="a">it is</td><td>говорит про уже названный предмет</td><td class="ex">It is open until eleven.</td></tr>
+      <tr><td class="a">this is</td><td>показывает на предмет рядом</td><td class="ex">This is my room.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">12</span>Порядок слов внутри фразы</h2>
+  <p class="lead">Та же цепочка, что мы разбирали сегодня, только в начале стоит <b>there</b>: сначала что есть, потом где, и только потом когда.</p>
+
+  <div class="form">there is / are <span class="plus">+</span> что <span class="plus">+</span> где <span class="plus">+</span> когда
+    <span class="ex">There are a lot of people in the park on Sundays.</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Что есть</th><th>Где</th><th>Когда</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">There is a market</td><td>near my house</td><td>on Saturdays.</td></tr>
+      <tr><td class="ex">There are two lectures</td><td>in this room</td><td>every Monday.</td></tr>
+      <tr><td class="ex">There is nobody</td><td>in the office</td><td>after seven.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">13</span>Is или are</h2>
+  <p class="lead">Смотри на то, что идёт сразу после связки. Проверка сразу.</p>
+  <div class="card" id="ex1"></div>
+
+  <h2><span class="num">14</span>A, an, some или ничего</h2>
+  <p class="lead">Помни про слова, которые не считают штуками.</p>
+  <div class="card" id="ex2"></div>
+
+  <h2><span class="num">15</span>Some или any</h2>
+  <p class="lead">Сначала смотри на тип предложения, потом на исключение с просьбой.</p>
+  <div class="card" id="ex3"></div>
+
+  <h2><span class="num">16</span>Вопрос и отрицание</h2>
+  <p class="lead">Два отрицания в одной фразе не ставим.</p>
+  <div class="card" id="ex4"></div>
+
+  <h2><span class="num">17</span>There is, it is или this is</h2>
+  <div class="card" id="ex5"></div>
+
+  <h2><span class="num">18</span>Всё вперемешку</h2>
+  <p class="lead">Выбирай фразу, которую можно сказать вслух и не поморщиться.</p>
+  <div class="card" id="ex6"></div>
+
+  <div class="tag wd">собери</div>
+  <h2><span class="num">19</span>Собери фразу</h2>
+  <p class="lead">Нажимай слова по очереди. Нажатое слово можно вернуть обратно.</p>
+  <div class="card build" id="bd1"></div>
+
+  <div class="tag sp">говорим</div>
+  <h2><span class="num">20</span>Подстановка: одна рамка, много концов</h2>
+  <p class="lead">Берём рамку и меняем только то, что в банке. Вслух, по кругу, не переводя с русского.</p>
+  <div class="card" id="dr1"></div>
+
+  <h2><span class="num">21</span>Твоя комната</h2>
+  <p class="lead">Десять фраз подряд про комнату, в которой ты сейчас. В каждой - <b>there is</b> или <b>there are</b> и предлог места. Не повторяй предлог два раза подряд.</p>
+  <div class="card" id="sp1"></div>
+
+  <h2><span class="num">22</span>Холодильник и кухня</h2>
+  <p class="lead">Здесь будут неисчисляемые, поэтому следи за <b>some</b> и за <b>there is</b> в единственном числе.</p>
+  <div class="card" id="sp2"></div>
+
+  <h2><span class="num">23</span>Расспрос про район</h2>
+  <p class="lead">Ты только что переехала и спрашиваешь соседа. Шесть вопросов подряд, на каждый - короткий ответ плюс одна фраза сверху. Потом меняемся ролями.</p>
+  <div class="card" id="sp3"></div>
+
+  <h2><span class="num">24</span>Минута без остановки</h2>
+  <p class="lead">Тема: место, где тебе хорошо. Комната, кафе, город - что угодно. Говоришь минуту, не останавливаясь. Условие: пять раз начать фразу с <b>there is</b> или <b>there are</b>.</p>
+  <div class="note">Остановка больше чем на пару секунд - начинаем минуту заново. Ошибки не считаем, считаем только паузы.</div>
+
+  <h2><span class="num">25</span>Переведи вслух</h2>
+  <p class="lead">С русского на английский, сразу, не собирая по слову.</p>
+  <div class="card" id="tr1"></div>
+
+  <div class="tag">фразы</div>
+  <h2><span class="num">26</span>Фразы урока</h2>
+  <p class="lead">Это то, что надо уметь выдавать не задумываясь. Остальное приложится.</p>
+  <div class="card" id="phrasesCard">
+    <div class="voc" id="voc1"></div>
+    <div class="bar"><button class="btn" id="hideRu" type="button">Спрятать перевод</button></div>
+  </div>
+
+  <div class="foot">Урок 5 &middot; there is, there are, some и any
+    <span class="ver">собран 12.12.2026</span></div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var card = document.getElementById("phrasesCard");
+  var hideRu = document.getElementById("hideRu");
+  if(hideRu) hideRu.addEventListener("click", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.textContent = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  function listBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(t, i){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem line";
+      stem.innerHTML = '<span class="n2">' + (i < 9 ? "0" : "") + (i + 1) + '</span>' + t;
+      q.appendChild(stem);
+      host.appendChild(q);
+    });
+  }
+
+  function drillBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var d = document.createElement("div"); d.className = "frame";
+      var f = document.createElement("div"); f.className = "f"; f.innerHTML = it.f;
+      var b = document.createElement("div"); b.className = "bank";
+      b.innerHTML = "меняем: <b>" + it.bank.join("</b>, <b>") + "</b>";
+      d.appendChild(f); d.appendChild(b);
+      host.appendChild(d);
+    });
+  }
+
+  
+  /* ========== 13. порядок слов внутри ========== */
+  /* ========== 13. is или are ========== */
+  choiceBlock("ex1", [
+    {stem:"There <u></u> two windows in my room.", ru:"в моей комнате два окна",
+     opts:["is","are"], ok:1, why:"Верно. Два окна, значит are"},
+    {stem:"There <u></u> some milk in the fridge.", ru:"в холодильнике есть молоко",
+     opts:["are","is"], ok:1, why:"Верно. milk не считают штуками, поэтому is"},
+    {stem:"There <u></u> a lot of people in the park.", ru:"в парке много людей",
+     opts:["are","is"], ok:0, why:"Верно. people - это уже множественное"},
+    {stem:"There <u></u> no lift in this house.", ru:"в этом доме нет лифта",
+     opts:["is","are"], ok:0, why:"Верно. Лифт один"},
+    {stem:"How many rooms <u></u> there in your flat?", ru:"сколько комнат в твоей квартире",
+     opts:["is","are"], ok:1, why:"Верно. rooms во множественном, значит are"},
+    {stem:"There <u></u> some furniture in the hall.", ru:"в прихожей есть мебель",
+     opts:["are","is"], ok:1, why:"Верно. furniture не считают штуками"}
+  ]);
+
+  /* ========== 14. a, an, some или ничего ========== */
+  choiceBlock("ex2", [
+    {stem:"There is <u></u> bus stop near here.", ru:"рядом есть остановка",
+     opts:["some","a"], ok:1, why:"Верно. Одна остановка, называем впервые"},
+    {stem:"There is <u></u> hand luggage on the seat.", ru:"на сиденье ручная кладь",
+     opts:["a","some"], ok:1, why:"Верно. hand luggage не бывает с a"},
+    {stem:"There is <u></u> information on the website.", ru:"на сайте есть информация",
+     opts:["an","some"], ok:1, why:"Верно. information тоже неисчисляемое"},
+    {stem:"There are <u></u> chairs in the hall.", ru:"в холле стоят стулья",
+     opts:["some","a"], ok:0, why:"Верно. Несколько штук, точное число не важно"},
+    {stem:"Can I have <u></u> water, please?", ru:"можно воды",
+     opts:["a","some"], ok:1, why:"Верно. Это просьба, и вода неисчисляемая"},
+    {stem:"There is <u></u> glass of water on the table.", ru:"на столе стакан воды",
+     opts:["a","some"], ok:0, why:"Верно. Стакан - уже штука, значит a"}
+  ]);
+
+  /* ========== 15. some или any ========== */
+  choiceBlock("ex3", [
+    {stem:"There are <u></u> shops on this street.", ru:"на этой улице есть магазины",
+     opts:["any","some"], ok:1, why:"Верно. Утверждение, значит some"},
+    {stem:"Are there <u></u> free rooms?", ru:"свободные комнаты есть",
+     opts:["any","some"], ok:0, why:"Верно. Настоящий вопрос, значит any"},
+    {stem:"I don't have <u></u> questions.", ru:"у меня нет вопросов",
+     opts:["some","any"], ok:1, why:"Верно. Отрицание, значит any"},
+    {stem:"Would you like <u></u> tea?", ru:"чаю хочешь",
+     opts:["some","any"], ok:0, why:"Верно. Это предложение, а не вопрос"},
+    {stem:"Could you give me <u></u> advice?", ru:"можешь дать совет",
+     opts:["any","some"], ok:1, why:"Верно. Просьба, поэтому some"},
+    {stem:"Do you have <u></u> plans for the weekend?", ru:"какие-то планы на выходные есть",
+     opts:["any","some"], ok:0, why:"Верно. Ты правда не знаешь ответа, значит any"}
+  ]);
+
+  /* ========== 16. вопрос и отрицание ========== */
+  choiceBlock("ex4", [
+    {stem:"В холодильнике нет молока.", opts:["There isn't no milk in the fridge.","There isn't any milk in the fridge."],
+     ok:1, tall:true, why:"Верно. Одно отрицание на фразу"},
+    {stem:"Есть ли рядом аптека?", opts:["Is there a pharmacy near here?","There is a pharmacy near here?"],
+     ok:0, tall:true, why:"Верно. В вопросе is выходит вперёд"},
+    {stem:"Короткий ответ: Are there any shops here?", opts:["Yes, there are.","Yes, they are."],
+     ok:0, tall:true, why:"Верно. В ответе повторяется та же связка"},
+    {stem:"Короткий ответ: Is there any milk?", opts:["No, there aren't.","No, there isn't."],
+     ok:1, tall:true, why:"Верно. Было is, значит и в ответе isn't"},
+    {stem:"Свободных комнат нет.", opts:["There are no free rooms.","There aren't no free rooms."],
+     ok:0, tall:true, why:"Верно. Через no второе отрицание уже не нужно"},
+    {stem:"Сколько комнат в твоей квартире?", opts:["How much rooms are there in your flat?","How many rooms are there in your flat?"],
+     ok:1, tall:true, why:"Верно. Комнаты можно посчитать, значит how many"}
+  ], true);
+
+  /* ========== 17. there is, it is или this is ========== */
+  choiceBlock("ex5", [
+    {stem:"<u></u> a new cafe in our street.", ru:"на нашей улице новое кафе",
+     opts:["It is","There is"], ok:1, tall:true, why:"Верно. Вводим предмет впервые"},
+    {stem:"I like this cafe. <u></u> open until eleven.", ru:"оно открыто до одиннадцати",
+     opts:["It is","There is"], ok:0, tall:true, why:"Верно. Про уже названное кафе"},
+    {stem:"(показываешь на дверь) <u></u> my room.", ru:"это моя комната",
+     opts:["There is","This is"], ok:1, tall:true, why:"Верно. Показываем на предмет рядом"},
+    {stem:"<u></u> a lot of noise in the street.", ru:"на улице много шума",
+     opts:["There is","It is"], ok:0, tall:true, why:"Верно. Сообщаем, что шум вообще есть"},
+    {stem:"<u></u> very cold in this room.", ru:"в этой комнате очень холодно",
+     opts:["There is","It is"], ok:1, tall:true, why:"Верно. Про погоду и ощущения всегда it is"}
+  ], true);
+
+  /* ========== 18. всё вперемешку ========== */
+  choiceBlock("ex6", [
+    {stem:"Выбери фразу", opts:["There is some furnitures in my room.","There is some furniture in my room."],
+     ok:1, tall:true, why:"Верно. У furniture нет множественного числа"},
+    {stem:"Выбери фразу", opts:["Are there any questions?","Are there some questions?"],
+     ok:0, tall:true, why:"Верно. Настоящий вопрос, значит any"},
+    {stem:"Выбери фразу", opts:["There is two beds in the room.","There are two beds in the room."],
+     ok:1, tall:true, why:"Верно. Две кровати, значит are"},
+    {stem:"Выбери фразу", opts:["There isn't a lift in this house.","There isn't no lift in this house."],
+     ok:0, tall:true, why:"Верно. Два отрицания не ставим"},
+    {stem:"Выбери фразу", opts:["How much time is there before the lesson?","How many time is there before the lesson?"],
+     ok:0, tall:true, why:"Верно. time не считают штуками"},
+    {stem:"Выбери фразу", opts:["In my room is a big window.","There is a big window in my room."],
+     ok:1, tall:true, why:"Верно. Начинаем с there, место уходит в конец"}
+  ], true);
+
+  /* ========== 19. собери фразу ========== */
+  buildBlock("bd1", [
+    {ru:"В моей комнате два окна.", words:["in","two","There","my room","windows","are"],
+     ok:"There are two windows in my room"},
+    {ru:"В холодильнике нет молока.", words:["any","isn't","the fridge","There","milk","in"],
+     ok:"There isn't any milk in the fridge"},
+    {ru:"Рядом с университетом много кафе.", words:["cafes","are","the university","a lot of","There","near"],
+     ok:"There are a lot of cafes near the university"},
+    {ru:"В парке по воскресеньям много людей.", words:["on Sundays","people","There","the park","a lot of","in","are"],
+     ok:"There are a lot of people in the park on Sundays"},
+    {ru:"Есть ли на этой улице магазины?", words:["shops","there","this street","Are","on","any"],
+     ok:"Are there any shops on this street"}
+  ]);
+
+  /* ========== 20. подстановка ========== */
+  drillBlock("dr1", [
+    {f:"There is a <b>…</b> in my room.", bank:["desk","lamp","mirror","big window","small sofa","bookshelf"]},
+    {f:"There are some <b>…</b> on the table.", bank:["books","photos","cups","papers","keys","candles"]},
+    {f:"Is there a <b>…</b> near here?", bank:["pharmacy","bus stop","supermarket","bank","good cafe","gym"]},
+    {f:"There isn't any <b>…</b> at home.", bank:["milk","bread","coffee","sugar","water","juice"]}
+  ]);
+
+  /* ========== 21. твоя комната ========== */
+  listBlock("sp1", [
+    "Что стоит у окна",
+    "Что лежит на столе прямо сейчас",
+    "Сколько в комнате розеток и где они",
+    "Что висит на стене",
+    "Что стоит рядом с кроватью",
+    "Есть ли в комнате растения",
+    "Чего в этой комнате нет, хотя хотелось бы",
+    "Что в комнате есть у всех, а у тебя нет",
+    "Самая бесполезная вещь в комнате",
+    "Что ты видишь из окна"
+  ]);
+
+  /* ========== 22. холодильник и кухня ========== */
+  listBlock("sp2", [
+    "Что в холодильнике есть всегда",
+    "Чего в нём нет прямо сейчас",
+    "Сколько в кухне шкафов",
+    "Что стоит на плите",
+    "Есть ли в доме кофе и в каком виде",
+    "Что лежит в морозилке",
+    "Что нужно купить сегодня и чего не хватает",
+    "Что в твоей кухне есть такого, чего нет у других"
+  ]);
+
+  /* ========== 23. расспрос про район ========== */
+  listBlock("sp3", [
+    "Есть ли рядом аптека и во сколько она закрывается",
+    "Есть ли поблизости супермаркет, который работает поздно",
+    "Сколько остановок рядом и куда с них можно уехать",
+    "Есть ли в доме лифт и работает ли он",
+    "Есть ли рядом парк или место, где можно гулять",
+    "Есть ли шумные соседи и когда бывает шумно"
+  ]);
+
+  /* ========== 25. переведи вслух ========== */
+  listBlock("tr1", [
+    "В моей комнате большое окно и маленький стол.",
+    "На этой улице есть два хороших кафе.",
+    "В холодильнике нет молока, но есть сок.",
+    "Рядом с домом есть аптека? - Да, есть.",
+    "Сколько человек в твоей группе?",
+    "У меня есть пара вопросов.",
+    "У меня нет никаких планов на выходные.",
+    "Можно воды, пожалуйста?",
+    "В этой комнате очень холодно.",
+    "По субботам в парке много людей."
+  ]);
+
+  /* ========== 26. фразы урока ========== */
+  vocab("voc1", [
+    ["There is a big window in my room.", "В моей комнате большое окно."],
+    ["There are a lot of people here.", "Здесь много людей."],
+    ["There's a problem.", "Есть проблема."],
+    ["Is there a pharmacy near here?", "Рядом есть аптека?"],
+    ["Yes, there is. It's on the corner.", "Да, есть. На углу."],
+    ["No, there isn't, but there is a supermarket nearby.", "Нет, но рядом есть супермаркет."],
+    ["Are there any free rooms?", "Свободные комнаты есть?"],
+    ["There isn't any milk in the fridge.", "В холодильнике нет молока."],
+    ["There is no lift in this house.", "В этом доме нет лифта."],
+    ["How many rooms are there in your flat?", "Сколько комнат в твоей квартире?"],
+    ["How much time is there before the lesson?", "Сколько времени до урока?"],
+    ["I have some questions.", "У меня есть вопросы."],
+    ["I don't have any questions.", "У меня нет вопросов."],
+    ["Would you like some tea?", "Чаю хочешь?"],
+    ["Can I have some water, please?", "Можно воды, пожалуйста?"],
+    ["Could you give me some advice?", "Можешь дать совет?"],
+    ["Any day is fine for me.", "Мне подходит любой день."],
+    ["There is a new cafe in our street. It is very small.", "На нашей улице новое кафе. Оно совсем маленькое."]
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
