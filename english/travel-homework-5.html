@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка: Present Simple и Present Continuous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .gap .q{padding:11px 0; border-bottom:1px solid var(--line)}
+  .gap .q:last-child{border-bottom:none}
+  .gap .line{font-size:17px; line-height:2.1}
+  .gap .n{font-size:12px; font-weight:800; color:var(--mute); margin-right:8px}
+  .gap input{font-family:inherit; font-size:16px; font-weight:700; color:var(--deep);
+    border:none; border-bottom:2px solid var(--line); background:transparent;
+    width:124px; padding:2px 4px; text-align:center; outline:none}
+  .gap input:focus{border-bottom-color:var(--accent)}
+  .gap input.y{border-bottom-color:var(--ok); color:var(--ok)}
+  .gap input.n{border-bottom-color:var(--no); color:var(--no)}
+  .gap input.wide{width:180px}
+  .gap .hint{color:var(--mute); font-size:15px; font-weight:600; margin-left:4px}
+  .gap .ru{display:block; color:var(--mute); font-size:14px; line-height:1.4; margin-top:-4px}
+
+  .score{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px;
+    padding-top:12px; border-top:1px solid var(--line)}
+  .score .cnt{font-size:14px; font-weight:800; color:var(--soft)}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .player{margin:0 0 4px}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+
+  .qlist{counter-reset:qn; list-style:none; margin:0; padding:0}
+  .qlist li{counter-increment:qn; position:relative; padding:11px 0 11px 34px; font-size:18px;
+    font-weight:700; border-bottom:1px solid var(--line)}
+  .qlist li:last-child{border-bottom:none}
+  .qlist li span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .qlist li:before{content:counter(qn); position:absolute; left:0; top:12px; width:24px; height:24px;
+    border-radius:50%; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center}
+
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:12px 15px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .rev:hover{background:var(--tile-2)}
+  .hid{display:none; margin-top:12px}
+  .hid.open{display:block}
+  .hid p{margin:0 0 10px; font-size:17px; line-height:1.6}
+  .hid p:last-child{margin-bottom:0}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .gap input{width:106px; font-size:15px}
+    .gap .line{font-size:16px}
+  }
+
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+  .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .res{font-size:14px; font-weight:700; margin-top:9px; min-height:19px}
+  .res.y{color:var(--ok)}
+  .res.n{color:var(--no)}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .tbl{width:100%; border-collapse:collapse; font-size:17px; margin:4px 0 2px}
+  .tbl td{padding:8px 6px; border-bottom:1px solid var(--line)}
+  .tbl td:first-child{font-weight:700; color:var(--deep); width:42%}
+  .tbl tr:last-child td{border-bottom:none}
+  .scr .t span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .wrong-right{display:flex; gap:10px; align-items:baseline; padding:10px 0;
+    border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .wrong-right:last-child{border-bottom:none}
+  .wrong-right .w{color:var(--no); font-weight:700; text-decoration:line-through}
+  .wrong-right .r{color:var(--ok); font-weight:700}
+  .wrong-right .c{color:var(--mute); font-size:14px; width:100%}
+</style><style>
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+  .kv{display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--line)}
+  .kv:last-child{border-bottom:none}
+  .kv .k{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:3px}
+  .kv .v{font-size:17px; font-weight:700; color:var(--deep)}
+  .ver{display:block; font-size:12px; color:var(--mute); margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Олеся &middot; домашка к уроку 5</div>
+    <h1>Simple или Continuous<em>выбрать время и собрать фразу</em></h1>
+    <p>Два задания. Перевод присылаешь мне текстом, аудирование проверяет сам сайт.</p>
+  </div>
+
+  <div class="note">Сегодня мы разобрали твою домашку и поговорили по картинкам: обычный день (это <b>Present Simple</b>) и что люди делают прямо сейчас (это <b>Present Continuous</b>). Домашка про то же самое, только теперь оба времени вперемешку.</div>
+
+  <div class="card">
+    <table class="tbl">
+      <tr><td>обычно, каждый день, часто, никогда</td><td>Present Simple<span class="ver">he works &middot; he doesn&rsquo;t work &middot; does he work?</span></td></tr>
+      <tr><td>сейчас, в эту минуту, сегодня, на этой неделе</td><td>Present Continuous<span class="ver">he is working &middot; he is not working &middot; is he working?</span></td></tr>
+    </table>
+    <p class="small">Сначала смотришь, про что предложение: про привычку или про эту минуту. Время выбираешь до того, как начала писать.</p>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">01</span>Переведи 15 предложений</h2>
+  <p class="lead">Времена вперемешку, формы тоже: где-то утверждение, где-то отрицание, где-то вопрос. Пишешь с номерами, целыми предложениями.</p>
+
+  <div class="card">
+    <div class="form">Как это выглядит<span class="ex">Анна сейчас не читает. &rarr; Anna is not reading now.</span></div>
+    <div class="scr"><div class="n">1</div><div class="t">Я пью кофе каждое утро.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Сейчас я не пью кофе, я пью воду.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Ты часто летаешь?</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Мы не смотрим телевизор утром.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Что ты сейчас делаешь?</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Мой муж работает в банке.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Она сейчас спит.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Они сейчас не работают.</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">Он живёт в Дубае, но сейчас он в Москве.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Мы ждём в аэропорту.</div></div>
+    <div class="scr"><div class="n">11</div><div class="t">Твоя сестра пьёт чай?</div></div>
+    <div class="scr"><div class="n">12</div><div class="t">Мои дети сейчас играют.</div></div>
+    <div class="scr"><div class="n">13</div><div class="t">Она не завтракает дома.</div></div>
+    <div class="scr"><div class="n">14</div><div class="t">Ты сейчас читаешь?</div></div>
+    <div class="scr"><div class="n">15</div><div class="t">Где ты обычно покупаешь воду?</div></div>
+  </div>
+
+  <div class="note">Два места, где легко споткнуться: в вопросе и отрицании Present Simple глагол стоит в простой форме (<b>does she drink</b>, а не <b>does she drinks</b>), а в Continuous без <b>am, is, are</b> время не собирается.</div>
+
+  <div class="tag pr">аудирование</div>
+  <h2><span class="num">02</span>Прия и Диего, суббота</h2>
+  <p class="lead">Короткая переписка двух однокурсников о том, кто чем занят прямо сейчас. Запись меньше минуты, проверяет всё сам сайт.</p>
+
+  <a class="lnk" href="https://www.myenglishpages.com/present-continuous-listening-exercise/" target="_blank" rel="noopener">
+    <span class="t">Present Continuous Listening Exercise &rarr;</span>
+    <span class="u">myenglishpages.com/present-continuous-listening-exercise/</span>
+  </a>
+
+  <div class="card">
+    <ol class="qlist">
+      <li>Сначала задание на слова<span>шесть слов, к каждому надо найти перевод. Это разогрев, он прямо первый на странице</span></li>
+      <li>Включаешь запись и слушаешь два раза<span>текст разговора напечатан там же, ниже плеера. Пока слушаешь, глазами в него не смотри, потом проверишь</span></li>
+      <li>Ловишь на слух две вещи<span>кто чем занят в эту минуту и какая у каждого погода</span></li>
+      <li>Делаешь Multiple Choice, шесть вопросов<span>жмёшь Check Answers, сайт сам покажет, где мимо</span></li>
+      <li>Табличка на am, is, are<span>шесть пропусков из того же разговора, тоже с проверкой</span></li>
+    </ol>
+    <p class="small">Дальше на странице есть Transfer activity, пять предложений на раскрытие скобок. Если останутся силы, сделай и его, но это уже не обязательно.</p>
+  </div>
+
+  <div class="note"><b>Слова, которые там встретятся:</b> text - написать сообщение, classmate - однокурсник, get hard - становиться сложным, shine - светить, lucky you - вот тебе повезло, everywhere - везде.</div>
+
+  <div class="tag pr">аудирование</div>
+  <h2><span class="num">03</span>Как часто они это делают</h2>
+  <p class="lead">Второе аудирование, уже на Present Simple. Пять человек рассказывают, как часто ходят в магазин, пьют кофе, звонят маме. Сайт тот же, где мы брали упражнения на уроке.</p>
+
+  <a class="lnk" href="https://test-english.com/listening/a1/how-often-do-you-a1-english-listening-test/" target="_blank" rel="noopener">
+    <span class="t">How often do you...? &rarr;</span>
+    <span class="u">test-english.com/listening/a1/how-often-do-you-a1-english-listening-test/</span>
+  </a>
+
+  <div class="card">
+    <ol class="qlist">
+      <li>Запись включается кнопкой плеера сверху<span>слушаешь целиком, не останавливая</span></li>
+      <li>Восемь предложений с выбором<span>в каждом надо открыть список и выбрать, как часто человек это делает</span></li>
+      <li>Внизу кнопка Check Answers<span>покажет результат. Второй раз слушать можно и нужно</span></li>
+    </ol>
+    <p class="small">Тут всё держится на словах про частоту, поэтому их лучше посмотреть до того, как включишь.</p>
+  </div>
+
+  <div class="note"><b>Как часто:</b> once a week - раз в неделю, twice a week - два раза в неделю, twice a day - два раза в день, three times a week - три раза в неделю, every weekend - каждые выходные, rarely - редко, hardly ever - почти никогда, always - всегда, often - часто, sometimes - иногда, never - никогда. <b>И ещё:</b> go shopping for food - ходить за продуктами, eat out - есть не дома.</div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 01, все пятнадцать предложений.</p>
+    <p>По аудированиям присылать ничего не надо, их проверяет сайт. Напиши мне только две вещи: сколько ответов вышло верных и какие слова на слух не поймались.</p>
+    <p class="small">Если в переводе какое-то предложение не собирается - не пропускай его. Напиши как получается и поставь рядом знак вопроса, разберём.</p>
+  </div>
+
+  <div class="foot">Олеся &middot; домашка к уроку 5<span class="ver">12.12.2026</span></div>
+</div>
+
+</body>
+</html>
