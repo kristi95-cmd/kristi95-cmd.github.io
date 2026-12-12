@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 4. Спросить и ответить</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px; margin-right:8px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .q .line .n{margin-right:8px}
+  .n2{margin-right:10px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  .frame{padding:12px 0; border-bottom:1px solid var(--line)}
+  .frame:last-child{border-bottom:none}
+  .frame .f{font-size:18px; font-weight:700; color:var(--deep)}
+  .frame .bank{font-size:14px; color:var(--soft); margin-top:5px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:inline-block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .rules{width:100%; border-collapse:collapse; font-size:15px; background:#fff;
+    border:1px solid var(--line); line-height:1.45; margin:10px 0}
+  .rules thead th{background:var(--deep); color:#fff; text-align:left; font-weight:700;
+    font-size:14px; padding:13px 12px; border-right:1px solid rgba(255,255,255,.25)}
+  .rules thead th:last-child{border-right:none}
+  .rules td{padding:14px 12px; border-top:1px solid var(--line); border-right:1px solid var(--line);
+    vertical-align:middle; color:var(--ink)}
+  .rules td:last-child{border-right:none}
+  .rules td.ex{font-style:italic; color:var(--deep)}
+  .rules td.a{color:var(--accent); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules td.no{color:var(--mute); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules.forms td.no{white-space:normal}
+  .rules .grp td{background:var(--tile); color:var(--deep); font-weight:800; font-size:12px;
+    letter-spacing:.07em; text-transform:uppercase; padding:9px 12px; font-style:normal}
+  .rules caption{caption-side:top; text-align:left; font-weight:800; font-size:16px;
+    color:var(--ink); padding:0 0 8px}
+  @media (max-width:420px){ .rules{font-size:14px} .rules td{padding:11px 7px} .rules thead th{padding:11px 7px; font-size:13px}
+    .rules.forms{table-layout:fixed}
+    .rules.forms td{font-size:13px; line-height:1.35; padding:10px 6px}
+    .rules.forms td:first-child{width:24%}
+    .rules.forms td:nth-child(2){width:36%}
+    .rules.forms td:nth-child(3){width:40%} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+</style></head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; урок 4</div>
+    <h1>Спросить и ответить<em>вежливый вопрос, хвостик и ответ, который не обрывает разговор</em></h1>
+    <p>До сих пор ты в основном отвечала. Сегодня учимся спрашивать: так, чтобы было вежливо, чтобы было время собрать фразу и чтобы разговор не умирал после твоего ответа.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>&rarr;</span><div>Спрашиваешь вежливо и без паники: <b>Could you tell me where the station is?</b></div></div>
+    <div class="goal"><span>&rarr;</span><div>Переспрашиваешь и уточняешь: <b>You live in Moscow, don't you?</b></div></div>
+    <div class="goal"><span>&rarr;</span><div>Отвечаешь не одним словом и возвращаешь вопрос собеседнику.</div></div>
+  </div>
+
+  <div class="note"><b>Зачем это именно тебе.</b> Косвенный вопрос - это готовое начало фразы. Пока ты говоришь <b>Could you tell me...</b>, у тебя есть две секунды, чтобы собрать остальное. Это не только вежливость, это фора во времени.</div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">01</span>Прямой вопрос и косвенный: в чём разница</h2>
+  <p class="lead">Прямой вопрос короткий и прямой: <b>Where is the station?</b> Так спрашивают друг друга свои. С незнакомым человеком, в университете, в банке, на ресепшене англичанин почти всегда заворачивает вопрос в вежливое начало.</p>
+
+  <div class="wrong-right">
+    <div class="wr n">Where is the station?<small>не грубо, но сухо: так спрашивают у друга</small></div>
+    <div class="wr y">Could you tell me where the station is?<small>нормальный вопрос к незнакомому человеку</small></div>
+  </div>
+
+  <p class="lead">Смысл один и тот же. Разница только в упаковке: вежливое начало плюс сам вопрос внутри.</p>
+
+  <h2><span class="num">02</span>Главное правило: внутри порядок как в утверждении</h2>
+  <p class="lead">Это единственное, что надо запомнить. После вежливого начала вопрос перестаёт быть вопросом по форме: подлежащее встаёт перед глаголом, как в обычном предложении.</p>
+
+  <div class="form">начало <span class="plus">+</span> вопросительное слово <span class="plus">+</span> кто <span class="plus">+</span> что делает
+    <span class="ex">Could you tell me + where + the station + is?</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Прямой вопрос</th><th>Внутри косвенного</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">Where is the station?</td><td class="a">where the station is</td></tr>
+      <tr><td class="ex">What time is the meeting?</td><td class="a">what time the meeting is</td></tr>
+      <tr><td class="ex">Who is she?</td><td class="a">who she is</td></tr>
+      <tr><td class="ex">How much is a ticket?</td><td class="a">how much a ticket is</td></tr>
+      <tr><td class="ex">Where are the toilets?</td><td class="a">where the toilets are</td></tr>
+    </tbody>
+  </table>
+
+  <div class="wrong-right">
+    <div class="wr n">Could you tell me where is the station?<small>самая частая ошибка: оставили вопросительный порядок</small></div>
+    <div class="wr y">Could you tell me where the station is?<small>подлежащее впереди, глагол за ним</small></div>
+  </div>
+
+  <h2><span class="num">03</span>Куда девается do и does</h2>
+  <p class="lead">В прямом вопросе про обычные действия стоит <b>do</b> или <b>does</b>. Внутри косвенного они исчезают совсем, а <b>-s</b> возвращается к самому глаголу.</p>
+
+  <table class="rules">
+    <thead><tr><th>Прямой вопрос</th><th>Внутри косвенного</th><th>Что произошло</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">Where do you live?</td><td class="a">where you live</td><td>do ушло</td></tr>
+      <tr><td class="ex">Where does she live?</td><td class="a">where she lives</td><td>does ушло, <b>-s</b> вернулось к live</td></tr>
+      <tr><td class="ex">What time does the shop open?</td><td class="a">what time the shop opens</td><td>то же самое: opens</td></tr>
+      <tr><td class="ex">How much does it cost?</td><td class="a">how much it costs</td><td>costs</td></tr>
+      <tr><td class="ex">When do they close?</td><td class="a">when they close</td><td>they, значит без -s</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Держи это место под контролем.</b> Именно здесь у тебя обычно теряется <b>-s</b>. Правило простое: если <b>does</b> исчезло, его <b>-s</b> не исчезло, а переехало на глагол. <b>Does she work</b> &rarr; <b>she works</b>.</div>
+
+  <h2><span class="num">04</span>Вопрос без вопросительного слова: if</h2>
+  <p class="lead">Если прямой вопрос начинался с глагола и ответ на него «да» или «нет», внутри косвенного нужно слово <b>if</b>. По-русски это «ли».</p>
+
+  <table class="rules">
+    <thead><tr><th>Прямой вопрос</th><th>Косвенный</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">Is the shop open?</td><td class="a">Do you know if the shop is open?</td></tr>
+      <tr><td class="ex">Does this bus go to the centre?</td><td class="a">Do you know if this bus goes to the centre?</td></tr>
+      <tr><td class="ex">Can I pay by card?</td><td class="a">Could you tell me if I can pay by card?</td></tr>
+      <tr><td class="ex">Will the train be late?</td><td class="a">Do you know if the train will be late?</td></tr>
+    </tbody>
+  </table>
+
+  <p class="lead">Вместо <b>if</b> можно сказать <b>whether</b>, смысл тот же. В разговоре чаще <b>if</b>, в письме - <b>whether</b>. Пользуйся <b>if</b>, этого достаточно.</p>
+
+  <h2><span class="num">05</span>Готовые начала</h2>
+  <p class="lead">Их немного, и они работают всегда. Выучи три верхних, остальное про запас.</p>
+
+  <table class="rules">
+    <thead><tr><th>Начало</th><th>Когда</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td class="a">Could you tell me...</td><td>самое рабочее, подходит везде</td><td class="ex">Could you tell me where the lift is?</td></tr>
+      <tr><td class="a">Do you know...</td><td>чуть проще, с равным</td><td class="ex">Do you know what time it starts?</td></tr>
+      <tr><td class="a">Can I ask...</td><td>когда вопрос личный</td><td class="ex">Can I ask how much you pay for it?</td></tr>
+      <tr><td class="a">I'd like to know...</td><td>на письме и в официальном</td><td class="ex">I'd like to know when the course begins.</td></tr>
+      <tr><td class="a">I'm not sure...</td><td>когда сама не знаешь</td><td class="ex">I'm not sure if this is the right room.</td></tr>
+      <tr><td class="a">Have you got any idea...</td><td>разговорное, между своими</td><td class="ex">Have you got any idea where she is?</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">06</span>Вопросительный знак: не всегда</h2>
+  <p class="lead">Знак в конце зависит от начала, а не от того, что внутри.</p>
+
+  <table class="rules">
+    <thead><tr><th>Начало</th><th>Знак</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>начало само вопрос</td><td class="a">?</td><td class="ex">Could you tell me where she works?</td></tr>
+      <tr><td>начало само вопрос</td><td class="a">?</td><td class="ex">Do you know if the shop is open?</td></tr>
+      <tr><td>начало утверждение</td><td class="no">.</td><td class="ex">I'd like to know when the course begins.</td></tr>
+      <tr><td>начало утверждение</td><td class="no">.</td><td class="ex">I'm not sure if this is the right room.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">07</span>Хвостик: You live in Moscow, don't you?</h2>
+  <p class="lead">Второй способ спросить - прицепить к утверждению короткий хвостик. По-русски это «да?», «не так ли?», «правда же?». В английском вместо одного слова работает маленькая конструкция.</p>
+
+  <div class="form">утверждение <span class="plus">+</span> отрицательный хвостик &nbsp;&nbsp;|&nbsp;&nbsp; отрицание <span class="plus">+</span> положительный хвостик
+    <span class="ex">You live in Moscow, don't you? &middot; You don't live in Moscow, do you?</span>
+  </div>
+
+  <p class="lead">То есть хвостик всегда «наоборот»: если фраза положительная, хвостик отрицательный, и наоборот. Внутри хвостика только два слова: вспомогательный глагол и местоимение.</p>
+
+  <h2><span class="num">08</span>Какой глагол брать в хвостик</h2>
+  <p class="lead">Смотришь на начало фразы. Если там уже есть <b>is</b>, <b>are</b>, <b>will</b>, <b>can</b> - берёшь его же. Если глагол обычный, берёшь <b>do</b> или <b>does</b>.</p>
+
+  <table class="rules forms">
+    <thead><tr><th>Фраза</th><th>Хвостик</th><th>Почему</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">есть свой вспомогательный</td></tr>
+      <tr><td class="ex">She is a student,</td><td class="a">isn't she?</td><td>взяли is</td></tr>
+      <tr><td class="ex">They aren't ready,</td><td class="a">are they?</td><td>отрицание, значит хвостик без not</td></tr>
+      <tr><td class="ex">You're coming tonight,</td><td class="a">aren't you?</td><td>are внутри you're</td></tr>
+      <tr><td class="ex">He can drive,</td><td class="a">can't he?</td><td>взяли can</td></tr>
+      <tr><td class="ex">She will call you,</td><td class="a">won't she?</td><td>will not это won't</td></tr>
+      <tr class="grp"><td colspan="3">своего нет, зовём do</td></tr>
+      <tr><td class="ex">You live near the centre,</td><td class="a">don't you?</td><td>you, значит don't</td></tr>
+      <tr><td class="ex">She works at a school,</td><td class="a">doesn't she?</td><td>she, значит doesn't</td></tr>
+      <tr><td class="ex">They don't eat meat,</td><td class="a">do they?</td><td>отрицание, хвостик положительный</td></tr>
+      <tr><td class="ex">Your sister studies here,</td><td class="a">doesn't she?</td><td>сестра это she</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Снова про -s.</b> Как только <b>doesn't</b> встал в хвостик, <b>-s</b> остаётся в основной части: <b>She works here, doesn't she?</b> Два <b>-s</b> в одной фразе не бывает, но и ноль тоже не бывает.</div>
+
+  <h2><span class="num">09</span>Три случая, которые надо просто запомнить</h2>
+
+  <table class="rules">
+    <thead><tr><th>Фраза</th><th>Хвостик</th><th>Что не так</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">I'm late,</td><td class="a">aren't I?</td><td>amn't не существует, говорят aren't I</td></tr>
+      <tr><td class="ex">Let's take a taxi,</td><td class="a">shall we?</td><td>после let's всегда shall we</td></tr>
+      <tr><td class="ex">Close the window,</td><td class="a">will you?</td><td>после просьбы всегда will you</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">10</span>Интонация: спрашиваю или жду согласия</h2>
+  <p class="lead">Один и тот же хвостик звучит по-разному, и собеседник это слышит.</p>
+
+  <table class="rules">
+    <thead><tr><th>Голос</th><th>Что это значит</th><th>Чего ты ждёшь</th></tr></thead>
+    <tbody>
+      <tr><td>вверх на хвостике</td><td>я правда не знаю</td><td>настоящий ответ</td></tr>
+      <tr><td>вниз на хвостике</td><td>я уверена, просто подтверди</td><td>кивок, «да-да»</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">На занятии проговорим оба варианта вслух: разница слышна сразу, а правил тут никаких.</p>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">11</span>Ответ, который не обрывает разговор</h2>
+  <p class="lead">Короткий ответ в английском не «yes» и не «no», а «да» плюс вспомогательный глагол. Голое <b>yes</b> звучит так, будто тебе неинтересно продолжать.</p>
+
+  <table class="rules">
+    <thead><tr><th>Вопрос</th><th>Коротко</th><th>И сразу дальше</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">Do you live here?</td><td class="a">Yes, I do.</td><td class="ex">Yes, I do. I live near the park.</td></tr>
+      <tr><td class="ex">Is she a student?</td><td class="a">No, she isn't.</td><td class="ex">No, she isn't. She works at a bank.</td></tr>
+      <tr><td class="ex">Can you drive?</td><td class="a">Yes, I can.</td><td class="ex">Yes, I can, but I don't have a car.</td></tr>
+      <tr><td class="ex">Are you coming?</td><td class="a">Yes, I am.</td><td class="ex">Yes, I am. I'm leaving at seven.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">12</span>Встречный вопрос</h2>
+  <p class="lead">После своего ответа верни мяч. Это две секунды работы и спасение любого разговора.</p>
+
+  <table class="rules">
+    <thead><tr><th>Фраза</th><th>Когда</th></tr></thead>
+    <tbody>
+      <tr><td class="a">And you?</td><td>самое короткое, подходит почти всегда</td></tr>
+      <tr><td class="a">What about you?</td><td>то же самое, чуть теплее</td></tr>
+      <tr><td class="a">How about Saturday?</td><td>когда предлагаешь вариант</td></tr>
+      <tr><td class="a">Do you? / Really?</td><td>показать интерес и дать человеку говорить дальше</td></tr>
+      <tr><td class="a">Why do you ask?</td><td>когда вопрос неожиданный</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">13</span>Порядок слов внутри</h2>
+  <p class="lead">Выбери правильный вариант. Проверка сразу.</p>
+  <div class="card" id="ex1"></div>
+
+  <h2><span class="num">14</span>Куда делось does</h2>
+  <p class="lead">Следи за окончанием: если <b>does</b> ушло, <b>-s</b> вернулось к глаголу.</p>
+  <div class="card" id="ex2"></div>
+
+  <h2><span class="num">15</span>if или вопросительное слово</h2>
+  <p class="lead">Если на прямой вопрос отвечают «да» или «нет», нужно <b>if</b>.</p>
+  <div class="card" id="ex3"></div>
+
+  <h2><span class="num">16</span>Выбери хвостик</h2>
+  <div class="card" id="ex4"></div>
+
+  <h2><span class="num">17</span>Короткий ответ</h2>
+  <p class="lead">Не «yes», а «yes» плюс глагол.</p>
+  <div class="card" id="ex5"></div>
+
+  <h2><span class="num">18</span>Какая фраза правильная</h2>
+  <p class="lead">Всё вперемешку: порядок слов, if, хвостики.</p>
+  <div class="card" id="ex6"></div>
+
+  <div class="tag wd">собери</div>
+  <h2><span class="num">19</span>Собери косвенный вопрос</h2>
+  <p class="lead">Нажимай слова по очереди. Нажатое слово можно вернуть обратно.</p>
+  <div class="card build" id="bd1"></div>
+
+  <div class="tag sp">говорим</div>
+  <h2><span class="num">20</span>Подстановка: одно начало, много концов</h2>
+  <p class="lead">Берём рамку и меняем только конец. Вслух, по кругу, не переводя с русского.</p>
+  <div class="card" id="dr1"></div>
+
+  <h2><span class="num">21</span>Расспрос: ты в университете</h2>
+  <p class="lead">Ты пришла в приёмную комиссию. Задай шесть вопросов подряд, все косвенные. Преподаватель отвечает коротко, ты сразу спрашиваешь дальше.</p>
+  <div class="card" id="sp1"></div>
+
+  <h2><span class="num">22</span>Расспрос: ты на улице в чужом городе</h2>
+  <p class="lead">То же самое, но быстрее и короче. Начинай каждый раз с другого начала.</p>
+  <div class="card" id="sp2"></div>
+
+  <h2><span class="num">23</span>Хвостики про тебя</h2>
+  <p class="lead">Преподаватель говорит фразу про тебя с хвостиком, ты отвечаешь коротким ответом и добавляешь одно предложение. Потом меняемся.</p>
+  <div class="card" id="sp3"></div>
+
+  <h2><span class="num">24</span>Минута без остановки</h2>
+  <p class="lead">Тема: человек, которого ты хорошо знаешь. Говоришь минуту, не останавливаясь. Условие: три раза спросить меня о чём-нибудь, пока рассказываешь.</p>
+  <div class="note">Остановка больше чем на пару секунд - начинаем минуту заново. Ошибки не считаем, считаем только паузы.</div>
+
+  <h2><span class="num">25</span>Переведи вслух</h2>
+  <p class="lead">С русского на английский, сразу, не собирая по слову.</p>
+  <div class="card" id="tr1"></div>
+
+  <div class="tag">фразы</div>
+  <h2><span class="num">26</span>Фразы урока</h2>
+  <p class="lead">Это то, что надо уметь выдавать не задумываясь. Остальное приложится.</p>
+  <div class="card" id="phrasesCard">
+    <div class="voc" id="voc1"></div>
+    <div class="bar"><button class="btn" id="hideRu" type="button">Спрятать перевод</button></div>
+  </div>
+
+  <div class="foot">Урок 4 &middot; косвенные и разделительные вопросы
+    <span class="ver">собран 12.12.2026</span></div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  var card = document.getElementById("phrasesCard");
+  var hideRu = document.getElementById("hideRu");
+  if(hideRu) hideRu.addEventListener("click", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.textContent = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  function listBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(t, i){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem line";
+      stem.innerHTML = '<span class="n2">' + (i < 9 ? "0" : "") + (i + 1) + '</span>' + t;
+      q.appendChild(stem);
+      host.appendChild(q);
+    });
+  }
+
+  function drillBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var d = document.createElement("div"); d.className = "frame";
+      var f = document.createElement("div"); f.className = "f"; f.innerHTML = it.f;
+      var b = document.createElement("div"); b.className = "bank";
+      b.innerHTML = "меняем: <b>" + it.bank.join("</b>, <b>") + "</b>";
+      d.appendChild(f); d.appendChild(b);
+      host.appendChild(d);
+    });
+  }
+
+  
+  /* ========== 13. порядок слов внутри ========== */
+  choiceBlock("ex1", [
+    {stem:"Could you tell me where <u></u>?", ru:"где находится станция",
+     opts:["the station is","is the station"], ok:0, tall:true, why:"Верно. Внутри косвенного порядок как в утверждении"},
+    {stem:"Do you know what time <u></u>?", ru:"во сколько начинается встреча",
+     opts:["does the meeting start","the meeting starts"], ok:1, tall:true, why:"Верно. does внутри не нужно"},
+    {stem:"Can I ask how much <u></u>?", ru:"сколько это стоит",
+     opts:["it costs","does it cost"], ok:0, tall:true, why:"Верно. costs, потому что it"},
+    {stem:"Could you tell me where <u></u>?", ru:"где туалеты",
+     opts:["are the toilets","the toilets are"], ok:1, tall:true, why:"Верно. Подлежащее впереди"},
+    {stem:"I'd like to know when <u></u>.", ru:"когда начинается курс",
+     opts:["the course begins","does the course begin"], ok:0, tall:true, why:"Верно. И точка в конце: начало тут не вопрос"},
+    {stem:"Do you know who <u></u>?", ru:"кто эта девушка в красном пальто",
+     opts:["is that girl in the red coat","that girl in the red coat is"], ok:1, tall:true, why:"Верно. Длинное подлежащее всё равно идёт первым"}
+  ], true);
+
+  /* ========== 14. куда делось does ========== */
+  choiceBlock("ex2", [
+    {stem:"Could you tell me where she <u></u>?", ru:"где она живёт",
+     opts:["lives","live","does live"], ok:0, why:"Верно. does ушло, -s переехало на глагол"},
+    {stem:"Do you know what time the shop <u></u>?", ru:"во сколько магазин открывается",
+     opts:["open","opens"], ok:1, why:"Верно. the shop это it, значит opens"},
+    {stem:"Can I ask where you <u></u>?", ru:"где ты работаешь",
+     opts:["work","works"], ok:0, why:"Верно. you, значит без -s"},
+    {stem:"Do you know how much a ticket <u></u>?", ru:"сколько стоит билет",
+     opts:["costs","cost","does cost"], ok:0, why:"Верно. a ticket это it, значит costs"},
+    {stem:"Could you tell me when they <u></u>?", ru:"когда они закрываются",
+     opts:["close","closes"], ok:0, why:"Верно. they, значит без -s"},
+    {stem:"Do you know if your sister <u></u> French?", ru:"говорит ли твоя сестра по-французски",
+     opts:["does speak","speaks","speak"], ok:1, why:"Верно. sister это she, значит speaks"}
+  ], false);
+
+  /* ========== 15. if или вопросительное слово ========== */
+  choiceBlock("ex3", [
+    {stem:"Do you know <u></u> the shop is open?", ru:"открыт ли магазин",
+     opts:["if","what","that"], ok:0, why:"Верно. Ответ да или нет, значит if"},
+    {stem:"Could you tell me <u></u> the next bus leaves?", ru:"когда уходит следующий автобус",
+     opts:["if","when"], ok:1, why:"Верно. Спрашиваем время, значит when"},
+    {stem:"Can I ask <u></u> you live?", ru:"где ты живёшь",
+     opts:["where","if"], ok:0, why:"Верно. Спрашиваем место"},
+    {stem:"Do you know <u></u> this bus goes to the centre?", ru:"идёт ли этот автобус в центр",
+     opts:["if","where","which"], ok:0, why:"Верно. Да или нет, значит if"},
+    {stem:"I'm not sure <u></u> this is the right room.", ru:"та ли это аудитория",
+     opts:["if","what"], ok:0, why:"Верно. И точка в конце: I'm not sure это не вопрос"},
+    {stem:"Could you tell me <u></u> I can pay by card?", ru:"можно ли заплатить картой",
+     opts:["how","if"], ok:1, why:"Верно. Да или нет"}
+  ], false);
+
+  /* ========== 16. хвостик ========== */
+  choiceBlock("ex4", [
+    {stem:"You live near the centre, <u></u>", ru:"ты живёшь рядом с центром",
+     opts:["don't you?","doesn't you?","aren't you?"], ok:0, why:"Верно. Глагол обычный плюс you, значит don't you"},
+    {stem:"She works at a school, <u></u>", ru:"она работает в школе",
+     opts:["don't she?","isn't she?","doesn't she?"], ok:2, why:"Верно. she, значит doesn't"},
+    {stem:"They aren't ready, <u></u>", ru:"они не готовы",
+     opts:["are they?","aren't they?"], ok:0, why:"Верно. Фраза отрицательная, хвостик положительный"},
+    {stem:"He can drive, <u></u>", ru:"он умеет водить",
+     opts:["doesn't he?","can't he?"], ok:1, why:"Верно. Есть can, берём его же"},
+    {stem:"Your flight is at seven, <u></u>", ru:"твой рейс в семь",
+     opts:["doesn't it?","isn't he?","isn't it?"], ok:2, why:"Верно. Рейс это it"},
+    {stem:"I'm late, <u></u>", ru:"я опоздала",
+     opts:["am not I?","aren't I?","amn't I?"], ok:1, why:"Верно. amn't не существует, говорят aren't I"},
+    {stem:"Let's take a taxi, <u></u>", ru:"давай возьмём такси",
+     opts:["shall we?","will we?","don't we?"], ok:0, why:"Верно. После let's всегда shall we"},
+    {stem:"She will call you tomorrow, <u></u>", ru:"она позвонит тебе завтра",
+     opts:["doesn't she?","will she?","won't she?"], ok:2, why:"Верно. will not это won't"}
+  ], false);
+
+  /* ========== 17. короткий ответ ========== */
+  choiceBlock("ex5", [
+    {stem:"Do you live here? - <u></u>", ru:"да",
+     opts:["Yes, I am.","Yes, I do.","Yes, I live."], ok:1, why:"Верно. Вопрос с do, ответ с do"},
+    {stem:"Is she a student? - <u></u>", ru:"нет",
+     opts:["No, she isn't.","No, she doesn't.","No, she not."], ok:0, why:"Верно. Вопрос с is, ответ с isn't"},
+    {stem:"Can you drive? - <u></u>", ru:"да",
+     opts:["Yes, I do.","Yes, I can drive it.","Yes, I can."], ok:2, why:"Верно. Вопрос с can, ответ с can"},
+    {stem:"Are you coming tonight? - <u></u>", ru:"да",
+     opts:["Yes, I'm.","Yes, I am.","Yes, I do."], ok:1, why:"Верно. Yes, I'm в конце фразы не говорят, только полное am"},
+    {stem:"Does your sister work here? - <u></u>", ru:"нет",
+     opts:["No, she doesn't.","No, she don't.","No, she isn't."], ok:0, why:"Верно. Вопрос с does, ответ с doesn't"},
+    {stem:"Will you be at home at six? - <u></u>", ru:"да",
+     opts:["Yes, I am.","Yes, I'll.","Yes, I will."], ok:2, why:"Верно. Yes, I'll тоже не говорят, только will"}
+  ], false);
+
+  /* ========== 18. какая фраза правильная ========== */
+  choiceBlock("ex6", [
+    {stem:"Вежливо спросить, где банк:",
+     opts:["Could you tell me where the bank is?","Could you tell me where is the bank?"], ok:0, tall:true, why:"Верно. Внутри порядок как в утверждении"},
+    {stem:"Спросить, во сколько она заканчивает:",
+     opts:["Do you know what time does she finish?","Do you know what time she finishes?"], ok:1, tall:true, why:"Верно. does внутри не нужно, -s на глаголе"},
+    {stem:"Спросить, работает ли сегодня кафе:",
+     opts:["Do you know if the cafe is open today?","Do you know is the cafe open today?"], ok:0, tall:true, why:"Верно. Да или нет, значит if"},
+    {stem:"Уточнить, что она врач:",
+     opts:["She's a doctor, doesn't she?","She's a doctor, isn't she?"], ok:1, tall:true, why:"Верно. В начале is, его и берём"},
+    {stem:"Уточнить, что они не едут с нами:",
+     opts:["They aren't coming with us, are they?","They aren't coming with us, aren't they?"], ok:0, tall:true, why:"Верно. Отрицание плюс положительный хвостик"},
+    {stem:"Написать в университет, когда начинается курс:",
+     opts:["I'd like to know when does the course begin?","I'd like to know when the course begins."], ok:1, tall:true, why:"Верно. И точка: начало не вопрос"}
+  ], true);
+
+  /* ========== 19. собери ========== */
+  buildBlock("bd1", [
+    {ru:"Не подскажете, где станция?", words:["station","is","tell","where","Could","me","you","the"], ok:"Could you tell me where the station is"},
+    {ru:"Не знаешь, во сколько открывается магазин?", words:["what","know","opens","you","shop","Do","time","the"], ok:"Do you know what time the shop opens"},
+    {ru:"Можно спросить, где ты работаешь?", words:["I","ask","you","Can","work","where"], ok:"Can I ask where you work"},
+    {ru:"Не знаете, можно ли заплатить картой?", words:["if","can","know","you","by","I","Do","pay","card"], ok:"Do you know if I can pay by card"},
+    {ru:"Хотела бы узнать, когда начинается курс.", words:["when","to","know","the","begins","like","I'd","course"], ok:"I'd like to know when the course begins"}
+  ]);
+
+  /* ========== 20. подстановка ========== */
+  drillBlock("dr1", [
+    {f:"Could you tell me where <b>...</b> is?", bank:["the station","the lift","the nearest bank","her office","the bus stop","room 12"]},
+    {f:"Do you know what time <b>...</b>?", bank:["the shop opens","the lesson starts","the bank closes","she finishes work","the next bus leaves","they have lunch"]},
+    {f:"Do you know if <b>...</b>?", bank:["the shop is open","this bus goes to the centre","I can pay by card","she speaks English","the train will be late","they are coming"]},
+    {f:"<b>...</b>, don't you?", bank:["You live near the centre","You work on Saturdays","You know her sister","You take the bus to work","You have classes in the morning","You study at home"]},
+    {f:"<b>...</b>, isn't it?", bank:["Your flight is at seven","The exam is on Friday","It's cold today","The shop is near the station","Her name is Mia","This is the right room"]},
+    {f:"Yes, I do. <b>...</b>", bank:["I live near the park","I work from home","I take the bus every morning","I study in the evening","I have an exam in two weeks","I go there at the weekend"]}
+  ]);
+
+  /* ========== 21. расспрос: университет ========== */
+  listBlock("sp1", [
+    "Спроси, когда начинается курс.",
+    "Спроси, сколько стоит год обучения.",
+    "Спроси, нужен ли экзамен по английскому.",
+    "Спроси, где находится приёмная комиссия.",
+    "Спроси, можно ли подать документы онлайн.",
+    "Спроси, когда они дают ответ."
+  ]);
+
+  /* ========== 22. расспрос: улица ========== */
+  listBlock("sp2", [
+    "Где ближайшая остановка.",
+    "Идёт ли этот автобус в центр.",
+    "Во сколько закрывается музей.",
+    "Сколько стоит билет.",
+    "Можно ли дойти пешком.",
+    "Где тут можно выпить кофе."
+  ]);
+
+  /* ========== 23. хвостики про тебя ========== */
+  listBlock("sp3", [
+    "You live in Moscow, don't you?",
+    "You're learning English for your master's, aren't you?",
+    "You don't like getting up early, do you?",
+    "You take the bus to the centre, don't you?",
+    "Your lessons are in the afternoon, aren't they?",
+    "You can cook, can't you?",
+    "You aren't working this weekend, are you?",
+    "You'll travel next summer, won't you?"
+  ]);
+
+  /* ========== 25. перевод вслух ========== */
+  listBlock("tr1", [
+    "Не подскажете, где станция?",
+    "Не знаешь, во сколько открывается магазин?",
+    "Можно спросить, где ты работаешь?",
+    "Не знаете, идёт ли этот автобус в центр?",
+    "Хотела бы узнать, сколько стоит курс.",
+    "Ты живёшь рядом с центром, да?",
+    "Она работает в школе, правда?",
+    "Они ведь не едут с нами?",
+    "Я опоздала, да?",
+    "Давай возьмём такси, а?"
+  ]);
+
+  /* ========== 26. фразы урока ========== */
+  vocab("voc1", [
+    ["Could you tell me...","не подскажете..."],
+    ["Do you know...","не знаешь..."],
+    ["Can I ask...","можно спросить..."],
+    ["I'd like to know...","хотела бы узнать..."],
+    ["I'm not sure if...","не уверена, ...ли"],
+    ["Have you got any idea...","не представляешь, где..."],
+    ["Do you know if...","не знаешь, ...ли"],
+    ["Could you tell me where it is?","не подскажете, где это?"],
+    ["Do you know what time it starts?","не знаешь, во сколько начало?"],
+    ["Do you know if it's open?","не знаешь, открыто ли?"],
+    ["..., don't you?","...да?"],
+    ["..., doesn't she?","...правда?"],
+    ["..., isn't it?","...так ведь?"],
+    ["..., aren't you?","...да?"],
+    ["..., can't he?","...ведь умеет?"],
+    ["..., won't she?","...позвонит же?"],
+    ["I'm late, aren't I?","я опоздала, да?"],
+    ["Let's go, shall we?","пойдём, а?"],
+    ["Yes, I do. / No, I don't.","да / нет (с обычным глаголом)"],
+    ["Yes, I am. / No, I'm not.","да / нет (с to be)"],
+    ["Yes, I can. / No, I can't.","да / нет (умею)"],
+    ["And you?","а ты?"],
+    ["What about you?","а у тебя как?"],
+    ["Really? Do you?","правда? да ну?"],
+    ["Sorry, could you say that again?","извини, повторишь?"],
+    ["Just a second, let me think.","секунду, дай подумать"]
+  ]);
+})();
+</script>
+
+</body>
+</html>
