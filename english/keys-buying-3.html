@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ответы: Present Simple для байера</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.screen-only{display:none !important}
+    .rev{display:block; background:transparent; padding:2px 0 0; color:var(--soft); font-weight:600}
+    .ans{padding:0 0 6px}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label,.vi,.conj div,.wr{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .vi.pic{align-items:center; gap:10px}
+  .vi .ico{flex:none; width:46px; height:46px; border-radius:10px; background:var(--tile);
+    overflow:hidden; display:block}
+  .vi .ico img{width:100%; height:100%; object-fit:cover; display:block}
+  .vi .sw{flex:none; width:26px; height:26px; border-radius:50%; border:1px solid var(--line)}
+  .vi .txt2{display:flex; flex-direction:column}
+  .vi .txt2 .t{margin-top:1px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .ru-task{position:relative; padding:12px 0 12px 40px; border-bottom:1px solid var(--line); font-size:17px; line-height:1.45}
+  .ru-task:last-child{border-bottom:none}
+  .ru-task .n2{position:absolute; left:0; top:15px; font-size:12px; font-weight:800; color:var(--accent)}
+  .q .line .n{margin-right:8px}
+  .foot .ver{display:inline-block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+  .player{margin:0}
+  .q .line .n{margin-right:8px}
+  .conj.art .p{font-weight:700}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Ключи для меня, ученику не отправлять</div>
+    <h1>Ответы к домашке<em>Present Simple: окончание s, вопрос, отрицание</em></h1>
+    <p>Домашка: <b>buying-homework-3.html</b>. Нумерация заданий совпадает со страницей ученика. Серым - почему именно такая форма, этим можно объяснять прямо на занятии.</p>
+  </div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">01</span>Есть s или нет</h2>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">buys</div><div class="ru">she</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">buy</div><div class="ru">I</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">opens</div><div class="ru">this shop = it</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">check</div><div class="ru">we</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">sends</div><div class="ru">my supplier = he/she</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">deliver</div><div class="ru">they</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">has</div><div class="ru">особый случай</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">need</div><div class="ru">you</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">works</div><div class="ru">Aina = she</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">sell</div><div class="ru">these shops = they</div></div></div>
+  </div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">02</span>Do или does</h2>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">Do</div><div class="ru">you</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">Does</div><div class="ru">this shop = it</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">Do</div><div class="ru">they</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">Does</div><div class="ru">your supplier</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">Do</div><div class="ru">we</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">Does</div><div class="ru">she</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">Do</div><div class="ru">these shops</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Does</div><div class="ru">Aina</div></div></div>
+  </div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">03</span>Don't или doesn't</h2>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">don't</div><div class="ru">I</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">doesn't</div><div class="ru">she</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">don't</div><div class="ru">we</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">doesn't</div><div class="ru">this shop</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">don't</div><div class="ru">they</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">doesn't</div><div class="ru">he</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">don't</div><div class="ru">you</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">doesn't</div><div class="ru">my supplier</div></div></div>
+  </div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">04</span>Найди, где правильно</h2>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">He doesn't answer.</div><div class="ru">не don't</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">Does she work here?</div><div class="ru">после does глагол голый</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">They sell bags.</div><div class="ru">they без s</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">Does this shop deliver?</div><div class="ru">магазин это it</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">My supplier sends photos.</div><div class="ru">поставщик это he или she</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">I don't need it.</div><div class="ru">с I только don't</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">She has two shops.</div><div class="ru">не have</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Does your supplier answer?</div><div class="ru">s уже сидит в does</div></div></div>
+  </div>
+
+  <div class="tag wd">Письменно</div>
+  <h2><span class="num">05</span>Раскрой скобки: кто перед глаголом</h2>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">I sell bags and shoes.</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">She sells dresses.</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">We order every week.</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">He orders online.</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">They check photos.</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">It opens at nine.</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">You want new boots.</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">She wants this skirt.</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">I answer every day.</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">He answers today.</div></div></div>
+  </div>
+
+  <div class="tag wd">Письменно</div>
+  <h2><span class="num">06</span>Раскрой скобки: вместо местоимения имя</h2>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">Aina works as a buyer.</div><div class="ru">имя = she</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">This shop opens at ten.</div><div class="ru">магазин = it</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">My supplier sends orders to Russia.</div><div class="ru">поставщик = he/she</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">Buyers need good photos.</div><div class="ru">байеров много = they</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">My sister buys clothes online.</div><div class="ru">сестра = she</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">These shops sell jewellery.</div><div class="ru">магазинов много = they</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">This supplier delivers every week.</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Olesya and Aina check orders.</div><div class="ru">их двое = they</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">This buyer has ten orders.</div><div class="ru">have превращается в has</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">My supplier pays today.</div></div></div>
+  </div>
+
+  <div class="tag wd">Письменно</div>
+  <h2><span class="num">07</span>Два предложения рядом</h2>
+  <p class="lead">Здесь только вторые предложения, первые в домашке уже готовые.</p>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">My sister orders online.</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">This shop sends photos.</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">She works every day.</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">He needs new shoes.</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">Aina checks orders.</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">She has two shops.</div><div class="ru">не haves</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">This supplier answers today.</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">He wants this bag.</div></div></div>
+  </div>
+
+  <div class="tag wd">Письменно</div>
+  <h2><span class="num">08</span>Напиши по-английски</h2>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">I sell bags. She sells bags.</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">We order every week. He orders every week.</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">I send photos. My supplier sends photos.</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">They check orders. She checks orders.</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">I work as a buyer. My sister works as a buyer.</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">This shop opens at nine. These shops open at nine.</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">I need new shoes. She needs new shoes.</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">I have ten orders. She has ten orders.</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">I pay today. He pays today.</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">We deliver to Russia. This shop delivers to Russia.</div></div></div>
+  </div>
+
+  <div class="tag sp">Голосовым</div>
+  <h2><span class="num">09</span>Проговори вслух и запиши</h2>
+  <p class="lead">Тут не ответ, а образец: примерно так это должно звучать. Своё содержание у неё будет другое, важны формы.</p>
+  <div class="card">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">I buy clothes and jewellery. I send photos to my supplier. I check orders every day. I order online. I pay by card.</div><div class="ru">пять предложений про себя, s нигде нет</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">She buys dresses. She works in a shop. She sends photos. She checks orders. She has two shops.</div><div class="ru">тут s в каждом, и has вместо have</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">Do you have this in black? Do you send to Russia? Do you deliver? Does this shop open at ten? Does your supplier answer every day?</div><div class="ru">после do и does глагол голый</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">I don't need small sizes. I don't sell shoes. She doesn't answer today. This shop doesn't deliver. My supplier doesn't send photos.</div><div class="ru">тот же помощник, что и в вопросе</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">This shop opens at ten. It sells clothes and jewellery. It delivers to Russia.</div><div class="ru">магазин это it, значит s везде</div></div></div>
+  </div>
+
+  <div class="hw">
+    <p><b>На что смотреть в её ответе</b></p>
+    <p>1. s после имени и после my supplier - это её главная дыра, в шестом задании она вылезет первой.</p>
+    <p>2. Голый глагол после does и doesn't: Does she work, а не Does she works.</p>
+    <p>3. has вместо have у he, she и it.</p>
+    <p>4. Отсутствие s у they, buyers, these shops - лишняя s там тоже ошибка.</p>
+    <p class="small">Если ошибок в пятом и шестом задании почти нет, а в восьмом много - проблема не в правиле, а в скорости сборки фразы. Тогда на занятии гоняем перевод парами вслух, а не новые правила.</p>
+  </div>
+
+  <div class="foot">Ответы &middot; Present Simple для байера<span class="ver">собрано 12.12.2026, 19:43</span></div>
+
+</div>
+</body>
+</html>
