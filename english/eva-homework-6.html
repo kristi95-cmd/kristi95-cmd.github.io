@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 6. There is / there are</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  h3{font-size:16px; font-weight:800; margin:0 0 8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+
+  .rule{display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--line)}
+  .rule:last-child{border-bottom:none}
+  .rule .w{min-width:112px; font-weight:800; color:var(--deep); font-size:15px}
+  .rule .d{flex:1; font-size:16px; color:var(--soft)}
+  .rule .d b{color:var(--ink)}
+
+  .chain{padding:14px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .chain:last-child{border-bottom:none}
+  .chain .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:5px; margin-right:4px}
+  .chain .t{flex:1}
+  .chain .t div{font-size:18px; font-weight:600; margin:0 0 5px}
+  .chain .t div:last-child{margin-bottom:0}
+
+  .pair{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .pair:last-child{border-bottom:none}
+  .pair .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .pair .t{flex:1; font-size:18px; font-weight:600}
+  .pair .t .q{display:block}
+  .pair .t .a{display:block; color:var(--soft); font-weight:500; margin-top:3px}
+
+  .must{margin:0; padding-left:20px}
+  .must li{margin:7px 0; font-size:17px}
+  .must li b{color:var(--deep)}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .say{background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0 0}
+  .say p{margin:0; font-size:16px; color:var(--soft)}
+  .say p b{color:var(--ink)}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:26px 0 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px; margin:0}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.rd{background:#f0f6ee; color:#3c6b2f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.vo{background:#fbf0e6; color:#8a5a1f}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .chain .t div, .pair .t{font-size:17px}
+    .rule{flex-direction:column; gap:3px}
+    .rule .w{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; домашка к уроку 6</div>
+    <h1>Что где есть<em>перевод и говорение</em></h1>
+    <p>Переводы с русского письменно, в конце одно голосовое про свою комнату.</p>
+  </div>
+
+  <div class="tag">перед работой</div>
+  <h2><span class="num">01</span>На чём чаще всего спотыкаются</h2>
+  <p class="lead">Прочитай один раз перед заданиями, подглядывать сюда по ходу можно.</p>
+
+  <div class="card">
+    <div class="rule"><div class="w">there is</div><div class="d">одна штука или то, что не считается: <b>There is a swimming pool in the hotel.</b> <b>There is sand everywhere.</b></div></div>
+    <div class="rule"><div class="w">there are</div><div class="d">две и больше: <b>There are two restaurants in the hotel.</b></div></div>
+    <div class="rule"><div class="w">some</div><div class="d">в утверждении, когда сколько именно неважно: <b>There are some towels in the bathroom.</b></div></div>
+    <div class="rule"><div class="w">any</div><div class="d">в вопросе и в отрицании: <b>Are there any towels in the bathroom?</b> <b>There aren&rsquo;t any towels in the bathroom.</b></div></div>
+    <div class="rule"><div class="w">a lot of</div><div class="d">много, и с тем, что считается, и с тем, что нет: <b>a lot of guests</b>, <b>a lot of sand</b>. Связку выбирай по слову после неё: <b>There are a lot of guests</b>, но <b>There is a lot of sand</b>.</div></div>
+    <div class="rule"><div class="w">it is / they are</div><div class="d">про вещь, которую уже назвали: сначала <b>There is a pool behind the hotel</b>, дальше про неё <b>It is open until ten</b>.</div></div>
+    <div class="rule"><div class="w">this / these</div><div class="d">когда показываешь на вещь рядом с собой: <b>This is my room key. These are my sunglasses.</b></div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">02</span>Цепочки по три предложения</h2>
+  <p class="lead">Переводи цепочку целиком, по три строчки подряд. Внутри одной цепочки связки разные: где-то <b>there is</b>, где-то <b>it is</b> или <b>these are</b> - это и есть главное в задании.</p>
+
+  <div class="card">
+    <div class="chain"><div class="n">1</div><div class="t">
+      <div>В моей комнате есть стол и два стула.</div>
+      <div>На столе ноутбук.</div>
+      <div>Это мой рабочий ноутбук.</div>
+    </div></div>
+    <div class="chain"><div class="n">2</div><div class="t">
+      <div>В нашей квартире много растений.</div>
+      <div>Эти растения на кухне.</div>
+      <div>Они из Таиланда.</div>
+    </div></div>
+    <div class="chain"><div class="n">3</div><div class="t">
+      <div>В холодильнике есть молоко?</div>
+      <div>Нет, молока нет.</div>
+      <div>Но есть немного сока.</div>
+    </div></div>
+    <div class="chain"><div class="n">4</div><div class="t">
+      <div>В моём районе много кафе.</div>
+      <div>Рядом с домом есть аптека.</div>
+      <div>Она напротив супермаркета.</div>
+    </div></div>
+    <div class="chain"><div class="n">5</div><div class="t">
+      <div>В комнате нет стульев.</div>
+      <div>Но там есть большой диван.</div>
+      <div>Это новый диван.</div>
+    </div></div>
+    <div class="chain"><div class="n">6</div><div class="t">
+      <div>На балконе много цветов.</div>
+      <div>Эти цветы мои.</div>
+      <div>Они жёлтые и белые.</div>
+    </div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">03</span>Вопрос и короткий ответ</h2>
+  <p class="lead">Переводи обе строчки. Ответ короткий, целое предложение писать не надо: <b>Yes, there is.</b> или <b>No, there aren't.</b></p>
+
+  <div class="card">
+    <div class="pair"><div class="n">1</div><div class="t">
+      <span class="q">В твоей сумке есть деньги?</span>
+      <span class="a">Да, немного есть.</span>
+    </div></div>
+    <div class="pair"><div class="n">2</div><div class="t">
+      <span class="q">В доме есть лифт?</span>
+      <span class="a">Нет, лифта нет.</span>
+    </div></div>
+    <div class="pair"><div class="n">3</div><div class="t">
+      <span class="q">На улице есть люди?</span>
+      <span class="a">Да, там много людей.</span>
+    </div></div>
+    <div class="pair"><div class="n">4</div><div class="t">
+      <span class="q">В чашке есть чай?</span>
+      <span class="a">Нет, но есть немного воды.</span>
+    </div></div>
+    <div class="pair"><div class="n">5</div><div class="t">
+      <span class="q">Сколько комнат в твоей квартире?</span>
+      <span class="a">Три комнаты и большая кухня.</span>
+    </div></div>
+    <div class="pair"><div class="n">6</div><div class="t">
+      <span class="q">Сколько сахара в кофе?</span>
+      <span class="a">Нисколько.</span>
+    </div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">04</span>Нет, не так</h2>
+  <p class="lead">Два предложения подряд: сначала отрицание, потом как на самом деле.</p>
+
+  <div class="card">
+    <div class="chain"><div class="n">1</div><div class="t">
+      <div>В моей комнате нет телевизора.</div>
+      <div>Там есть большое зеркало.</div>
+    </div></div>
+    <div class="chain"><div class="n">2</div><div class="t">
+      <div>В этом кафе нет свободных столиков.</div>
+      <div>Но на улице есть два столика.</div>
+    </div></div>
+    <div class="chain"><div class="n">3</div><div class="t">
+      <div>На кухне нет посудомойки.</div>
+      <div>Это старая квартира.</div>
+    </div></div>
+    <div class="chain"><div class="n">4</div><div class="t">
+      <div>В моём районе нет метро.</div>
+      <div>Но там много автобусов.</div>
+    </div></div>
+    <div class="chain"><div class="n">5</div><div class="t">
+      <div>В бутылке нет воды.</div>
+      <div>В холодильнике есть немного сока.</div>
+    </div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">05</span>Пять предложений про свой дом</h2>
+  <p class="lead">Своими словами, без перевода.</p>
+
+  <div class="card">
+    <ul class="must">
+      <li>что есть <b>в твоей комнате</b>, два предмета в одном предложении</li>
+      <li>чего в комнате <b>нет</b></li>
+      <li>чего <b>много</b> в твоей квартире или в районе</li>
+      <li>один вопрос <b>про мою квартиру</b>, который ты бы мне задала</li>
+      <li>одна вещь рядом с тобой прямо сейчас: назови её и скажи про неё ещё что-нибудь</li>
+    </ul>
+    <p class="small">В последнем пункте должно получиться два предложения: сначала показываешь на вещь, потом говоришь про неё. Образец: <b>This is my umbrella. It is very small.</b></p>
+  </div>
+
+  <div class="tag vo">голосовым</div>
+  <h2><span class="num">06</span>Минута про комнату, в которой сидишь</h2>
+  <p class="lead">Одно голосовое, примерно минута. Оглядись вокруг и просто рассказывай.</p>
+
+  <div class="card">
+    <p>Что должно прозвучать:</p>
+    <ul class="must">
+      <li>три раза <b>there is</b> или <b>there are</b></li>
+      <li>один раз <b>a lot of</b></li>
+      <li>один раз <b>some</b> и один раз <b>any</b></li>
+      <li>два раза <b>this is</b> или <b>these are</b> - про то, до чего можешь дотянуться рукой</li>
+      <li>два раза <b>it is</b> или <b>they are</b> - про вещь, которую только что назвала</li>
+    </ul>
+    <div class="say">
+      <p>Порядок простой: сначала <b>там есть то-то</b>, потом <b>вот это</b>, потом <b>оно такое-то</b>. Начни с того, что видишь первым, и иди по комнате глазами.</p>
+    </div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задания 02, 03, 04 и 05. Номера пиши, как здесь.</p>
+    <p><b>Голосовым</b> - задание 06, одно сообщение на минуту.</p>
+    <p class="small">Задание 01 читаешь и не присылаешь.</p>
+  </div>
+
+  <div class="foot">Домашка к уроку 6 &middot; there is / there are, some, any, a lot of, this / these, it is / they are
+    <span class="ver">обновлено 13.12.2026</span></div>
+
+</div>
+
+</body>
+</html>
