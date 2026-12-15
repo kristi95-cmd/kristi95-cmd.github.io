@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка: вопрос и короткий ответ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.screen-only{display:none !important}
+    .rev{display:block; background:transparent; padding:2px 0 0; color:var(--soft); font-weight:600}
+    .ans{padding:0 0 6px}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label,.vi,.conj div,.wr{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .vi.pic{align-items:center; gap:10px}
+  .vi .ico{flex:none; width:46px; height:46px; border-radius:10px; background:var(--tile);
+    overflow:hidden; display:block}
+  .vi .ico img{width:100%; height:100%; object-fit:cover; display:block}
+  .vi .sw{flex:none; width:26px; height:26px; border-radius:50%; border:1px solid var(--line)}
+  .vi .txt2{display:flex; flex-direction:column}
+  .vi .txt2 .t{margin-top:1px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .ru-task{position:relative; padding:12px 0 12px 40px; border-bottom:1px solid var(--line); font-size:17px; line-height:1.45}
+  .ru-task:last-child{border-bottom:none}
+  .ru-task .n2{position:absolute; left:0; top:15px; font-size:12px; font-weight:800; color:var(--accent)}
+  .q .line .n{margin-right:8px}
+  .foot .ver{display:inline-block; margin:6px 0 0 8px; font-size:12px; opacity:.6; font-weight:600}
+  .player{margin:0}
+  .q .line .n{margin-right:8px}
+  .conj.art .p{font-weight:700}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Домашка после урока про вопрос</div>
+    <h1>Вопрос и короткий ответ<em>do, does и связка</em></h1>
+    <p>Задания с кнопками ты делаешь прямо здесь, сразу видно, верно или нет, присылать их не надо. Дальше идут письменные и одно голосовое - вот их присылаешь мне.</p>
+  </div>
+
+  <div class="tag">Шпаргалка</div>
+  <h2><span class="num">00</span>Если забыла, смотри сюда</h2>
+  <p class="lead">Открываешь, когда нужно. Задания начинаются ниже.</p>
+  <div class="card">
+    <h3>Вопрос с обычным глаголом</h3>
+    <div class="conj">
+      <div class="p">Do</div><div class="v">I, you, we, they</div><div class="r">Do you want this coat?</div>
+      <div class="p">Does</div><div class="v">he, she, it</div><div class="r">Does she want this coat?</div>
+    </div>
+    <p>После <b>do</b> и <b>does</b> глагол стоит голый, без s: помощник забрал её себе.</p>
+
+    <h3>Короткий ответ</h3>
+    <div class="conj">
+      <div class="p">Do they order online?</div><div class="v">&rarr;</div><div class="r">Yes, they do. / No, they don't.</div>
+      <div class="p">Does he buy jewellery?</div><div class="v">&rarr;</div><div class="r">Yes, he does. / No, he doesn't.</div>
+      <div class="p">Is this bag new?</div><div class="v">&rarr;</div><div class="r">Yes, it is. / No, it isn't.</div>
+    </div>
+    <p>Отвечаешь тем же словом, с которого начался вопрос.</p>
+
+    <h3>Два способа спросить одно и то же</h3>
+    <div class="conj">
+      <div class="p">Are these socks in stock?</div><div class="v">&rarr;</div><div class="r">Yes, they are.</div>
+      <div class="p">Do you have these socks in stock?</div><div class="v">&rarr;</div><div class="r">Yes, we do.</div>
+    </div>
+    <p>Вперёд выходит тот глагол, который уже есть в предложении.</p>
+  </div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">01</span>Do или does</h2>
+  <p class="lead">Посмотри, кто стоит сразу за пропуском.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">02</span>Ответь коротко</h2>
+  <p class="lead">Рядом с вопросом стоит, какой ответ нужен: да или нет.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">03</span>Связка или помощник</h2>
+  <p class="lead">Выбери, с чего начинается вопрос.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag pr">Кнопками</div>
+  <h2><span class="num">04</span>Найди, где правильно</h2>
+  <p class="lead">В одном варианте ошибка.</p>
+  <div class="card" id="ex4"></div>
+
+  <div class="tag wd">Письменно</div>
+  <h2><span class="num">05</span>Собери вопрос из слов</h2>
+  <p class="lead">Слова стоят вразброс. Напиши вопрос целиком и поставь знак вопроса.</p>
+  <div class="note"><b>Образец.</b> Are / small / these bags &rarr; <b>Are these bags small?</b><br>
+  Do / pay / you / by card &rarr; <b>Do you pay by card?</b></div>
+  <div class="card">
+    <div class="ru-task"><span class="n2">01</span>send / Does / your supplier / photos</div>
+    <div class="ru-task"><span class="n2">02</span>you / Do / small sizes / have</div>
+    <div class="ru-task"><span class="n2">03</span>these boots / Are / leather</div>
+    <div class="ru-task"><span class="n2">04</span>this shop / Does / to Russia / deliver</div>
+    <div class="ru-task"><span class="n2">05</span>they / Do / every week / order</div>
+    <div class="ru-task"><span class="n2">06</span>new / these dresses / Are</div>
+    <div class="ru-task"><span class="n2">07</span>she / Does / in a shop / work</div>
+    <div class="ru-task"><span class="n2">08</span>in stock / this skirt / Is</div>
+  </div>
+
+  <div class="tag wd">Письменно</div>
+  <h2><span class="num">06</span>Сделай из предложения вопрос</h2>
+  <p class="lead">К каждому предложению напиши вопрос и короткий ответ «да».</p>
+  <div class="note"><b>Образец.</b> She works in a shop. &rarr; <b>Does she work in a shop? Yes, she does.</b><br>
+  This shop is new. &rarr; <b>Is this shop new? Yes, it is.</b></div>
+  <div class="card">
+    <div class="ru-task"><span class="n2">01</span>They deliver to Russia.</div>
+    <div class="ru-task"><span class="n2">02</span>This shop sells bags.</div>
+    <div class="ru-task"><span class="n2">03</span>He answers every day.</div>
+    <div class="ru-task"><span class="n2">04</span>You check orders.</div>
+    <div class="ru-task"><span class="n2">05</span>This coat is new.</div>
+    <div class="ru-task"><span class="n2">06</span>These boots are leather.</div>
+    <div class="ru-task"><span class="n2">07</span>My supplier sends photos.</div>
+    <div class="ru-task"><span class="n2">08</span>We pay by card.</div>
+  </div>
+
+  <div class="tag wd">Письменно</div>
+  <h2><span class="num">07</span>Напиши по-английски</h2>
+  <p class="lead">В каждом пункте две фразы. Пиши обе.</p>
+  <div class="note"><b>Образец.</b> Эта сумка чёрная? У вас есть эта сумка в чёрном? &rarr; <b>Is this bag black? Do you have this bag in black?</b></div>
+  <div class="card">
+    <div class="ru-task"><span class="n2">01</span>Эти туфли кожаные? У вас есть кожаные туфли?</div>
+    <div class="ru-task"><span class="n2">02</span>Эти платья новые? Вы продаёте новые платья?</div>
+    <div class="ru-task"><span class="n2">03</span>Эта юбка в наличии? У вас есть эта юбка?</div>
+    <div class="ru-task"><span class="n2">04</span>Твой поставщик в Турции? Твой поставщик отправляет фото?</div>
+    <div class="ru-task"><span class="n2">05</span>Эти серьги золотые? Вы продаёте золотые серьги?</div>
+    <div class="ru-task"><span class="n2">06</span>Вы отправляете каждую неделю? Да, отправляем.</div>
+    <div class="ru-task"><span class="n2">07</span>Она работает в магазине? Нет, не работает.</div>
+    <div class="ru-task"><span class="n2">08</span>Этот магазин доставляет? Да, доставляет.</div>
+  </div>
+
+  <div class="tag sp">Голосовым</div>
+  <h2><span class="num">08</span>Спроси вслух и запиши</h2>
+  <p class="lead">Одно голосовое сообщение, пункты подряд. Представь, что пишешь поставщику.</p>
+  <div class="card">
+    <div class="ru-task"><span class="n2">01</span>Спроси у поставщика про наличие и про размеры. Начинай с <b>Do you</b>.</div>
+    <div class="ru-task"><span class="n2">02</span>Спроси у него же про доставку и про фото. Тоже <b>Do you</b>.</div>
+    <div class="ru-task"><span class="n2">03</span>Спроси про магазин: что он продаёт, куда доставляет, работает ли сегодня. Начинай с <b>Does this shop</b>.</div>
+    <div class="ru-task"><span class="n2">04</span>Спроси про самого поставщика, как про человека: <b>Does he</b> или <b>Does she</b>.</div>
+    <div class="ru-task"><span class="n2">05</span>Спроси про вещи, какие они: <b>Is this</b> и <b>Are these</b>.</div>
+    <div class="ru-task"><span class="n2">06</span>Теперь ответь на свои вопросы сама, коротко: сначала да, потом нет.</div>
+  </div>
+
+  <div class="hw">
+    <p><b>Что прислать мне</b></p>
+    <p><b>Текстом, одним сообщением</b> - задания с пятого по седьмое.</p>
+    <p><b>Голосовым сообщением</b> - восьмое задание, пункты подряд.</p>
+    <p class="small">Задания с первого по четвёртое ты делаешь кнопками прямо здесь, на странице. Присылать их не нужно.</p>
+  </div>
+
+  <div class="foot">Домашка &middot; вопрос и короткий ответ<span class="ver">обновлено 15.12.2026</span></div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  choiceBlock("ex1", [
+    {stem:'___ you work with Turkey?', opts:["Do","Does"], ok:0, why:"You берёт do"},
+    {stem:'___ your supplier send photos every week?', opts:["Do","Does"], ok:1, why:"Поставщик это he или she"},
+    {stem:'___ this shop have small sizes?', opts:["Do","Does"], ok:1, why:"Магазин это it"},
+    {stem:'___ they check orders?', opts:["Does","Do"], ok:1, why:"They берёт do"},
+    {stem:'___ Aina pay by card?', opts:["Does","Do"], ok:0, why:"Aina это she"},
+    {stem:'___ we need new photos?', opts:["Do","Does"], ok:0, why:"We берёт do"},
+    {stem:'___ these shops deliver to Russia?', opts:["Does","Do"], ok:1, why:"Магазинов много, значит they"},
+    {stem:'___ he answer fast?', opts:["Do","Does"], ok:1, why:"He берёт does"}
+  ]);
+
+  choiceBlock("ex2", [
+    {stem:'Do you have these boots in black? Да.', opts:["Yes, we do.","Yes, we are."], ok:0, why:"Вопрос начался с do, им и отвечаем"},
+    {stem:'Are these bags new? Да.', opts:["Yes, they do.","Yes, they are."], ok:1, why:"Вопрос с are, значит и ответ с are"},
+    {stem:'Does your supplier deliver to Russia? Нет.', opts:["No, he doesn't.","No, he isn't."], ok:0, why:"Вопрос с does"},
+    {stem:'Do they open today? Да.', opts:["Yes, they open.","Yes, they do."], ok:1, why:"Коротким ответом, не целой фразой"},
+    {stem:'Is this skirt in stock? Нет.', opts:["No, it isn't.","No, it doesn't."], ok:0, why:"Вопрос с is"},
+    {stem:'Does she check orders every day? Да.', opts:["Yes, she is.","Yes, she does."], ok:1, why:"Вопрос с does, ответ does"},
+    {stem:'Are these shoes leather? Нет.', opts:["No, they don't.","No, they aren't."], ok:1, why:"Снова связка"},
+    {stem:'Do you send photos every week? Да.', opts:["Yes, we do.","Yes, we send."], ok:0, why:"Только помощник, глагол не повторяем"}
+  ]);
+
+  choiceBlock("ex3", [
+    {stem:'___ this coat leather?', opts:["Is","Does"], ok:0, why:"Про саму вещь, какая она"},
+    {stem:'___ you have this coat in black?', opts:["Are","Do"], ok:1, why:"Есть have, значит помощник"},
+    {stem:'___ these boots new?', opts:["Are","Do"], ok:0, why:"Это какие они"},
+    {stem:'___ this shop sell jewellery?', opts:["Is","Does"], ok:1, why:"Sell это действие"},
+    {stem:'___ these dresses in stock?', opts:["Are","Do"], ok:0, why:"Дальше нет глагола, значит связка"},
+    {stem:'___ she work with small shops?', opts:["Is","Does"], ok:1, why:"Work это действие"},
+    {stem:'___ this bag small?', opts:["Is","Does"], ok:0, why:"Свойство вещи"},
+    {stem:'___ they deliver every week?', opts:["Are","Do"], ok:1, why:"Deliver это действие"}
+  ]);
+
+  choiceBlock("ex4", [
+    {stem:'Где правильно?', opts:["Do she have my size?","Does she have my size?"], ok:1, why:"She берёт does"},
+    {stem:'Где правильно?', opts:["Yes, she does.","Yes, she do."], ok:0, why:"У she помощник тоже с s"},
+    {stem:'Где правильно?', opts:["Are these bags leather?","Do these bags leather?"], ok:0, why:"Действия нет, значит связка"},
+    {stem:'Где правильно?', opts:["No, it don't.","No, it doesn't."], ok:1, why:"It берёт doesn't"},
+    {stem:'Где правильно?', opts:["Does this shop opens today?","Does this shop open today?"], ok:1, why:"После does глагол голый"},
+    {stem:'Где правильно?', opts:["Are these dresses new? - Yes, they do.","Are these dresses new? - Yes, they are."], ok:1, why:"Ответ тем же словом, что и вопрос"},
+    {stem:'Где правильно?', opts:["Do you have these shoes? - Yes, we do.","Do you have these shoes? - Yes, we are."], ok:0, why:"Вопрос с do, ответ do"},
+    {stem:'Где правильно?', opts:["Is this coat new?","Does this coat new?"], ok:0, why:"Какой он, действия нет"}
+  ], true);
+
+})();
+</script>
+</body>
+</html>
