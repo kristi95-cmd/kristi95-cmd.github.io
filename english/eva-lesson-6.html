@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 6. Что было</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px; margin-right:8px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .q .line .n{margin-right:8px}
+  .n2{margin-right:10px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  .frame{padding:12px 0; border-bottom:1px solid var(--line)}
+  .frame:last-child{border-bottom:none}
+  .frame .f{font-size:18px; font-weight:700; color:var(--deep)}
+  .frame .bank{font-size:14px; color:var(--soft); margin-top:5px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:inline-block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .rules{width:100%; border-collapse:collapse; font-size:15px; background:#fff;
+    border:1px solid var(--line); line-height:1.45; margin:10px 0}
+  .rules thead th{background:var(--deep); color:#fff; text-align:left; font-weight:700;
+    font-size:14px; padding:13px 12px; border-right:1px solid rgba(255,255,255,.25)}
+  .rules thead th:last-child{border-right:none}
+  .rules td{padding:14px 12px; border-top:1px solid var(--line); border-right:1px solid var(--line);
+    vertical-align:middle; color:var(--ink)}
+  .rules td:last-child{border-right:none}
+  .rules td.ex{font-style:italic; color:var(--deep)}
+  .rules td.a{color:var(--accent); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules td.no{color:var(--mute); font-weight:800; white-space:nowrap; font-style:normal}
+  .rules.forms td.no{white-space:normal}
+  .rules .grp td{background:var(--tile); color:var(--deep); font-weight:800; font-size:12px;
+    letter-spacing:.07em; text-transform:uppercase; padding:9px 12px; font-style:normal}
+  .rules caption{caption-side:top; text-align:left; font-weight:800; font-size:16px;
+    color:var(--ink); padding:0 0 8px}
+  @media (max-width:420px){ .rules{font-size:14px} .rules td{padding:11px 7px} .rules thead th{padding:11px 7px; font-size:13px}
+    .rules.forms{table-layout:fixed}
+    .rules.forms td{font-size:13px; line-height:1.35; padding:10px 6px}
+    .rules.forms td:first-child{width:24%}
+    .rules.forms td:nth-child(2){width:36%}
+    .rules.forms td:nth-child(3){width:40%} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+</style></head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; урок 6</div>
+    <h1>Что было<em>Past Simple: вчера, на прошлой неделе, в прошлом году</em></h1>
+    <p>Сегодня учимся рассказывать то, что уже случилось: поездку, вчерашний день, историю про работу. До этого мы говорили про настоящее и про будущее, прошлого не трогали совсем. Это последнее большое время, без которого разговор не получается.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>&rarr;</span><div>Рассказываешь поездку: <b>I went to Thailand last year. I stayed there for two weeks.</b></div></div>
+    <div class="goal"><span>&rarr;</span><div>Спрашиваешь и отвечаешь: <b>Did you like it? - Yes, I did.</b></div></div>
+    <div class="goal"><span>&rarr;</span><div>Не говоришь <b>didn't went</b> и не путаешь <b>was</b> с <b>did</b>.</div></div>
+  </div>
+
+  <div class="note"><b>Зачем это именно тебе.</b> Любой разговор про себя рано или поздно уходит в прошлое: где была, что закончила, почему переехала. Сейчас ты в таких местах перескакиваешь в настоящее, и получается «I live in Moscow and now I live in Bali» вместо нормальной истории.</div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">01</span>Одно прошедшее вместо трёх русских</h2>
+  <p class="lead">По-русски у одного глагола несколько прошедших форм: ходила, сходила, пошла. В английском на все эти случаи одна форма, и выбирать между ними не нужно.</p>
+
+  <table class="rules">
+    <thead><tr><th>По-русски</th><th>По-английски</th></tr></thead>
+    <tbody>
+      <tr><td>Я ходила в спортзал.</td><td class="a">I went to the gym.</td></tr>
+      <tr><td>Я сходила в спортзал.</td><td class="a">I went to the gym.</td></tr>
+      <tr><td>Я пошла в спортзал.</td><td class="a">I went to the gym.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="lead">Форма одна и для <b>я</b>, и для <b>она</b>, и для <b>они</b>. Никаких окончаний по лицам, как в настоящем: <b>-s</b> в прошедшем нет вообще.</p>
+
+  <div class="form">I worked <span class="plus">|</span> he worked <span class="plus">|</span> we worked <span class="plus">|</span> they worked
+    <span class="ex">одна форма на всех</span>
+  </div>
+
+  <h2><span class="num">02</span>Was и were: это твои am, is, are</h2>
+  <p class="lead">Начинаем с того, что ты уже знаешь. У <b>am</b>, <b>is</b> и <b>are</b> есть прошедшее, и оно всего из двух слов.</p>
+
+  <table class="rules">
+    <thead><tr><th>Сейчас</th><th>Тогда</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">I am tired.</td><td class="a">I was tired.</td></tr>
+      <tr><td class="ex">He is at work.</td><td class="a">He was at work.</td></tr>
+      <tr><td class="ex">It is cold.</td><td class="a">It was cold.</td></tr>
+      <tr><td class="ex">We are at home.</td><td class="a">We were at home.</td></tr>
+      <tr><td class="ex">You are late.</td><td class="a">You were late.</td></tr>
+      <tr><td class="ex">They are my friends.</td><td class="a">They were my friends.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="form">I, he, she, it <span class="plus">&rarr;</span> was <span class="plus">|</span> you, we, they <span class="plus">&rarr;</span> were</div>
+
+  <p class="lead">То же самое с твоим <b>there is</b> и <b>there are</b>, которые мы разобрали на прошлом занятии.</p>
+
+  <table class="rules">
+    <thead><tr><th>Сейчас</th><th>Тогда</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">There is a cafe here.</td><td class="a">There was a cafe here.</td></tr>
+      <tr><td class="ex">There are a lot of people.</td><td class="a">There were a lot of people.</td></tr>
+      <tr><td class="ex">There isn't any coffee.</td><td class="a">There wasn't any coffee.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">03</span>Правильные глаголы: просто прибавь -ed</h2>
+  <p class="lead">Большинство глаголов в прошедшем получают <b>-ed</b>, и всё.</p>
+
+  <div class="form">work <span class="plus">&rarr;</span> worked <span class="plus">|</span> stay <span class="plus">&rarr;</span> stayed <span class="plus">|</span> want <span class="plus">&rarr;</span> wanted
+    <span class="ex">I worked at a bank. &middot; We stayed at a hotel.</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Глагол</th><th>Прошедшее</th><th>В предложении</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">work</td><td class="a">worked</td><td>I worked from home yesterday.</td></tr>
+      <tr><td class="ex">live</td><td class="a">lived</td><td>She lived in Moscow.</td></tr>
+      <tr><td class="ex">stay</td><td class="a">stayed</td><td>We stayed there for a week.</td></tr>
+      <tr><td class="ex">watch</td><td class="a">watched</td><td>I watched a film on the plane.</td></tr>
+      <tr><td class="ex">book</td><td class="a">booked</td><td>I booked the tickets in August.</td></tr>
+      <tr><td class="ex">rent</td><td class="a">rented</td><td>They rented a scooter.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">04</span>Как это звучит</h2>
+  <p class="lead">Пишется <b>-ed</b> всегда одинаково, а читается тремя способами. Специально учить не нужно, просто послушай себя: язык сам выбирает лёгкий вариант.</p>
+
+  <table class="rules">
+    <thead><tr><th>Звучит как</th><th>Когда</th><th>Примеры</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">т</td><td>после глухого звука</td><td class="a">worked, booked, watched, stopped</td></tr>
+      <tr><td class="ex">д</td><td>после звонкого звука и гласной</td><td class="a">stayed, lived, played, called</td></tr>
+      <tr><td class="ex">ид</td><td>только после t и d</td><td class="a">wanted, rented, needed, started</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">Лишний слог появляется только в третьей строчке. <b>worked</b> - это один слог, не «воркед».</div>
+
+  <h2><span class="num">05</span>Что меняется в написании</h2>
+  <p class="lead">Четыре случая, когда <b>-ed</b> прибавляется не просто так.</p>
+
+  <table class="rules">
+    <thead><tr><th>Правило</th><th>Было</th><th>Стало</th></tr></thead>
+    <tbody>
+      <tr><td>кончается на -e, прибавляем только -d</td><td class="ex">like, live, move</td><td class="a">liked, lived, moved</td></tr>
+      <tr><td>согласная + y, меняем на -ied</td><td class="ex">study, try, carry</td><td class="a">studied, tried, carried</td></tr>
+      <tr><td>гласная + y, ничего не меняем</td><td class="ex">stay, play, enjoy</td><td class="a">stayed, played, enjoyed</td></tr>
+      <tr><td>короткий слог, удваиваем согласную</td><td class="ex">stop, plan, travel</td><td class="a">stopped, planned, travelled</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">06</span>Неправильные глаголы</h2>
+  <p class="lead">Самые частые глаголы в прошедшем выглядят по-своему, и их просто запоминают. Вот те, без которых не обойтись тебе: поездки, работа, учёба.</p>
+
+  <table class="rules">
+    <thead><tr><th>Глагол</th><th>Прошедшее</th><th>Глагол</th><th>Прошедшее</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">go</td><td class="a">went</td><td class="ex">have</td><td class="a">had</td></tr>
+      <tr><td class="ex">take</td><td class="a">took</td><td class="ex">get</td><td class="a">got</td></tr>
+      <tr><td class="ex">come</td><td class="a">came</td><td class="ex">see</td><td class="a">saw</td></tr>
+      <tr><td class="ex">make</td><td class="a">made</td><td class="ex">do</td><td class="a">did</td></tr>
+      <tr><td class="ex">say</td><td class="a">said</td><td class="ex">tell</td><td class="a">told</td></tr>
+      <tr><td class="ex">buy</td><td class="a">bought</td><td class="ex">pay</td><td class="a">paid</td></tr>
+      <tr><td class="ex">eat</td><td class="a">ate</td><td class="ex">drink</td><td class="a">drank</td></tr>
+      <tr><td class="ex">fly</td><td class="a">flew</td><td class="ex">drive</td><td class="a">drove</td></tr>
+      <tr><td class="ex">find</td><td class="a">found</td><td class="ex">meet</td><td class="a">met</td></tr>
+      <tr><td class="ex">leave</td><td class="a">left</td><td class="ex">spend</td><td class="a">spent</td></tr>
+      <tr><td class="ex">write</td><td class="a">wrote</td><td class="ex">read</td><td class="a">read</td></tr>
+      <tr><td class="ex">know</td><td class="a">knew</td><td class="ex">think</td><td class="a">thought</td></tr>
+      <tr><td class="ex">give</td><td class="a">gave</td><td class="ex">sleep</td><td class="a">slept</td></tr>
+      <tr><td class="ex">lose</td><td class="a">lost</td><td class="ex">wake up</td><td class="a">woke up</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>read</b> пишется одинаково, а звучит по-разному: сейчас «рид», в прошедшем «ред».</div>
+
+  <h2><span class="num">07</span>Отрицание: didn't и первая форма</h2>
+  <p class="lead">Здесь главная ловушка всего урока. Прошедшее уже сидит в слове <b>didn't</b>, поэтому сам глагол возвращается в обычный вид.</p>
+
+  <div class="wrong-right">
+    <div class="wr n">I didn't went to the office.<small>прошедшее дважды, так нельзя</small></div>
+    <div class="wr y">I didn't go to the office.<small>didn't уже сказал, что это прошлое</small></div>
+  </div>
+
+  <div class="form">didn't <span class="plus">+</span> глагол без изменений
+    <span class="ex">I didn't see him. &middot; She didn't call me. &middot; We didn't have time.</span>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Утверждение</th><th>Отрицание</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">I booked a taxi.</td><td class="a">I didn't book a taxi.</td></tr>
+      <tr><td class="ex">She took the bus.</td><td class="a">She didn't take the bus.</td></tr>
+      <tr><td class="ex">They paid for the room.</td><td class="a">They didn't pay for the room.</td></tr>
+      <tr><td class="ex">We had breakfast.</td><td class="a">We didn't have breakfast.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">08</span>Вопрос: did и первая форма</h2>
+  <p class="lead">То же самое правило: прошедшее один раз, в слове <b>did</b>.</p>
+
+  <div class="form">did <span class="plus">+</span> кто <span class="plus">+</span> глагол без изменений
+    <span class="ex">Did you like the hotel? &middot; Did she come alone?</span>
+  </div>
+
+  <div class="wrong-right">
+    <div class="wr n">Did you went there?<small>дважды прошедшее</small></div>
+    <div class="wr y">Did you go there?<small>did уже всё сказал</small></div>
+  </div>
+
+  <table class="rules">
+    <thead><tr><th>Утверждение</th><th>Вопрос</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">You saw the message.</td><td class="a">Did you see the message?</td></tr>
+      <tr><td class="ex">He paid in cash.</td><td class="a">Did he pay in cash?</td></tr>
+      <tr><td class="ex">They flew from Moscow.</td><td class="a">Did they fly from Moscow?</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">09</span>Короткий ответ</h2>
+  <p class="lead">Как с <b>there is</b>: повторяем служебное слово, а не весь глагол.</p>
+
+  <div class="form">Yes, I did. <span class="plus">|</span> No, I didn't. <span class="plus">|</span> Yes, it was. <span class="plus">|</span> No, it wasn't.</div>
+
+  <table class="rules">
+    <thead><tr><th>Вопрос</th><th>Ответ</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">Did you book the tickets?</td><td class="a">Yes, I did. / No, I didn't.</td></tr>
+      <tr><td class="ex">Did she like it?</td><td class="a">Yes, she did. / No, she didn't.</td></tr>
+      <tr><td class="ex">Was the flight long?</td><td class="a">Yes, it was. / No, it wasn't.</td></tr>
+      <tr><td class="ex">Were they at home?</td><td class="a">Yes, they were. / No, they weren't.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">10</span>Вопрос со словом в начале</h2>
+  <p class="lead">Вопросительное слово встаёт перед <b>did</b>, дальше всё как было.</p>
+
+  <table class="rules">
+    <thead><tr><th>По-русски</th><th>По-английски</th></tr></thead>
+    <tbody>
+      <tr><td>Куда ты ездила летом?</td><td class="a">Where did you go in the summer?</td></tr>
+      <tr><td>Когда ты вернулась?</td><td class="a">When did you come back?</td></tr>
+      <tr><td>Что вы там делали?</td><td class="a">What did you do there?</td></tr>
+      <tr><td>Сколько это стоило?</td><td class="a">How much did it cost?</td></tr>
+      <tr><td>Почему ты не позвонила?</td><td class="a">Why didn't you call me?</td></tr>
+      <tr><td>Как долго вы там были?</td><td class="a">How long were you there?</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">11</span>Когда это было</h2>
+  <p class="lead">Прошедшее почти всегда идёт со словом про время. Самые частые - вот эти, и у каждого своё место в предложении.</p>
+
+  <table class="rules">
+    <thead><tr><th>Слово</th><th>Как собрать</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">yesterday</td><td>само по себе</td><td class="a">I worked from home yesterday.</td></tr>
+      <tr><td class="ex">last</td><td>без предлога: last week, last year, last summer</td><td class="a">We moved here last year.</td></tr>
+      <tr><td class="ex">ago</td><td>стоит после отрезка: two days ago</td><td class="a">She called me ten minutes ago.</td></tr>
+      <tr><td class="ex">in</td><td>с годом и месяцем: in 2019, in March</td><td class="a">I finished university in 2019.</td></tr>
+      <tr><td class="ex">on</td><td>с днём: on Monday, on my birthday</td><td class="a">They arrived on Sunday.</td></tr>
+      <tr><td class="ex">when</td><td>когда внутри целая фраза</td><td class="a">I lived with my parents when I was a student.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="wrong-right">
+    <div class="wr n">in last year &middot; two days back &middot; at yesterday<small>лишние и чужие предлоги</small></div>
+    <div class="wr y">last year &middot; two days ago &middot; yesterday<small>без предлога вообще</small></div>
+  </div>
+
+  <h2><span class="num">12</span>Was или did: не путать</h2>
+  <p class="lead">Это две разные системы, и они не смешиваются. Смотри, есть ли в предложении обычный глагол.</p>
+
+  <table class="rules">
+    <thead><tr><th>Что в предложении</th><th>Отрицание</th><th>Вопрос</th></tr></thead>
+    <tbody>
+      <tr><td class="ex">только was / were<br><small>I was tired</small></td><td class="a">I wasn't tired</td><td class="a">Were you tired?</td></tr>
+      <tr><td class="ex">обычный глагол<br><small>I went home</small></td><td class="a">I didn't go home</td><td class="a">Did you go home?</td></tr>
+    </tbody>
+  </table>
+
+  <div class="wrong-right">
+    <div class="wr n">I was go to the beach. &middot; Did you were there?<small>смешались две системы</small></div>
+    <div class="wr y">I went to the beach. &middot; Were you there?<small>каждая работает отдельно</small></div>
+  </div>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">13</span>Was или were</h2>
+  <p class="lead">Смотри, кто действует. Проверка сразу.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">14</span>Какая форма у глагола</h2>
+  <p class="lead">Правильный с -ed или неправильный со своей формой.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">15</span>После didn't и did</h2>
+  <p class="lead">Самое важное упражнение урока. Прошедшее в предложении только один раз.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">16</span>Was или did в вопросе</h2>
+  <p class="lead">Если в предложении есть обычный глагол, вопрос начинается с did.</p>
+  <div class="card" id="ex4"></div>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">17</span>Как пишется</h2>
+  <p class="lead">Те самые четыре случая с -ed.</p>
+  <div class="card" id="ex5"></div>
+
+  <div class="tag pr">с проверкой</div>
+  <h2><span class="num">18</span>Когда это было</h2>
+  <p class="lead">Выбери то, с чем слово про время собирается правильно.</p>
+  <div class="card" id="ex6"></div>
+
+  <div class="tag wr">собери</div>
+  <h2><span class="num">19</span>Собери фразу</h2>
+  <p class="lead">Нажимай на слова по порядку. Если ошиблась, нажми ещё раз и слово вернётся.</p>
+  <div class="card" id="bd1"></div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">20</span>Подставляй и говори</h2>
+  <p class="lead">Одна заготовка, шесть концовок. Проговори каждую вслух, не пропуская.</p>
+  <div class="card" id="dr1"></div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">21</span>Твоя последняя поездка</h2>
+  <p class="lead">Отвечай целым предложением. В каждом ответе должно быть прошедшее.</p>
+  <div class="card" id="sp1"></div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">22</span>Вчерашний день</h2>
+  <p class="lead">Обычный день, без приключений. Главное - не соскочить в настоящее.</p>
+  <div class="card" id="sp2"></div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">23</span>Спроси меня</h2>
+  <p class="lead">Теперь вопросы задаёшь ты. Все начинаются с did или с вопросительного слова.</p>
+  <div class="card" id="sp3"></div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">24</span>Минута без остановки</h2>
+  <p class="lead">Одна история из прошлого, минута. Можно про поездку, можно про переезд, можно про первый рабочий день.</p>
+
+  <div class="card">
+    <p class="lead">Условие: пять раз прошедшее, из них хотя бы два неправильных глагола, одно отрицание с <b>didn't</b> и одно <b>was</b> или <b>were</b>. Остановилась - продолжай с того же места, не начинай заново.</p>
+  </div>
+
+  <div class="tag sp">вслух</div>
+  <h2><span class="num">25</span>Переведи вслух</h2>
+  <p class="lead">С русского, сразу вслух, без записи.</p>
+  <div class="card" id="tr1"></div>
+
+  <div class="tag">в карман</div>
+  <h2><span class="num">26</span>Фразы урока</h2>
+  <p class="lead">Их стоит знать наизусть. Нажми на кнопку, чтобы спрятать русский и проверить себя.</p>
+
+  <div class="card" id="phrasesCard">
+    <div class="voc" id="voc1"></div>
+    <div class="bar"><button class="btn" id="hideRu" type="button">Спрятать перевод</button></div>
+  </div>
+
+  <div class="foot">Урок 6 &middot; Past Simple: was и were, правильные и неправильные глаголы, did и didn't
+    <span class="ver">обновлено 15.12.2026</span></div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var card = document.getElementById("phrasesCard");
+  var hideRu = document.getElementById("hideRu");
+  if(hideRu) hideRu.addEventListener("click", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.textContent = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  function listBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(t, i){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem line";
+      stem.innerHTML = '<span class="n2">' + (i < 9 ? "0" : "") + (i + 1) + '</span>' + t;
+      q.appendChild(stem);
+      host.appendChild(q);
+    });
+  }
+
+  function drillBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var d = document.createElement("div"); d.className = "frame";
+      var f = document.createElement("div"); f.className = "f"; f.innerHTML = it.f;
+      var b = document.createElement("div"); b.className = "bank";
+      b.innerHTML = "меняем: <b>" + it.bank.join("</b>, <b>") + "</b>";
+      d.appendChild(f); d.appendChild(b);
+      host.appendChild(d);
+    });
+  }
+
+  
+
+  /* ========== 13. was или were ========== */
+  choiceBlock("ex1", [
+    {stem:"I <u></u> at the airport at six.", ru:"я была в аэропорту в шесть",
+     opts:["was","were"], ok:0, why:"Верно. I всегда с was"},
+    {stem:"We <u></u> very tired after the flight.", ru:"мы очень устали после перелёта",
+     opts:["was","were"], ok:1, why:"Верно. we идёт с were"},
+    {stem:"The hotel <u></u> near the beach.", ru:"отель был рядом с пляжем",
+     opts:["were","was"], ok:1, why:"Верно. Отель один, значит was"},
+    {stem:"There <u></u> a lot of people at the party.", ru:"на вечеринке было много людей",
+     opts:["were","was"], ok:0, why:"Верно. people множественное, значит were"},
+    {stem:"My parents <u></u> in Moscow last week.", ru:"мои родители были в Москве на прошлой неделе",
+     opts:["was","were"], ok:1, why:"Верно. Их двое, значит were"},
+    {stem:"It <u></u> very hot in August.", ru:"в августе было очень жарко",
+     opts:["was","were"], ok:0, why:"Верно. it всегда с was"}
+  ]);
+
+  /* ========== 14. форма глагола ========== */
+  choiceBlock("ex2", [
+    {stem:"I <u></u> to Bali in October.", ru:"я поехала на Бали в октябре",
+     opts:["goed","went"], ok:1, why:"Верно. go неправильный, у него went"},
+    {stem:"We <u></u> at a small hotel.", ru:"мы остановились в маленьком отеле",
+     opts:["stayed","staid"], ok:0, why:"Верно. stay с гласной перед y, просто -ed"},
+    {stem:"She <u></u> me yesterday.", ru:"она написала мне вчера",
+     opts:["writed","wrote"], ok:1, why:"Верно. write неправильный, у него wrote"},
+    {stem:"They <u></u> a scooter for a week.", ru:"они взяли скутер на неделю",
+     opts:["rented","renting"], ok:0, why:"Верно. rent правильный, нужен -ed"},
+    {stem:"He <u></u> for the tickets in August.", ru:"он заплатил за билеты в августе",
+     opts:["payed","paid"], ok:1, why:"Верно. pay неправильный, у него paid"},
+    {stem:"I <u></u> a lot of photos there.", ru:"я сделала там много фотографий",
+     opts:["taked","took"], ok:1, why:"Верно. take неправильный, у него took"}
+  ]);
+
+  /* ========== 15. после didn't и did ========== */
+  choiceBlock("ex3", [
+    {stem:"I didn't <u></u> to the office yesterday.", ru:"вчера я не ездила в офис",
+     opts:["went","go"], ok:1, why:"Верно. Прошедшее уже сидит в didn't"},
+    {stem:"Did you <u></u> the message?", ru:"ты видела сообщение",
+     opts:["see","saw"], ok:0, why:"Верно. После did глагол в обычном виде"},
+    {stem:"She didn't <u></u> breakfast.", ru:"она не завтракала",
+     opts:["have","had"], ok:0, why:"Верно. didn't have, а не didn't had"},
+    {stem:"Did they <u></u> for the room?", ru:"они заплатили за номер",
+     opts:["paid","pay"], ok:1, why:"Верно. did pay, прошедшее одно"},
+    {stem:"We didn't <u></u> the bus.", ru:"мы не поехали на автобусе",
+     opts:["take","took"], ok:0, why:"Верно. После didn't глагол не меняется"},
+    {stem:"Why did you <u></u> so late?", ru:"почему ты пришла так поздно",
+     opts:["came","come"], ok:1, why:"Верно. Вопросительное слово ничего не меняет"}
+  ]);
+
+  /* ========== 16. was или did в вопросе ========== */
+  choiceBlock("ex4", [
+    {stem:"<u></u> you like the hotel?", ru:"тебе понравился отель",
+     opts:["Did","Were"], ok:0, why:"Верно. like обычный глагол, значит did"},
+    {stem:"<u></u> the flight long?", ru:"перелёт был долгий",
+     opts:["Did","Was"], ok:1, why:"Верно. Обычного глагола нет, только was"},
+    {stem:"<u></u> they at home on Sunday?", ru:"они были дома в воскресенье",
+     opts:["Were","Did"], ok:0, why:"Верно. Здесь тоже нет глагола, значит were"},
+    {stem:"<u></u> she call you back?", ru:"она тебе перезвонила",
+     opts:["Was","Did"], ok:1, why:"Верно. call обычный глагол"},
+    {stem:"<u></u> it cold in the evening?", ru:"вечером было холодно",
+     opts:["Was","Did"], ok:0, why:"Верно. Холодно - это состояние, глагола нет"},
+    {stem:"<u></u> you find the keys?", ru:"ты нашла ключи",
+     opts:["Were","Did"], ok:1, why:"Верно. find обычный глагол, значит did"}
+  ]);
+
+  /* ========== 17. как пишется ========== */
+  choiceBlock("ex5", [
+    {stem:"We <u></u> near the station.", ru:"мы остановились рядом с вокзалом",
+     opts:["stoped","stopped"], ok:1, why:"Верно. Короткий слог, согласная удваивается"},
+    {stem:"She <u></u> English at university.", ru:"она учила английский в университете",
+     opts:["studyed","studied"], ok:1, why:"Верно. Согласная перед y, значит -ied"},
+    {stem:"I <u></u> this place a lot.", ru:"мне очень понравилось это место",
+     opts:["liked","likeed"], ok:0, why:"Верно. На конце уже есть e, прибавляем только d"},
+    {stem:"They <u></u> the trip in May.", ru:"они запланировали поездку в мае",
+     opts:["planned","planed"], ok:0, why:"Верно. plan - короткий слог, n удваивается"},
+    {stem:"We <u></u> the evening at home.", ru:"мы наслаждались вечером дома",
+     opts:["enjoied","enjoyed"], ok:1, why:"Верно. Перед y гласная, ничего не меняем"},
+    {stem:"He <u></u> to another city.", ru:"он переехал в другой город",
+     opts:["moved","movved"], ok:0, why:"Верно. На конце e, прибавляем d"}
+  ]);
+
+  /* ========== 18. когда это было ========== */
+  choiceBlock("ex6", [
+    {stem:"I finished university <u></u> 2019.", ru:"я закончила университет в 2019",
+     opts:["in","on"], ok:0, why:"Верно. С годом идёт in"},
+    {stem:"We moved here <u></u> year.", ru:"мы переехали сюда в прошлом году",
+     opts:["in last","last"], ok:1, why:"Верно. С last предлога нет вообще"},
+    {stem:"She called me ten minutes <u></u>.", ru:"она звонила мне десять минут назад",
+     opts:["ago","back"], ok:0, why:"Верно. Назад - это ago, и оно стоит после отрезка"},
+    {stem:"They arrived <u></u> Sunday.", ru:"они приехали в воскресенье",
+     opts:["in","on"], ok:1, why:"Верно. С днём недели идёт on"},
+    {stem:"I worked from home <u></u>.", ru:"вчера я работала из дома",
+     opts:["at yesterday","yesterday"], ok:1, why:"Верно. yesterday идёт само, без предлога"},
+    {stem:"I lived with my parents <u></u> I was a student.", ru:"я жила с родителями, когда была студенткой",
+     opts:["when","in"], ok:0, why:"Верно. Дальше целая фраза, значит when"}
+  ]);
+
+  /* ========== 19. собери фразу ========== */
+  buildBlock("bd1", [
+    {ru:"Я ездила на Бали в прошлом году.",
+     words:["I","went","to","Bali","last","year"], ok:"I went to Bali last year"},
+    {ru:"Мы пробыли там две недели.",
+     words:["We","stayed","there","for","two","weeks"], ok:"We stayed there for two weeks"},
+    {ru:"Я не взяла с собой тёплые вещи.",
+     words:["I","didn't","take","any","warm","clothes"], ok:"I didn't take any warm clothes"},
+    {ru:"Перелёт был долгий, но хороший.",
+     words:["The","flight","was","long","but","good"], ok:"The flight was long but good"},
+    {ru:"Куда вы ездили летом?",
+     words:["Where","did","you","go","in","the","summer"], ok:"Where did you go in the summer"},
+    {ru:"В отеле не было бассейна.",
+     words:["There","wasn't","a","pool","at","the","hotel"], ok:"There wasn't a pool at the hotel"}
+  ]);
+
+  /* ========== 20. подстановка ========== */
+  drillBlock("dr1", [
+    {f:"Last year I went to <b>&hellip;</b>", bank:["Bali","Thailand","Georgia","Turkey","Moscow","the mountains"]},
+    {f:"Yesterday I <b>&hellip;</b>", bank:["worked from home","met a friend","cooked dinner","watched a film","went for a walk","slept a lot"]},
+    {f:"I didn't <b>&hellip;</b> last week.", bank:["call my mum","go to the gym","buy anything","have time","see anyone","cook at home"]},
+    {f:"Did you <b>&hellip;</b>?", bank:["like it","take photos","book a hotel","pay in cash","rent a scooter","come back late"]}
+  ]);
+
+  /* ========== 21. твоя последняя поездка ========== */
+  listBlock("sp1", [
+    "Where did you go, and when was it?",
+    "Who did you go with?",
+    "How did you get there?",
+    "Where did you stay?",
+    "What did you do on the first day?",
+    "What did you eat there?",
+    "How much did the tickets cost?",
+    "What did you like most?",
+    "Was there anything you didn't like?",
+    "When did you come back?"
+  ]);
+
+  /* ========== 22. вчерашний день ========== */
+  listBlock("sp2", [
+    "Во сколько ты вчера встала",
+    "Что ты ела на завтрак",
+    "Куда ты ходила и как добиралась",
+    "С кем ты разговаривала",
+    "Что ты делала вечером",
+    "Чего ты вчера не сделала, хотя собиралась"
+  ]);
+
+  /* ========== 23. спроси меня ========== */
+  listBlock("sp3", [
+    "Спроси, куда я ездила в прошлом году",
+    "Спроси, понравилось ли мне там",
+    "Спроси, с кем я была",
+    "Спроси, сколько я там пробыла",
+    "Спроси, что я там ела",
+    "Спроси, была ли я там раньше в это же время года",
+    "Спроси, почему я не поехала в этом году"
+  ]);
+
+  /* ========== 25. переведи вслух ========== */
+  listBlock("tr1", [
+    "Я ездила на Бали в прошлом году.",
+    "Мы прилетели в шесть утра, и было уже жарко.",
+    "Я не взяла такси, я поехала на автобусе.",
+    "Ты забронировала отель заранее?",
+    "Да. - Нет, не забронировала.",
+    "В отеле не было горячей воды.",
+    "Сколько стоили билеты?",
+    "Я закончила университет в 2019 году.",
+    "Она звонила мне двадцать минут назад.",
+    "Почему ты вчера не пришла?"
+  ]);
+
+  /* ========== 26. фразы урока ========== */
+  vocab("voc1", [
+    ["I went to Bali last year.", "Я ездила на Бали в прошлом году."],
+    ["We stayed there for two weeks.", "Мы пробыли там две недели."],
+    ["It was my first time there.", "Я была там впервые."],
+    ["The flight was long, but it was fine.", "Перелёт был долгий, но нормальный."],
+    ["I didn't take a taxi, I took the bus.", "Я не брала такси, я поехала на автобусе."],
+    ["Did you like it?", "Тебе понравилось?"],
+    ["Yes, I did. / No, I didn't.", "Да. / Нет."],
+    ["Where did you go in the summer?", "Куда ты ездила летом?"],
+    ["What did you do there?", "Что ты там делала?"],
+    ["How much did it cost?", "Сколько это стоило?"],
+    ["There was a small cafe near the hotel.", "Рядом с отелем было маленькое кафе."],
+    ["There weren't any free rooms.", "Свободных номеров не было."],
+    ["I finished university in 2019.", "Я закончила университет в 2019 году."],
+    ["I moved here two years ago.", "Я переехала сюда два года назад."],
+    ["She called me ten minutes ago.", "Она звонила мне десять минут назад."],
+    ["I lived with my parents when I was a student.", "Я жила с родителями, когда была студенткой."],
+    ["Sorry, I didn't hear you.", "Извини, я не расслышала."],
+    ["I didn't have time yesterday.", "Вчера у меня не было времени."]
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
