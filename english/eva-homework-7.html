@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 7. Past Simple и чтение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  h3{font-size:16px; font-weight:800; margin:0 0 8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+
+  .rule{display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--line)}
+  .rule:last-child{border-bottom:none}
+  .rule .w{min-width:124px; font-weight:800; color:var(--deep); font-size:15px}
+  .rule .d{flex:1; font-size:16px; color:var(--soft)}
+  .rule .d b{color:var(--ink)}
+
+  .card p{margin:0 0 12px; font-size:17px}
+  .card p:last-child{margin-bottom:0}
+
+  .go{display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+    font-weight:800; font-size:16px; padding:12px 20px; border-radius:999px; margin:2px 0 12px}
+  .go:hover{background:var(--deep)}
+
+  .story{background:var(--paper); border-radius:14px; padding:22px 20px 18px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .story .cap{font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:12px}
+  .story h3{font-size:22px; margin:0 0 14px; letter-spacing:-.01em}
+  .story p{margin:0 0 13px; font-size:18px; line-height:1.62}
+  .story p:last-child{margin-bottom:0}
+
+  .gap{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .gap:last-child{border-bottom:none}
+  .gap .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:5px; margin-right:4px}
+  .gap .t{flex:1; font-size:18px; font-weight:600; line-height:1.5}
+  .gap .t i{font-style:normal; color:var(--accent); font-weight:800}
+
+  .tf{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .tf:last-child{border-bottom:none}
+  .tf .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:5px; margin-right:4px}
+  .tf .t{flex:1; font-size:18px; font-weight:600}
+
+  .ask{padding:13px 0; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start}
+  .ask:last-child{border-bottom:none}
+  .ask .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .ask .t{flex:1; font-size:18px; font-weight:700}
+
+  .must{margin:0; padding-left:20px}
+  .must li{margin:7px 0; font-size:17px}
+  .must li b{color:var(--deep)}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .say{background:var(--tile); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0 0}
+  .say p{margin:0; font-size:16px; color:var(--soft)}
+  .say p b{color:var(--ink)}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:26px 0 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px; margin:0}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.rd{background:#f0f6ee; color:#3c6b2f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .story p{font-size:17px}
+    .ask .t, .tf .t, .gap .t{font-size:17px}
+    .rule{flex-direction:column; gap:3px}
+    .rule .w{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for speaking &amp; studying abroad &middot; домашка к уроку 7</div>
+    <h1>Что было<em>скобки и чтение</em></h1>
+    <p>Двенадцать предложений на раскрытие скобок, текст и вопросы по нему. Всё письменно, голосового в этот раз нет.</p>
+  </div>
+
+  <div class="tag">перед работой</div>
+  <h2><span class="num">01</span>Три места, где обычно ломается</h2>
+  <p class="lead">Прочитай один раз перед заданиями. По ходу подглядывать сюда можно.</p>
+
+  <div class="card">
+    <div class="rule"><div class="w">didn&rsquo;t + первая форма</div><div class="d">Прошедшее уже сказано словом <b>didn&rsquo;t</b>, поэтому глагол возвращается в начальную форму: <b>I didn&rsquo;t forget</b>, а не <i>didn&rsquo;t forgot</i>.</div></div>
+    <div class="rule"><div class="w">did + первая форма</div><div class="d">В вопросе то же самое: <b>Did you forget?</b>, а не <i>Did you forgot?</i></div></div>
+    <div class="rule"><div class="w">was и were сами по себе</div><div class="d">С ними <b>did</b> не нужен вообще: <b>Was she tired?</b>, <b>They weren&rsquo;t at home.</b></div></div>
+    <div class="rule"><div class="w">вторая форма только в плюсе</div><div class="d">Вторая форма живёт только там, где нет <b>did</b> и <b>didn&rsquo;t</b>: <b>I forgot</b>, но <b>I didn&rsquo;t forget</b> и <b>Did I forget?</b></div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">02</span>Раскрой скобки</h2>
+  <p class="lead">Двенадцать предложений. Переписывай предложение целиком, не только глагол. В скобках может быть и плюс, и минус, и вопрос - смотри на знаки и на слова вокруг.</p>
+
+  <div class="card">
+    <div class="gap"><div class="n">1</div><div class="t">Last summer we <i>(go)</i> to Georgia for two weeks.</div></div>
+    <div class="gap"><div class="n">2</div><div class="t">She <i>(not take)</i> her laptop, so she <i>(not check)</i> her email for ten days.</div></div>
+    <div class="gap"><div class="n">3</div><div class="t"><i>(you / book)</i> the hotel online or by phone?</div></div>
+    <div class="gap"><div class="n">4</div><div class="t">The train <i>(be)</i> late, and we <i>(wait)</i> at the station for an hour.</div></div>
+    <div class="gap"><div class="n">5</div><div class="t">I <i>(study)</i> French at school, but I <i>(forget)</i> almost everything.</div></div>
+    <div class="gap"><div class="n">6</div><div class="t">Where <i>(you / be)</i> last Friday? I <i>(call)</i> you twice.</div></div>
+    <div class="gap"><div class="n">7</div><div class="t">They <i>(not want)</i> to go home, because the weather <i>(be)</i> perfect.</div></div>
+    <div class="gap"><div class="n">8</div><div class="t">He <i>(write)</i> to the university in March, and they <i>(answer)</i> in May.</div></div>
+    <div class="gap"><div class="n">9</div><div class="t"><i>(she / like)</i> the food in Italy?</div></div>
+    <div class="gap"><div class="n">10</div><div class="t">We <i>(not fly)</i> to Paris. We <i>(travel)</i> by bus, and it <i>(take)</i> nine hours.</div></div>
+    <div class="gap"><div class="n">11</div><div class="t">My parents <i>(meet)</i> at a bus stop in 1995.</div></div>
+    <div class="gap"><div class="n">12</div><div class="t">I <i>(try)</i> to speak English all evening, and nobody <i>(laugh)</i>.</div></div>
+    <div class="say">
+      <p>Как это выглядит в ответе: <b>Yesterday I (watch) a film</b> превращается в <b>Yesterday I watched a film.</b></p>
+    </div>
+  </div>
+
+  <div class="tag rd">читаем</div>
+  <h2><span class="num">03</span>Текст про Джоан Роулинг</h2>
+  <p class="lead">Текст лежит на отдельной странице, открывается по кнопке. Прочитай два раза. Первый раз целиком, не останавливаясь на незнакомых словах. Второй раз медленно и отмечай про себя каждый глагол в прошедшем: где вторая форма, а где <b>didn&rsquo;t</b> с первой.</p>
+
+  <div class="card">
+    <p>Статья называется <b>J.K. Rowling - from dreamer to magician</b>. Про то, как учительница английского без работы и с маленькой дочкой написала книгу, которую отказались печатать двенадцать издательств.</p>
+    <a class="go" href="https://linguapress.com/elementary/A2-rowling-potter.htm" target="_blank" rel="noopener">Открыть текст</a>
+    <p>Слова, подсвеченные фиолетовым, кликаются: вылезает объяснение по-английски. Сверху есть кнопка с аудио - после того как прочитаешь глазами, послушай и читай вместе с диктором.</p>
+    <p class="small">Задания ниже я составила сама, на странице их нет. Те упражнения, что лежат под текстом у них, можешь сделать на экране для себя, присылать их не надо.</p>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">04</span>True or false</h2>
+  <p class="lead">Восемь предложений. Пиши номер и слово: <b>1 true</b>, <b>2 false</b>. Там, где false, допиши одним предложением, как было на самом деле.</p>
+
+  <div class="card">
+    <div class="tf"><div class="n">1</div><div class="t">Joanne Rowling was born in Scotland.</div></div>
+    <div class="tf"><div class="n">2</div><div class="t">As a child she made up stories for her younger sister.</div></div>
+    <div class="tf"><div class="n">3</div><div class="t">She was working as a teacher in Portugal when she first thought of the story about a boy with magic powers.</div></div>
+    <div class="tf"><div class="n">4</div><div class="t">She moved to Edinburgh because her sister was living there.</div></div>
+    <div class="tf"><div class="n">5</div><div class="t">She typed the whole book a second time because photocopies cost too much.</div></div>
+    <div class="tf"><div class="n">6</div><div class="t">Six publishers said no to the book before a small London publisher said yes.</div></div>
+    <div class="tf"><div class="n">7</div><div class="t">The publisher asked her to use initials because her first name was too long.</div></div>
+    <div class="tf"><div class="n">8</div><div class="t">Today she gives money to charities that help single parents.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">05</span>Семь вопросов по тексту</h2>
+  <p class="lead">Отвечай целым предложением, а не одним словом. Весь текст в прошедшем, значит и ответы тоже. Следи за собой там, где в ответе получается отрицание: после <b>didn&rsquo;t</b> глагол в первой форме.</p>
+
+  <div class="card">
+    <div class="ask"><div class="n">1</div><div class="t">Where was Joanne born, and what was her father&rsquo;s job?</div></div>
+    <div class="ask"><div class="n">2</div><div class="t">What did she study at university in Exeter?</div></div>
+    <div class="ask"><div class="n">3</div><div class="t">Where was she when she first imagined the story about a boy with magic powers?</div></div>
+    <div class="ask"><div class="n">4</div><div class="t">Why did she move to Edinburgh after Portugal?</div></div>
+    <div class="ask"><div class="n">5</div><div class="t">Why did she type the whole book a second time?</div></div>
+    <div class="ask"><div class="n">6</div><div class="t">How many publishers said no to the book, and what reason did they give?</div></div>
+    <div class="ask"><div class="n">7</div><div class="t">Why did the publisher ask her to use initials instead of her first name?</div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 02, двенадцать предложений целиком; задание 04, восемь ответов true или false с исправлениями; задание 05, семь ответов целыми предложениями.</p>
+    <p class="small">Задания 01 и 03 читаешь и не присылаешь. Голосового в этот раз нет.</p>
+  </div>
+
+  <div class="foot">Домашка к уроку 7 &middot; Past Simple: вторая форма, didn&rsquo;t и did, was и were, биография на чтение
+    <span class="ver">обновлено 16.12.2026</span></div>
+
+</div>
+
+</body>
+</html>
