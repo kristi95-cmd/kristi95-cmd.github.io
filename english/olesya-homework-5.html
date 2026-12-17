@@ -244,28 +244,18 @@
   <div class="top">
     <div class="kicker">Олеся &middot; домашка 5</div>
     <h1>Это и это всё<em>this is, these are</em></h1>
-    <p>Задания с кнопками страница проверяет сама. Письменное и голосовое присылаешь мне.</p>
+    <p>Первое задание страница проверяет сама. Остальные присылаешь мне.</p>
   </div>
 
   <div class="note">Всё отсюда мы разобрали на занятии: <b>this is</b> и <b>these are</b>, разница между «это сумка» и «эта сумка синяя», вопрос с коротким ответом и «не». Новых слов нет нигде.</div>
 
   <div class="tag pr">кнопками</div>
-  <h2><span class="num">01</span>this is или these are</h2>
-  <p class="lead">Выбери начало фразы. Страница проверяет сама, присылать ничего не надо.</p>
+  <h2><span class="num">01</span>Это чашка или эта чашка новая</h2>
+  <p class="lead">Слева русская фраза, выбери английскую, которая говорит ровно то же самое. Страница проверяет сама, присылать ничего не надо.</p>
   <div class="card" id="ex1"></div>
 
-  <div class="tag pr">кнопками</div>
-  <h2><span class="num">02</span>Это чашка или эта чашка новая</h2>
-  <p class="lead">Слева русская фраза, выбери английскую, которая говорит ровно то же самое.</p>
-  <div class="card" id="ex2"></div>
-
-  <div class="tag pr">кнопками</div>
-  <h2><span class="num">03</span>Вопрос, ответ и «не»</h2>
-  <p class="lead">Выбери форму, которой не хватает.</p>
-  <div class="card" id="ex3"></div>
-
   <div class="tag wd">письменно</div>
-  <h2><span class="num">04</span>Собери фразу из слов</h2>
+  <h2><span class="num">02</span>Собери фразу из слов</h2>
   <p class="lead">Поставь слова по порядку и напиши получившееся предложение целиком.</p>
 
   <div class="card">
@@ -288,7 +278,7 @@
   </div>
 
   <div class="tag wd">письменно</div>
-  <h2><span class="num">05</span>Переведи по три предложения</h2>
+  <h2><span class="num">03</span>Переведи по три предложения</h2>
   <p class="lead">Переводи цепочку целиком, по три предложения подряд, с номерами.</p>
 
   <div class="card">
@@ -351,7 +341,7 @@
   </div>
 
   <div class="tag sp">голосовым</div>
-  <h2><span class="num">06</span>Вещи вокруг тебя</h2>
+  <h2><span class="num">04</span>Вещи вокруг тебя</h2>
   <p class="lead">Возьми вещи, которые сейчас рядом с тобой, и запиши про них одно голосовое.</p>
 
   <div class="card">
@@ -368,12 +358,12 @@
 
   <div class="hw">
     <h3>Что прислать</h3>
-    <p><b>Текстом</b> - задание 04, собранные предложения, и задание 05, цепочки с номерами.</p>
-    <p><b>Голосовым</b> - задание 06, всё одной записью.</p>
-    <p class="small">Задания 01-03 страница проверяет сама, присылать их не надо.</p>
+    <p><b>Текстом</b> - задание 02, собранные предложения, и задание 03, цепочки с номерами.</p>
+    <p><b>Голосовым</b> - задание 04, всё одной записью.</p>
+    <p class="small">Задание 01 страница проверяет сама, присылать его не надо.</p>
   </div>
 
-  <div class="foot">Олеся &middot; домашка 5<span class="ver">обновлено 17.12.2026</span></div>
+  <div class="foot">Олеся &middot; домашка 5<span class="ver">обновлено 17.12.2026, вечер</span></div>
 </div>
 <script>
 function choiceBlock(id, items, tall){
@@ -407,21 +397,7 @@ function choiceBlock(id, items, tall){
     });
   }
 
-var TT = ["This is", "These are"];
 choiceBlock("ex1", [
-  {stem:'<u></u> my cup.', ru:'это моя чашка', opts:TT, ok:0, why:"Верно. Чашка одна."},
-  {stem:'<u></u> her books.', ru:'это её книги', opts:TT, ok:1, why:"Верно. Их несколько, поменялись оба слова."},
-  {stem:'<u></u> a photo.', ru:'это фотография', opts:TT, ok:0, why:"Верно. Она одна, и артикль на месте."},
-  {stem:'<u></u> my parents.', ru:'это мои родители', opts:TT, ok:1, why:"Верно."},
-  {stem:'<u></u> our clients.', ru:'это наши клиенты', opts:TT, ok:1, why:"Верно."},
-  {stem:'<u></u> his brother.', ru:'это его брат', opts:TT, ok:0, why:"Верно. Брат один."},
-  {stem:'<u></u> dresses.', ru:'это платья', opts:TT, ok:1, why:"Верно. С these артикля нет."},
-  {stem:'<u></u> a big city.', ru:'это большой город', opts:TT, ok:0, why:"Верно."},
-  {stem:'<u></u> their children.', ru:'это их дети', opts:TT, ok:1, why:"Верно. children это уже несколько."},
-  {stem:'<u></u> your key.', ru:'это твой ключ', opts:TT, ok:0, why:"Верно."}
-]);
-
-choiceBlock("ex2", [
   {stem:'Это чашка.', opts:["This is a cup.","This cup is new."], ok:0, why:"Верно. Показали и назвали вещь."},
   {stem:'Эта чашка новая.', opts:["This is a cup.","This cup is new."], ok:1, why:"Верно. Вещь названа, теперь про неё."},
   {stem:'Это моя книга.', opts:["This is my book.","This book is big."], ok:0, why:"Верно."},
@@ -432,16 +408,6 @@ choiceBlock("ex2", [
   {stem:'Они красивые.', opts:["They are nice.","These are nice photos."], ok:0, why:"Верно. Вместо вещей they."}
 ]);
 
-choiceBlock("ex3", [
-  {stem:'<u></u> this your photo?', ru:'это твоя фотография?', opts:["Is","Are"], ok:0, why:"Верно. Одна вещь."},
-  {stem:'<u></u> these your cups?', ru:'это твои чашки?', opts:["Is","Are"], ok:1, why:"Верно."},
-  {stem:'Is this your book? - Yes, <u></u>.', ru:'да', opts:["it is","this is"], ok:0, why:"Верно. В ответе вместо вещи it."},
-  {stem:'Are these your keys? - No, <u></u>.', ru:'нет', opts:["these aren’t","they aren’t"], ok:1, why:"Верно. Их несколько, значит they."},
-  {stem:'Are these your parents? - Yes, <u></u>.', ru:'да', opts:["they are","it is"], ok:0, why:"Верно."},
-  {stem:'Is this her dress? - No, <u></u>.', ru:'нет', opts:["it isn’t","they aren’t"], ok:0, why:"Верно."},
-  {stem:'<u></u> my bag.', ru:'это не моя сумка', opts:["This isn’t","These aren’t"], ok:0, why:"Верно."},
-  {stem:'<u></u> our photos.', ru:'это не наши фотографии', opts:["This isn’t","These aren’t"], ok:1, why:"Верно."}
-]);
 </script>
 </body>
 </html>
