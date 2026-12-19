@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка: предлоги времени и два времени вперемешку</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .score{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px;
+    padding-top:12px; border-top:1px solid var(--line)}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+
+  .player{margin:0 0 4px}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .scr .t span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+
+  .qlist{counter-reset:qn; list-style:none; margin:0; padding:0}
+  .qlist li{counter-increment:qn; position:relative; padding:11px 0 11px 34px; font-size:18px;
+    font-weight:700; border-bottom:1px solid var(--line)}
+  .qlist li:last-child{border-bottom:none}
+  .qlist li span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .qlist li:before{content:counter(qn); position:absolute; left:0; top:12px; width:24px; height:24px;
+    border-radius:50%; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+  .q{padding:13px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+
+  .tbl{width:100%; border-collapse:collapse; font-size:17px; margin:4px 0 2px}
+  .tbl td{padding:8px 6px; border-bottom:1px solid var(--line)}
+  .tbl td:first-child{font-weight:700; color:var(--deep); width:30%}
+  .tbl tr:last-child td{border-bottom:none}
+
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+  .ver{display:block; font-size:12px; color:var(--mute); margin-top:4px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .tbl td:first-child{width:34%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Олеся &middot; домашка к уроку 6</div>
+    <h1>Во сколько и когда<em>at, in, on и два времени вперемешку</em></h1>
+    <p>Первое задание страница проверяет сама. Аудирование и перевод присылаешь мне.</p>
+  </div>
+
+  <div class="note">Сегодня мы разбирали предлоги времени по листу и в ходилке, а потом вопросы парами: как бывает обычно и что происходит сейчас. Домашка ровно про это, нового тут ничего нет.</div>
+
+  <div class="card">
+    <table class="tbl">
+      <tr><td>at</td><td>время на часах и точка на шкале дня: at seven, at half past nine, at night, at the moment</td></tr>
+      <tr><td>on</td><td>день: on Monday, on Sunday, on Friday morning, on Tuesdays</td></tr>
+      <tr><td>in</td><td>то, что длится: in the morning, in winter, in December, in 2026</td></tr>
+    </table>
+    <p class="small">Короткое правило, по которому выбирать: час - at, день - on, всё длинное (часть дня, месяц, время года, год) - in. Отдельно запомни at night, оно не по правилу.</p>
+  </div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">01</span>at, in или on</h2>
+  <p class="lead">Двенадцать предложений, в каждом выбери предлог. Страница проверяет сама, присылать ничего не надо.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">02</span>Звонок из аэропорта</h2>
+  <p class="lead">Нина звонит Марку, он ждёт свой рейс. Запись на 51 секунду, текста к ней на странице нет.</p>
+
+  <div class="card">
+    <div class="player">
+      <audio controls preload="none" src="travel-homework-6.mp3?v=1"></audio>
+      <div class="cap">Нина и Марк &middot; 0:51</div>
+    </div>
+    <p class="small">Слушай два раза подряд, с первого раза всё поймать не нужно. На третий раз останавливай запись там, где не разобрала.</p>
+  </div>
+
+  <h3>Ответь на вопросы</h3>
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Where is Mark?</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">When does his plane leave?</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">What is he doing at the airport?</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">How often does he fly to Dubai?</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Who is coming with him in December?</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">When does Nina ask him to call?</div></div>
+  </div>
+
+  <h3>И ещё одно по той же записи</h3>
+  <div class="card">
+    <p style="margin:0 0 10px">Выпиши пять выражений времени, которые услышала, целиком и с предлогом. Например: <b>on Monday</b>.</p>
+    <p class="small">Их там больше пяти, бери те, которые разобрала.</p>
+  </div>
+
+  <div class="note"><b>Слова из записи:</b> flight - рейс, leave - улетать, отправляться, land - приземляться, alone - один, одна, busy - много народу, загружено.</div>
+
+  <div class="tag sp">голосовым</div>
+  <h2><span class="num">03</span>Переведи вслух</h2>
+  <p class="lead">Десять предложений, времена и предлоги вперемешку. Записываешь голосовое и присылаешь мне.</p>
+
+  <div class="card">
+    <div class="form">Как это выглядит<span class="ex">Она звонит бабушке по средам. &rarr; She calls her grandmother on Wednesdays.</span></div>
+    <div class="scr"><div class="n">1</div><div class="t">Я обычно завтракаю в восемь утра.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Сейчас я не завтракаю, я пью воду.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Мы летим в Дубай в декабре.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">В субботу я не работаю.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Что ты обычно делаешь в воскресенье?</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Что ты делаешь прямо сейчас?</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Он всегда звонит мне вечером.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Они сейчас ждут в аэропорту.</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">Мой самолёт в семь тридцать.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Зимой мы редко путешествуем, но в этом году мы летим в январе.</div></div>
+  </div>
+
+  <div class="note">Говори целыми предложениями и не торопись. Если предложение собралось не с первого раза, скажи его ещё раз правильно и иди дальше, перезаписывать всё заново не надо.</div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 02: шесть ответов на вопросы и пять выражений времени из записи.</p>
+    <p><b>Голосовым</b> - задание 03, все десять предложений.</p>
+    <p>Задание 01 проверяет страница, присылать его не надо.</p>
+    <p class="small">Если в переводе какое-то предложение не собирается - не пропускай его. Скажи как получается и добавь «не уверена», разберём на занятии.</p>
+  </div>
+
+  <div class="foot">Олеся &middot; домашка к уроку 6<span class="ver">19.12.2026</span></div>
+</div>
+
+<script>
+function choiceBlock(id, items, tall){
+  var host = document.getElementById(id);
+  if(!host) return;
+  items.forEach(function(it){
+    var q = document.createElement("div"); q.className = "q";
+    var stem = document.createElement("div"); stem.className = "stem";
+    stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+    q.appendChild(stem);
+    var opts = document.createElement("div"); opts.className = "opts";
+    var fb = document.createElement("div"); fb.className = "fb";
+    it.opts.forEach(function(o, idx){
+      var b = document.createElement("button");
+      b.className = "opt" + (tall ? " tall" : "");
+      b.type = "button"; b.textContent = o;
+      b.addEventListener("click", function(){
+        var right = idx === it.ok;
+        b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+        fb.className = "fb show " + (right ? "y" : "n");
+        fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+        if(right){
+          var all = opts.querySelectorAll(".opt");
+          for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+        }
+      });
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb);
+    host.appendChild(q);
+  });
+}
+
+choiceBlock("ex1", [
+  {stem:'My plane leaves ___ seven o&rsquo;clock.', opts:["at","in","on"], ok:0, why:"Верно. Время на часах - at."},
+  {stem:'I do not work ___ Sunday.', opts:["at","in","on"], ok:2, why:"Верно. День недели - on."},
+  {stem:'We usually travel ___ summer.', opts:["at","in","on"], ok:1, why:"Верно. Время года - in."},
+  {stem:'She calls me ___ the evening.', opts:["at","in","on"], ok:1, why:"Верно. Часть дня - in."},
+  {stem:'They are landing ___ night.', opts:["at","in","on"], ok:0, why:"Верно. At night - то самое исключение."},
+  {stem:'My birthday is ___ December.', opts:["at","in","on"], ok:1, why:"Верно. Месяц - in."},
+  {stem:'We have a lesson ___ Friday morning.', opts:["at","in","on"], ok:2, why:"Верно. Есть день - значит on, даже с утром."},
+  {stem:'I drink coffee ___ the morning.', opts:["at","in","on"], ok:1, why:"Верно. Дня недели нет, значит in the morning."},
+  {stem:'The shop opens ___ half past nine.', opts:["at","in","on"], ok:0, why:"Верно. Это час на часах."},
+  {stem:'He goes to the gym ___ Tuesdays.', opts:["at","in","on"], ok:2, why:"Верно. Дни во множественном - тоже on."},
+  {stem:'We are flying to Dubai ___ January.', opts:["at","in","on"], ok:1, why:"Верно. Месяц - in."},
+  {stem:'I am reading ___ the moment.', opts:["at","in","on"], ok:0, why:"Верно. At the moment - сейчас, в эту минуту."}
+]);
+</script>
+</body>
+</html>
