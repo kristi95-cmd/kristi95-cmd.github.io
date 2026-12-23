@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 9. Present Simple: все лица и окончание -s</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .pool{display:flex; gap:7px; flex-wrap:wrap; margin-top:4px}
+  .tok{border:1.5px solid var(--line); background:var(--tile); font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; color:var(--ink)}
+
+  .say{display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
+  .say:last-child{border-bottom:none}
+  .say i{font-style:normal; font-size:13px; font-weight:800; color:var(--mute); min-width:22px; padding-top:3px}
+  .say div{font-size:18px; font-weight:600}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .steps{margin:0; padding-left:7mm; font-size:17px}
+  .steps li{margin:0 0 10px; padding-left:4px}
+  .steps li::marker{color:var(--accent); font-weight:800}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+  }
+
+  .player{margin:0 0 4px}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+  .aq{padding:16px 0; border-bottom:1px solid var(--line)}
+  .aq:last-child{border-bottom:none}
+  .aq .w{font-size:20px; font-weight:800}
+  .aq .w span{font-size:14px; font-weight:600; color:var(--mute); margin-left:8px}
+  .aq .player{margin:8px 0 10px}
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .form .plus{color:var(--accent); margin:0 10px}
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .scr .t .ru{display:block; font-weight:500; color:var(--soft); font-size:14px; letter-spacing:0; margin-top:2px}
+  .qlist{counter-reset:qn; list-style:none; margin:0; padding:0}
+  .qlist li{counter-increment:qn; position:relative; padding:11px 0 11px 34px; font-size:18px;
+    font-weight:700; border-bottom:1px solid var(--line)}
+  .qlist li:last-child{border-bottom:none}
+  .qlist li span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .qlist li:before{content:counter(qn); position:absolute; left:0; top:12px; width:24px; height:24px;
+    border-radius:50%; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center}
+
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--mute); padding:0 12px 9px 0; border-bottom:1.5px solid var(--line)}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800}
+  .tbl .v{font-weight:800; color:var(--deep); white-space:nowrap}
+  .tbl .ex{color:var(--mute); font-size:15px}
+  @media (max-width:420px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .ex{font-size:13px}
+    .tbl .v{white-space:normal}
+  }
+
+  .rd p{margin:0 0 12px; font-size:18px; line-height:1.6}
+  .rd p:last-child{margin-bottom:0}
+  .rd b{font-weight:800}
+  .pics{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:4px 0 0}
+  .pic{background:var(--tile); border:1.5px solid var(--line); border-radius:12px; padding:10px; text-align:center}
+  .pic img{width:100%; height:150px; object-fit:contain; display:block; border-radius:8px}
+  .pic .pb{display:flex; align-items:center; justify-content:center; gap:9px; margin-top:9px}
+  .pic .pn{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; flex:0 0 auto;
+    border-radius:50%; background:var(--deep); color:#fff; font-size:12px; font-weight:800}
+  .pic .pw{font-size:17px; font-weight:800; color:var(--ink)}
+  @media (max-width:420px){
+    .pic img{height:120px}
+  }
+
+  .btn{font-family:inherit; font-size:15px; font-weight:800; color:var(--deep); background:var(--tile-2);
+    border:1.5px solid var(--line); border-radius:10px; padding:11px 18px; cursor:pointer}
+  .box{display:none; margin-top:14px}
+  .box.open{display:block}
+  .dial{display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line)}
+  .dial:last-child{border-bottom:none}
+  .dial .who{font-size:13px; font-weight:800; color:var(--accent); min-width:46px; padding-top:3px}
+  .dial .txt{flex:1; font-size:17px}
+  .player{background:var(--tile); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 14px; margin:14px 0}
+  .player .cap{font-size:13px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--deep); margin-bottom:10px}
+  .tbl td.no{color:#b3261e; text-decoration:line-through; font-weight:700}
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="kicker">Домашняя работа к уроку 9</div>
+    <h1>Present Simple.<em>Все лица, окончание -s и does</em></h1>
+    <p>Задания на неделю. Упражнения с кнопками проверяются прямо здесь, остальное присылаете. Делайте по одному в день, не всё сразу.</p>
+  </div>
+
+  <a class="lnk" href="https://kristi95-cmd.github.io/english/irina-lesson-9.html" target="_blank" rel="noopener">
+    <div class="t">Урок 9: второй глагол и вопрос через do &rarr;</div>
+    <div class="u">kristi95-cmd.github.io/english/irina-lesson-9.html</div>
+  </a>
+
+  <div class="tag">правило</div>
+  <h2>Шпаргалка: всё, что проверяем</h2>
+  <p class="lead">Это не задание, а напоминание. Загляните сюда, если забыли форму, и возвращайтесь к упражнению.</p>
+
+  <div class="card">
+    <h3>Как строится Present Simple</h3>
+    <table class="tbl">
+      <tr><th>кто</th><th>утверждение</th><th>отрицание</th></tr>
+      <tr><td class="k">I, you, we, they</td><td class="v">I work</td><td class="v">I don't work</td></tr>
+      <tr><td class="k">he, she, it</td><td class="v">he work<b>s</b></td><td class="v">he doesn't work</td></tr>
+    </table>
+    <div class="note">На занятии мы брали только первую строчку. Вторая - то же самое, только у <b>he</b>, <b>she</b> и <b>it</b> к глаголу добавляется <b>-s</b>, а <b>don't</b> превращается в <b>doesn't</b>.</div>
+
+    <h3>Какое окончание появляется</h3>
+    <table class="tbl">
+      <tr><th>когда</th><th>что добавляем</th><th>примеры</th></tr>
+      <tr><td class="k">обычный глагол</td><td class="v">+ s</td><td class="ex">work - works, live - lives, speak - speaks, know - knows, like - likes</td></tr>
+      <tr><td class="k">после s, sh, ch, x, o</td><td class="v">+ es</td><td class="ex">go - goes (ехать), watch - watches (смотреть), finish - finishes (заканчивать)</td></tr>
+      <tr><td class="k">согласная и y на конце</td><td class="v">y меняем на ies</td><td class="ex">study - studies (учиться), fly - flies (летать)</td></tr>
+      <tr><td class="k">глагол have</td><td class="v">меняется целиком</td><td class="ex">have - has</td></tr>
+    </table>
+
+    <h3>Где окончания нет</h3>
+    <table class="tbl">
+      <tr><th>так правильно</th><th>так нельзя</th><th>почему</th></tr>
+      <tr><td class="v">He doesn't work.</td><td class="no">He doesn't works.</td><td class="ex">-s уже ушло в doesn't</td></tr>
+          </table>
+
+    <h3>Два глагола рядом</h3>
+    <table class="tbl">
+      <tr><th>про что фраза</th><th>какой глагол</th><th>примеры</th></tr>
+      <tr><td class="k">кто я, какая я, где я</td><td class="v">am / is / are</td><td class="ex">She is a teacher. She is in Moscow. He is tired.</td></tr>
+      <tr><td class="k">что я делаю</td><td class="v">свой глагол</td><td class="ex">She works as a teacher. She lives in Moscow. He doesn't want a coffee.</td></tr>
+    </table>
+    <div class="note">Слова, которые тут понадобятся: <b>as</b> - кем (work as a teacher, работать учителем), <b>beautiful</b> - красивый.</div>
+
+    <h3>Глаголы урока</h3>
+    <table class="tbl">
+      <tr><th>про себя</th><th>в поездке</th><th>в кафе</th></tr>
+      <tr><td class="k">live, work, speak</td><td class="v">have, need, want</td><td class="ex">like, eat, drink</td></tr>
+      <tr><td class="k">understand, know</td><td class="v">travel, go</td><td class="ex">&nbsp;</td></tr>
+    </table>
+  </div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">01</span>Форма глагола</h2>
+  <p class="lead">Выберите форму.</p>
+
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">02</span>Don't или doesn't</h2>
+  <p class="lead">Выберите форму.</p>
+
+  <div class="card" id="ex3"></div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">03</span>Одно и то же дважды</h2>
+  <p class="lead">Переведите каждое предложение сначала как есть, потом с отрицанием.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">Мы едим торт.<span class="plus">&rarr;</span>We eat cake. / We don't eat cake.</div>
+    <div class="form">Она ест торт.<span class="plus">&rarr;</span>She eats cake. / She doesn't eat cake.</div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Я говорю по-английски.<br>Я не говорю по-английски.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Он говорит по-английски.<br>Он не говорит по-английски.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">У нас есть столик.<br>У нас нет столика.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">У неё есть машина.<br>У неё нет машины.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Они много путешествуют.<br>Они не путешествуют.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Анна живёт в Москве.<br>Анна не живёт в Москве.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Я хочу кофе.<br>Я не хочу кофе.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Том хочет кофе.<br>Том не хочет кофе.</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">Мы знаем Анну.<br>Мы не знаем Анну.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Мой друг понимает меня.<br>Мой друг не понимает меня.</div></div>
+    <div class="scr"><div class="n">11</div><div class="t">Вы любите чай.<br>Вы не любите чай.</div></div>
+    <div class="scr"><div class="n">12</div><div class="t">Он любит чай.<br>Он не любит чай.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">04</span>Где to be, а где глагол</h2>
+  <p class="lead">Переведите обе фразы в каждой паре.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">Он врач.<span class="plus">&rarr;</span>He is a doctor.</div>
+    <div class="form">Он работает врачом.<span class="plus">&rarr;</span>He works as a doctor.</div>
+    <div class="form">Мы в кафе.<span class="plus">&rarr;</span>We are in a cafe.</div>
+    <div class="form">Мы пьём кофе.<span class="plus">&rarr;</span>We drink coffee.</div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Она в Москве.<br>Она живёт в Москве.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Она учитель.<br>Она работает учителем.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Это сумка.<br>У неё есть красивая сумка.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Я дома.<br>Я живу в Москве.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Они мои друзья.<br>Они говорят по-английски.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Он уставший.<br>Он не хочет кофе.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Этот кофе дорогой.<br>Я не пью кофе.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Мы не опаздываем.<br>Нам не нужно такси.</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">Она не дома.<br>Она не работает.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">05</span>Напишите фразу целиком</h2>
+  <p class="lead">Плюс значит обычную фразу, минус - отрицание.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">She (live) in Moscow. +<span class="plus">&rarr;</span>She lives in Moscow.</div>
+    <div class="form">We (not want) a taxi. &minus;<span class="plus">&rarr;</span>We don't want a taxi.</div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">My friend (work) in a hotel. +</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">I (not have) a passport. &minus;</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Anna (go) to work at eight. +</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">We (not need) a menu. &minus;</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Tom (have) two children. +</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">My parents (not travel) a lot. &minus;</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Max (study) English. +</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">She (not understand) me. &minus;</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">You (speak) English. +</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">He (not like) tea. &minus;</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">06</span>Переведите на английский</h2>
+  <p class="lead">В каждой строке две фразы, переведите обе.</p>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Я живу в Москве. Моя подруга живёт в Петербурге.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Он работает в кафе. Он не говорит по-английски.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">У меня есть билет. У него нет паспорта.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Она хочет кофе. Я не хочу кофе.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Мы много путешествуем. Анна не путешествует.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Том знает Анну. Анна не знает Тома.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Я не ем торт. Том ест торт.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Нам нужно такси. Ему не нужно такси.</div></div>
+  </div>
+
+  <div class="tag sp">голосовым</div>
+  <h2><span class="num">07</span>Расскажите вслух</h2>
+  <p class="lead">Одно голосовое, по пунктам подряд.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">про себя<span class="plus">&rarr;</span>I live in Moscow. I work in an office. I don't drink coffee.</div>
+    <div class="form">про другого<span class="plus">&rarr;</span>My neighbour travels a lot. He speaks English. He doesn't have a car.</div>
+  </div>
+
+  <div class="card">
+    <ol class="steps">
+      <li>Про себя: что вы делаете обычно и чего не делаете</li>
+      <li>Про человека, которого хорошо знаете: кто он, где живёт и работает, что любит и чего не любит. Везде <b>he</b> или <b>she</b>, следите за окончанием</li>
+      <li>Два отрицания про него же: чего он не делает и чего у него нет</li>
+    </ol>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом в телеграм:</b> задание 03, одно и то же дважды.</p>
+    <p><b>Тоже текстом:</b> задание 04, где to be, а где глагол.</p>
+    <p><b>Тоже текстом:</b> задание 05, фразы целиком.</p>
+    <p><b>Тоже текстом:</b> задание 06, перевод.</p>
+    <p><b>Голосовым:</b> задание 07, одной записью.</p>
+    <p class="small">Задания 01 и 02 проверяются кнопками здесь, присылать их не нужно.</p>
+  </div>
+
+  <div class="foot">English for travel &middot; домашка к уроку 9</div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  function choiceBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt"; b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt " + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуйте другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  var T = ["this","this is","these","these are"];
+  /* ===== 01. форма глагола ===== */
+  choiceBlock("ex1", [
+    {stem:"I <u></u> in Moscow.", ru:"я живу в Москве", opts:["live","lives"], ok:0},
+    {stem:"She <u></u> in Moscow.", ru:"она живёт в Москве", opts:["live","lives"], ok:1},
+    {stem:"We <u></u> English.", ru:"мы говорим по-английски", opts:["speak","speaks"], ok:0},
+    {stem:"Tom <u></u> English.", ru:"Том говорит по-английски", opts:["speak","speaks"], ok:1},
+    {stem:"My parents <u></u> a lot.", ru:"мои родители много путешествуют", opts:["travel","travels"], ok:0},
+    {stem:"My friend <u></u> a lot.", ru:"мой друг много путешествует", opts:["travel","travels"], ok:1},
+    {stem:"He <u></u> a ticket.", ru:"у него есть билет", opts:["have","has"], ok:1},
+    {stem:"They <u></u> a ticket.", ru:"у них есть билет", opts:["have","has"], ok:0},
+    {stem:"Anna <u></u> to work.", ru:"Анна ходит на работу", opts:["go","goes"], ok:1},
+    {stem:"You <u></u> to work.", ru:"вы ходите на работу", opts:["go","goes"], ok:0},
+    {stem:"She <u></u> coffee.", ru:"она любит кофе", opts:["like","likes"], ok:1},
+    {stem:"I <u></u> coffee.", ru:"я люблю кофе", opts:["like","likes"], ok:0}
+  ]);
+
+  /* ===== 03. don't или doesn't ===== */
+  choiceBlock("ex3", [
+    {stem:"I <u></u> understand.", ru:"я не понимаю", opts:["don't","doesn't"], ok:0},
+    {stem:"He <u></u> understand.", ru:"он не понимает", opts:["don't","doesn't"], ok:1},
+    {stem:"We <u></u> have a table.", ru:"у нас нет столика", opts:["don't","doesn't"], ok:0},
+    {stem:"Anna <u></u> have a car.", ru:"у Анны нет машины", opts:["don't","doesn't"], ok:1},
+    {stem:"They <u></u> speak English.", ru:"они не говорят по-английски", opts:["doesn't","don't"], ok:1},
+    {stem:"My friend <u></u> speak English.", ru:"мой друг не говорит по-английски", opts:["doesn't","don't"], ok:0},
+    {stem:"She <u></u> like coffee.", ru:"она не любит кофе", opts:["doesn't","don't"], ok:0},
+    {stem:"You <u></u> like coffee.", ru:"вы не любите кофе", opts:["doesn't","don't"], ok:1},
+    {stem:"It <u></u> work.", ru:"это не работает", opts:["don't","doesn't"], ok:1},
+    {stem:"I <u></u> know.", ru:"я не знаю", opts:["don't","doesn't"], ok:0}
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
