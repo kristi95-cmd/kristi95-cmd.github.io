@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 6. Can I have a chai, please?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.screen-only{display:none !important}
+    .rev{background:none; padding:0 0 2px; font-weight:600; color:var(--soft); font-size:16px}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for travel &middot; урок 6</div>
+    <h1>Can I have a chai, please?<em>Вежливая просьба и заказ</em></h1>
+    <p>Всё, что тебе нужно получить от другого человека - еду, воду, счёт, место у окна, помощь с сумкой - собирается тремя конструкциями. Сегодня разбираем их, набираем слова кофейни, кафе и борта и уходим в говорение.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>&rarr;</span><div>Заказываешь в кофейне и в кафе так, чтобы это звучало вежливо.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Просишь человека что-то сделать: принести, помочь, повторить, поменять.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Понимаешь, что тебе отвечают, и отвечаешь сама, не зависая.</div></div>
+  </div>
+
+  <div class="note"><b>Как мы с этим работаем.</b> Сначала разбираем все три формы просьбы, потом набираем слова, дальше упражнения и говорение. Дома повторяешь по этому же листу.</div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">01</span>Can I have: прошу для себя</h2>
+  <p class="lead">Самая нужная фраза в кафе, в кофейне, в магазине и в самолёте.</p>
+
+  <div class="card">
+    <div class="form">Can I have <span class="plus">+</span> что<span class="ex">Can I have a coffee, please? &middot; Can I have the menu, please?</span></div>
+    <div class="form">Could I have <span class="plus">+</span> что<span class="ex">Could I have a glass of water, please?</span></div>
+
+    <p>По-русски ты говоришь «можно мне кофе» или «мне, пожалуйста, кофе». По-английски это всегда целая фраза: <b>can I have</b> и дальше то, что ты хочешь.</p>
+    <div class="conj">
+      <div class="p">можно мне</div><div class="v">Can I have a chai?</div><div class="r">можно мне чай</div>
+      <div class="p">можно мне</div><div class="v">Can I have the bill?</div><div class="r">можно счёт</div>
+      <div class="p">вежливее</div><div class="v">Could I have the menu?</div><div class="r">можно меню</div>
+    </div>
+    <p><b>Could I</b> и <b>can I</b> значат одно и то же, <b>could</b> звучит мягче. Бери то, что быстрее вспомнится: обе фразы вежливые.</p>
+    <p>Есть ещё <b>can I get</b> - так говорят американцы, и в кофейнях ты это услышишь: <i>Can I get a latte?</i> Понимать надо, самой говорить не обязательно.</p>
+
+    <h3>Что идёт после have</h3>
+    <p>Дальше стоит вещь, и перед ней нужен артикль или количество. Голое слово без артикля звучит оборванно.</p>
+    <div class="wrong-right">
+      <div class="wr n">Can I have coffee?<small>без артикля</small></div>
+      <div class="wr y">Can I have a coffee?<small>одна чашка кофе</small></div>
+    </div>
+    <div class="conj">
+      <div class="p">одна штука</div><div class="v">a coffee, a chai, a lassi</div><div class="r">один напиток, одна порция</div>
+      <div class="p">то самое</div><div class="v">the menu, the bill, the key</div><div class="r">то, которое тут одно и понятно какое</div>
+      <div class="p">немного</div><div class="v">some water, some rice</div><div class="r">то, что не считают штуками</div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">02</span>Could you: прошу другого человека</h2>
+  <p class="lead">Когда тебе нужно не «дайте мне», а «сделайте, пожалуйста».</p>
+
+  <div class="card">
+    <div class="form">Could you <span class="plus">+</span> глагол<span class="ex">Could you bring the bill, please? &middot; Could you help me, please?</span></div>
+
+    <p>Разница простая. <b>Can I</b> - про себя, <b>could you</b> - про него: ты просишь человека что-то сделать.</p>
+    <div class="conj">
+      <div class="p">себе</div><div class="v">Can I have a blanket?</div><div class="r">можно мне плед</div>
+      <div class="p">ему</div><div class="v">Could you bring me a blanket?</div><div class="r">можете принести мне плед</div>
+      <div class="p">ему</div><div class="v">Could you say that again?</div><div class="r">можете повторить</div>
+      <div class="p">ему</div><div class="v">Could you help me with my bag?</div><div class="r">можете помочь с сумкой</div>
+    </div>
+
+    <h3>Глагол после can и could всегда голый</h3>
+    <p>Без <b>to</b> и без <b>s</b>, даже если речь про he или she. Это то же правило, что мы уже брали на отеле.</p>
+    <div class="wrong-right">
+      <div class="wr n">Could you to bring the bill?<small>лишнее to</small></div>
+      <div class="wr y">Could you bring the bill?<small>голый глагол</small></div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">03</span>I'd like: самый вежливый заказ</h2>
+  <p class="lead">Та же мысль, что «я хочу», только так говорят с незнакомыми людьми.</p>
+
+  <div class="card">
+    <div class="form">I'd like <span class="plus">+</span> что<span class="ex">I'd like a masala chai, please.</span></div>
+    <div class="form">I'd like <span class="plus">+</span> to <span class="plus">+</span> глагол<span class="ex">I'd like to pay by card. &middot; I'd like to order.</span></div>
+
+    <p><b>I'd like</b> это сокращение от <b>I would like</b>. В речи почти всегда говорят коротко, одним звуком: <i>айд лайк</i>.</p>
+    <div class="conj">
+      <div class="p">с вещью</div><div class="v">I'd like a table for two.</div><div class="r">я бы хотела столик на двоих</div>
+      <div class="p">с глаголом</div><div class="v">I'd like to see the menu.</div><div class="r">я бы хотела посмотреть меню</div>
+      <div class="p">с глаголом</div><div class="v">I'd like to pay in cash.</div><div class="r">я бы хотела заплатить наличными</div>
+    </div>
+    <p>Запомни разницу: после <b>I'd like</b> перед глаголом нужно <b>to</b>, а после <b>can</b> и <b>could</b> - нет. Это единственное место, где они расходятся.</p>
+    <div class="wrong-right">
+      <div class="wr n">I'd like pay by card<small>потерялось to</small></div>
+      <div class="wr y">I'd like to pay by card<small>с глаголом нужно to</small></div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">04</span>Please, excuse me и три фразы, которые звучат грубо</h2>
+  <p class="lead">Мелочь, на которой держится вся вежливость.</p>
+
+  <div class="card">
+    <h3>Please</h3>
+    <p>В английской просьбе <b>please</b> не довесок, а часть фразы: без него просьба звучит как команда. Самое простое место - в конце, после паузы: <i>Can I have a chai, please?</i></p>
+
+    <h3>Excuse me или sorry</h3>
+    <div class="conj">
+      <div class="p">Excuse me</div><div class="v">обратиться</div><div class="r">Excuse me, could you help me?</div>
+      <div class="p">Sorry</div><div class="v">извиниться</div><div class="r">Sorry, I don't understand.</div>
+    </div>
+    <p><b>Excuse me</b> - когда ты зовёшь официанта или трогаешь человека за плечо. <b>Sorry</b> - когда ты наступила на ногу или не расслышала.</p>
+
+    <h3>Так не говорим</h3>
+    <p>Эти три фразы грамматически верные, но в кафе звучат как приказ. Так говорят с ребёнком, не с официантом.</p>
+    <div class="wrong-right">
+      <div class="wr n">I want a coffee<small>я хочу кофе</small></div>
+      <div class="wr y">Can I have a coffee, please?<small>можно мне кофе</small></div>
+    </div>
+    <div class="wrong-right">
+      <div class="wr n">Give me the bill<small>дайте счёт</small></div>
+      <div class="wr y">Could you bring the bill, please?<small>можете принести счёт</small></div>
+    </div>
+    <div class="wrong-right">
+      <div class="wr n">Bring me water<small>принесите воду</small></div>
+      <div class="wr y">Can I have some water, please?<small>можно мне воды</small></div>
+    </div>
+    <p><b>I want</b> остаётся для своих: мужу, подруге, мне на занятии - сколько угодно. Для незнакомых берём три фразы сверху.</p>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">05</span>Что тебе ответят</h2>
+  <p class="lead">Половина разговора - это не твоя фраза, а чужая. Вот то, что ты услышишь в ответ.</p>
+
+  <div class="card">
+    <div class="conj">
+      <div class="p">да</div><div class="v">Sure. &middot; Of course.</div><div class="r">конечно</div>
+      <div class="p">вот, держи</div><div class="v">Here you are.</div><div class="r">когда тебе что-то подают</div>
+      <div class="p">ещё?</div><div class="v">Anything else?</div><div class="r">что-нибудь ещё</div>
+      <div class="p">всё?</div><div class="v">Is that all?</div><div class="r">это всё</div>
+      <div class="p">здесь или с собой</div><div class="v">For here or to take away?</div><div class="r">вопрос в любой кофейне</div>
+      <div class="p">хотите?</div><div class="v">Would you like anything to drink?</div><div class="r">будете что-нибудь пить</div>
+    </div>
+
+    <h3>Как отвечать</h3>
+    <p>На <i>Would you like...?</i> и <i>Anything else?</i> не говорят <i>yes</i> или <i>no</i> в одиночку, это звучит сухо. Добавляют одно слово.</p>
+    <div class="conj">
+      <div class="p">да</div><div class="v">Yes, please.</div><div class="r">да, пожалуйста</div>
+      <div class="p">нет</div><div class="v">No, thanks. That's all.</div><div class="r">нет, спасибо, это всё</div>
+      <div class="p">с собой</div><div class="v">To take away, please.</div><div class="r">с собой</div>
+      <div class="p">здесь</div><div class="v">For here, please.</div><div class="r">здесь</div>
+    </div>
+    <p>И если не расслышала: <b>Sorry, could you say that again?</b> Эта фраза спасает весь разговор, её стоит знать наизусть.</p>
+  </div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">06</span>Кофейня</h2>
+  <p class="lead">Слова берём сейчас, чтобы дальше упражнения шли уже на них.</p>
+  <div class="card voc" id="voc1"></div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">07</span>Кафе и ресторан</h2>
+  <p class="lead">От входа до счёта.</p>
+  <div class="card voc" id="voc2"></div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">08</span>Индия: чай, еда, вода</h2>
+  <p class="lead">То, что тебе пригодится прямо сегодня.</p>
+  <div class="card voc" id="voc3"></div>
+
+  <div class="note"><b>Две фразы про воду и остроту.</b> <b>No ice, please</b> и <b>bottled water, please</b> - это то, что в Индии говорят каждый раз, не объясняя причину. И <b>less spicy, please</b>: не «not spicy», а именно «поменьше остроты», так понимают лучше.</div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">09</span>Аэропорт и борт</h2>
+  <p class="lead">Те же просьбы, только в самолёте и на стойке.</p>
+  <div class="card voc" id="voc4"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">10</span>Can I или Could you</h2>
+  <p class="lead">Смотри, кому адресована просьба: себе или человеку напротив.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">11</span>Какая фраза вежливая</h2>
+  <p class="lead">По две фразы, выбирай ту, которую можно сказать официанту.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">12</span>To или без to</h2>
+  <p class="lead">После I'd like оно нужно, после can и could - нет.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">13</span>Собери просьбу</h2>
+  <p class="lead">Слова вразброс, порядок собираешь сама.</p>
+  <div class="card build" id="ex4"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">14</span>Что ты ответишь</h2>
+  <p class="lead">Тебе сказали фразу. Выбери ответ, который звучит нормально.</p>
+  <div class="card" id="ex5"></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">15</span>Диалог в кофейне</h2>
+  <p class="lead">Сначала читаем вместе, потом ты за гостя без подглядывания.</p>
+
+  <div class="card">
+    <div class="dlg" id="dlg">
+      <div class="a"><span class="who">A</span><span class="ln">Hi! What can I get you?</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Hi! Can I have a masala chai, please?</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Sure. Small or large?</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Large, please. And I'd like a croissant.</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Anything else?</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">No, thanks. That's all. How much is it?</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Four hundred rupees. For here or to take away?</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Sorry, could you say that again?</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">For here, or to take away?</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">To take away, please. Can I pay by card?</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Of course. Here you are.</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Thank you. Could I have a napkin, please?</span></div>
+    </div>
+    <div class="bar">
+      <button class="btn" type="button" data-hide="a">Спрятать реплики A</button>
+      <button class="btn" type="button" data-hide="b">Спрятать реплики B</button>
+    </div>
+  </div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">16</span>Ролевая: три круга</h2>
+  <p class="lead">Я за стойкой, ты гость. Каждый круг начинаем заново, и каждый раз что-то идёт не по плану.</p>
+
+  <div class="card">
+    <div class="q"><div class="stem">1. Кофейня. Берёшь кофе и что-то к нему, с собой. У них нет того, что ты просишь, выбираешь другое и спрашиваешь цену.</div></div>
+    <div class="q"><div class="stem">2. Ресторан в Индии. Столик на двоих, меню, блюдо без мяса и не очень острое, вода в бутылке без льда. В конце просишь счёт.</div></div>
+    <div class="q"><div class="stem">3. Борт самолёта. Просишь плед, воду и помощь с сумкой, тебя спрашивают chicken or pasta, и ты один раз не расслышала.</div></div>
+  </div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">17</span>Спроси сама</h2>
+  <p class="lead">Ситуация по-русски, фраза по-английски. Вслух, целым предложением.</p>
+  <div class="card" id="ex6"></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">18</span>Слово забылось: объясни другими словами</h2>
+  <p class="lead">В кафе это случается каждый день. Скажи своими словами, а потом нажми и посмотри один из вариантов. Твой вариант не обязан совпадать.</p>
+  <div class="card" id="ex7"></div>
+
+  <div class="tag sp">перевод</div>
+  <h2><span class="num">19</span>Переведи вслух</h2>
+  <p class="lead">Десять фраз подряд, без пауз на подумать.</p>
+  <div class="card" id="ex8"></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">20</span>Минута без остановки</h2>
+  <p class="lead">Одна минута про то, где и что ты ешь в Индии. Что заказываешь, что просишь каждый раз, что оказалось вкусным. Молчать нельзя, ошибаться можно.</p>
+
+  <div class="card">
+    <div class="q"><div class="stem">Опорные слова: <b>I'd like</b>, <b>can I have</b>, <b>spicy</b>, <b>bottled water</b>, <b>the bill</b>, <b>to take away</b>, <b>veg</b>, <b>chai</b>.</div></div>
+  </div>
+
+  <div class="tag">итог</div>
+  <h2><span class="num">21</span>Фразы урока</h2>
+  <p class="lead">Всё сегодняшнее в четырнадцати фразах. Дома закрывай перевод и проговаривай вслух.</p>
+
+  <div class="card" id="phrasesCard">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">Can I have a chai, please?</div><div class="ru">можно мне чай</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">Could I have the menu, please?</div><div class="ru">можно меню</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">I'd like a table for two.</div><div class="ru">я бы хотела столик на двоих</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">I'd like to pay by card.</div><div class="ru">я бы хотела заплатить картой</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">Could you bring the bill, please?</div><div class="ru">можете принести счёт</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">Can I have some water, please?</div><div class="ru">можно мне воды</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">Bottled water, no ice, please.</div><div class="ru">воду в бутылке, без льда</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Is it very spicy? Less spicy, please.</div><div class="ru">это очень острое? поменьше остроты</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">Can I have it to take away?</div><div class="ru">можно с собой</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">Sorry, could you say that again?</div><div class="ru">извините, можете повторить</div></div></div>
+    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">Excuse me, could you help me with my bag?</div><div class="ru">извините, можете помочь с сумкой</div></div></div>
+    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">Can I have a window seat, please?</div><div class="ru">можно место у окна</div></div></div>
+    <div class="ph"><div class="n">13</div><div class="txt"><div class="en">No, thanks. That's all.</div><div class="ru">нет, спасибо, это всё</div></div></div>
+    <div class="ph"><div class="n">14</div><div class="txt"><div class="en">Yes, please. Here you are.</div><div class="ru">да, пожалуйста. вот, держите</div></div></div>
+    <div class="bar">
+      <button class="btn" id="hideRu">Спрятать перевод</button>
+    </div>
+  </div>
+
+  <div class="foot">Урок 6 &middot; can, could, I'd like &middot; кофейня, кафе и борт</div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  function onClick(id, fn){ var el = document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+  var card = document.getElementById("phrasesCard");
+  onClick("hideRu", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  var dlg = document.getElementById("dlg");
+  var hideBtns = document.querySelectorAll("[data-hide]");
+  for(var h=0;h<hideBtns.length;h++){
+    hideBtns[h].addEventListener("click", function(){
+      var on = dlg.classList.toggle("hide-" + this.getAttribute("data-hide"));
+      this.classList.toggle("on", on);
+    });
+  }
+
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.innerHTML = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  function listBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(t, i){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = (i + 1) + ". " + t;
+      q.appendChild(stem);
+      host.appendChild(q);
+    });
+  }
+
+  function revealBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var w = document.createElement("div"); w.className = "pair";
+      var b = document.createElement("button"); b.className = "rev"; b.type = "button";
+      b.textContent = p.ru;
+      var a = document.createElement("div"); a.className = "ans";
+      a.innerHTML = p.en;
+      b.addEventListener("click", function(){ a.classList.toggle("show"); });
+      w.appendChild(b); w.appendChild(a);
+      host.appendChild(w);
+    });
+  }
+
+  /* ========== 10. can I или could you ========== */
+  choiceBlock("ex1", [
+    {stem:'<u></u> have a large latte, please?', ru:'можно мне большой латте', opts:["Can I","Could you"], ok:0, why:"Верно. Просишь для себя"},
+    {stem:'<u></u> bring the bill, please?', ru:'можете принести счёт', opts:["Can I","Could you"], ok:1, why:"Верно. Просишь человека что-то сделать"},
+    {stem:'<u></u> have some water, please?', ru:'можно мне воды', opts:["Can I","Could you"], ok:0, why:"Верно. Про себя"},
+    {stem:'<u></u> help me with my bag?', ru:'можете помочь мне с сумкой', opts:["Can I","Could you"], ok:1, why:"Верно. Это просьба к нему"},
+    {stem:'<u></u> say that again, please?', ru:'можете повторить', opts:["Can I","Could you"], ok:1, why:"Верно. Повторить должен он"},
+    {stem:'<u></u> pay by card?', ru:'можно заплатить картой', opts:["Can I","Could you"], ok:0, why:"Верно. Платишь ты"},
+    {stem:'<u></u> have a window seat, please?', ru:'можно место у окна', opts:["Can I","Could you"], ok:0, why:"Верно. Место нужно тебе"},
+    {stem:'<u></u> make it less spicy, please?', ru:'можете сделать поменьше остроты', opts:["Can I","Could you"], ok:1, why:"Верно. Делает он"}
+  ]);
+
+  /* ========== 11. какая фраза вежливая ========== */
+  choiceBlock("ex2", [
+    {stem:'1', opts:["I want a coffee.","Can I have a coffee, please?"], ok:1, why:"Верно. I want звучит как приказ"},
+    {stem:'2', opts:["Could you bring the bill, please?","Give me the bill."], ok:0, why:"Верно. Give me - это команда"},
+    {stem:'3', opts:["Bring me water.","Can I have some water, please?"], ok:1, why:"Верно. С незнакомым человеком так"},
+    {stem:'4', opts:["I'd like a table for two, please.","I want a table for two."], ok:0, why:"Верно. I'd like - самая вежливая форма"},
+    {stem:'5', opts:["Sorry, could you help me?","Excuse me, could you help me?"], ok:1, why:"Верно. Excuse me - когда обращаешься первой"},
+    {stem:'6', opts:["Can I have the menu?","Menu."], ok:0, why:"Верно. Одно слово звучит как требование"}
+  ], true);
+
+  /* ========== 12. to или без to ========== */
+  choiceBlock("ex3", [
+    {stem:"I'd like <u></u> the bill, please.", ru:'я бы хотела счёт', opts:["have","to have"], ok:1, why:"Верно. После I'd like перед глаголом нужно to"},
+    {stem:'Could you <u></u> me a blanket?', ru:'можете принести мне плед', opts:["bring","to bring"], ok:0, why:"Верно. После could глагол голый"},
+    {stem:"I'd like <u></u> in cash.", ru:'я бы хотела заплатить наличными', opts:["pay","to pay"], ok:1, why:"Верно. I'd like to pay"},
+    {stem:'Can I <u></u> it to take away?', ru:'можно это с собой', opts:["have","to have"], ok:0, why:"Верно. После can - голый глагол"},
+    {stem:"I'd like <u></u> the menu, please.", ru:'я бы хотела посмотреть меню', opts:["see","to see"], ok:1, why:"Верно. I'd like to see"},
+    {stem:'Could you <u></u> that again, please?', ru:'можете повторить', opts:["say","to say"], ok:0, why:"Верно. После could to не нужно"}
+  ]);
+
+  /* ========== 13. собери просьбу ========== */
+  buildBlock("ex4", [
+    {ru:"Можно мне чай, пожалуйста?", words:["a chai","Can","have","I","please"], ok:"Can I have a chai please"},
+    {ru:"Можете принести счёт, пожалуйста?", words:["the bill","Could","bring","you","please"], ok:"Could you bring the bill please"},
+    {ru:"Я бы хотела заплатить картой.", words:["by card","I'd like","pay","to"], ok:"I'd like to pay by card"},
+    {ru:"Можно мне воду в бутылке, без льда?", words:["bottled water","Can","have","I","no ice"], ok:"Can I have bottled water no ice"},
+    {ru:"Извините, можете помочь мне с сумкой?", words:["with my bag","Excuse me","help","could you","me"], ok:"Excuse me could you help me with my bag"},
+    {ru:"Я бы хотела столик на двоих, пожалуйста.", words:["a table","I'd like","for two","please"], ok:"I'd like a table for two please"}
+  ]);
+
+  /* ========== 14. что ты ответишь ========== */
+  choiceBlock("ex5", [
+    {stem:'Anything else?', ru:'что-нибудь ещё', opts:["No, thanks. That's all.","No."], ok:0, why:"Верно. Одно no звучит сухо"},
+    {stem:'For here or to take away?', ru:'здесь или с собой', opts:["Yes, please.","To take away, please."], ok:1, why:"Верно. Тут выбирают из двух, а не отвечают да"},
+    {stem:'Would you like anything to drink?', ru:'будете что-нибудь пить', opts:["Yes, please. Can I have a chai?","Yes, I want chai."], ok:0, why:"Верно. Yes, please и дальше просьба"},
+    {stem:'Here you are.', ru:'вот, держите', opts:["Thank you.","Of course."], ok:0, why:"Верно. Тебе подали - благодаришь"},
+    {stem:'Four hundred rupees.', ru:'четыреста рупий', opts:["Sorry, could you say that again?","Sorry, I say again?"], ok:0, why:"Верно. Это та самая спасательная фраза"},
+    {stem:'Is that all?', ru:'это всё', opts:["Yes, that's all. Thank you.","Yes, all."], ok:0, why:"Верно. Целая фраза вместо обрубка"}
+  ], true);
+
+  /* ========== 17. спроси сама ========== */
+  listBlock("ex6", [
+    "Ты хочешь большой кофе с собой.",
+    "Тебе нужно меню.",
+    "Ты просишь столик на двоих.",
+    "Ты хочешь воду в бутылке и без льда.",
+    "Ты спрашиваешь, очень ли острое это блюдо.",
+    "Ты просишь сделать не так остро.",
+    "Ты просишь счёт.",
+    "Ты хочешь заплатить картой.",
+    "Ты не расслышала цену.",
+    "Тебе нужен плед в самолёте.",
+    "Ты просишь помочь положить сумку наверх.",
+    "Ты хочешь место у окна."
+  ]);
+
+  /* ========== 18. объясни другими словами ========== */
+  revealBlock("ex7", [
+    {ru:"соломинка", en:"It's a thin plastic tube. You drink your juice with it."},
+    {ru:"салфетка", en:"It's a small piece of paper. I clean my hands with it."},
+    {ru:"трубочка для кофе навынос, крышка", en:"It's the top of the cup. It closes the cup, so the coffee doesn't go out."},
+    {ru:"острый", en:"It's very hot in your mouth, like chilli. Not hot like tea, hot like pepper."},
+    {ru:"вегетарианец", en:"I don't eat meat, chicken or fish. Only vegetables, rice and paneer."},
+    {ru:"счёт", en:"It's the paper with the price. I ask for it when I want to pay."},
+    {ru:"лёд", en:"It's cold water, but hard. It's in your drink in summer."},
+    {ru:"официант", en:"He works in a restaurant. He brings the food to your table."}
+  ]);
+
+  /* ========== 19. переведи вслух ========== */
+  listBlock("ex8", [
+    "Можно мне большой чай, пожалуйста?",
+    "Я бы хотела столик на двоих.",
+    "Можете принести меню?",
+    "Можно мне воду в бутылке, без льда?",
+    "Это очень острое?",
+    "Поменьше остроты, пожалуйста.",
+    "Можете принести счёт?",
+    "Я бы хотела заплатить картой.",
+    "Извините, можете повторить?",
+    "Можно это с собой?"
+  ]);
+
+  /* ========== слова ========== */
+  vocab("voc1", [["a coffee shop","кофейня"],["a latte","латте"],["an americano","американо"],
+    ["black coffee","чёрный кофе"],["with milk","с молоком"],["oat milk","овсяное молоко"],
+    ["no sugar","без сахара"],["small / large","маленький / большой"],
+    ["to take away","с собой"],["for here","здесь"],["a cup","чашка"],
+    ["a lid","крышка"],["a straw","трубочка"],["a napkin","салфетка"],
+    ["a croissant","круассан"],["How much is it?","сколько это стоит"]]);
+
+  vocab("voc2", [["a table for two","столик на двоих"],["the menu","меню"],
+    ["to order","заказать"],["a starter","закуска"],["a main course","основное блюдо"],
+    ["a dessert","десерт"],["the bill","счёт"],["to pay by card","заплатить картой"],
+    ["in cash","наличными"],["tap water","вода из-под крана"],["bottled water","вода в бутылке"],
+    ["spicy","острый"],["without onion","без лука"],["I'm allergic to nuts","у меня аллергия на орехи"],
+    ["a takeaway box","коробка с собой"],["a waiter","официант"]]);
+
+  vocab("voc3", [["masala chai","масала чай"],["a thali","тхали, комплексный обед"],
+    ["a lassi","ласси"],["naan","лепёшка наан"],["roti","лепёшка роти"],
+    ["paneer","панир, индийский сыр"],["veg / non-veg","без мяса / с мясом"],
+    ["rice","рис"],["dal","дал, чечевица"],["less spicy, please","поменьше остроты"],
+    ["no ice, please","без льда"],["Is it very spicy?","это очень острое"],
+    ["a vegetarian","вегетарианец"],["street food","уличная еда"]]);
+
+  vocab("voc4", [["a window seat","место у окна"],["an aisle seat","место у прохода"],
+    ["a blanket","плед, одеяло"],["headphones","наушники"],
+    ["chicken or pasta?","курица или паста"],["a bottle of water","бутылка воды"],
+    ["Could you help me with my bag?","можете помочь с сумкой"],
+    ["an overhead locker","полка наверху"],["a tray table","столик в кресле"],
+    ["Could you say that again?","можете повторить"]]);
+
+})();
+</script>
+
+</body>
+</html>
