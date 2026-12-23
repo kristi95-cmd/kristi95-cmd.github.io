@@ -369,32 +369,17 @@
   <div class="card voc" id="voc4"></div>
 
   <div class="tag pr">практика</div>
-  <h2><span class="num">10</span>Can I или Could you</h2>
-  <p class="lead">Смотри, кому адресована просьба: себе или человеку напротив.</p>
-  <div class="card" id="ex1"></div>
-
-  <div class="tag pr">практика</div>
-  <h2><span class="num">11</span>Какая фраза вежливая</h2>
-  <p class="lead">По две фразы, выбирай ту, которую можно сказать официанту.</p>
-  <div class="card" id="ex2"></div>
-
-  <div class="tag pr">практика</div>
-  <h2><span class="num">12</span>To или без to</h2>
-  <p class="lead">После I'd like оно нужно, после can и could - нет.</p>
-  <div class="card" id="ex3"></div>
-
-  <div class="tag pr">практика</div>
-  <h2><span class="num">13</span>Собери просьбу</h2>
+  <h2><span class="num">10</span>Собери просьбу</h2>
   <p class="lead">Слова вразброс, порядок собираешь сама.</p>
   <div class="card build" id="ex4"></div>
 
   <div class="tag pr">практика</div>
-  <h2><span class="num">14</span>Что ты ответишь</h2>
+  <h2><span class="num">11</span>Что ты ответишь</h2>
   <p class="lead">Тебе сказали фразу. Выбери ответ, который звучит нормально.</p>
   <div class="card" id="ex5"></div>
 
   <div class="tag sp">говорение</div>
-  <h2><span class="num">15</span>Диалог в кофейне</h2>
+  <h2><span class="num">12</span>Диалог в кофейне</h2>
   <p class="lead">Сначала читаем вместе, потом ты за гостя без подглядывания.</p>
 
   <div class="card">
@@ -419,7 +404,7 @@
   </div>
 
   <div class="tag sp">говорение</div>
-  <h2><span class="num">16</span>Ролевая: три круга</h2>
+  <h2><span class="num">13</span>Ролевая: три круга</h2>
   <p class="lead">Я за стойкой, ты гость. Каждый круг начинаем заново, и каждый раз что-то идёт не по плану.</p>
 
   <div class="card">
@@ -429,22 +414,22 @@
   </div>
 
   <div class="tag sp">говорение</div>
-  <h2><span class="num">17</span>Спроси сама</h2>
+  <h2><span class="num">14</span>Спроси сама</h2>
   <p class="lead">Ситуация по-русски, фраза по-английски. Вслух, целым предложением.</p>
   <div class="card" id="ex6"></div>
 
   <div class="tag sp">говорение</div>
-  <h2><span class="num">18</span>Слово забылось: объясни другими словами</h2>
+  <h2><span class="num">15</span>Слово забылось: объясни другими словами</h2>
   <p class="lead">В кафе это случается каждый день. Скажи своими словами, а потом нажми и посмотри один из вариантов. Твой вариант не обязан совпадать.</p>
   <div class="card" id="ex7"></div>
 
   <div class="tag sp">перевод</div>
-  <h2><span class="num">19</span>Переведи вслух</h2>
+  <h2><span class="num">16</span>Переведи вслух</h2>
   <p class="lead">Десять фраз подряд, без пауз на подумать.</p>
   <div class="card" id="ex8"></div>
 
   <div class="tag sp">говорение</div>
-  <h2><span class="num">20</span>Минута без остановки</h2>
+  <h2><span class="num">17</span>Минута без остановки</h2>
   <p class="lead">Одна минута про то, где и что ты ешь в Индии. Что заказываешь, что просишь каждый раз, что оказалось вкусным. Молчать нельзя, ошибаться можно.</p>
 
   <div class="card">
@@ -452,7 +437,7 @@
   </div>
 
   <div class="tag">итог</div>
-  <h2><span class="num">21</span>Фразы урока</h2>
+  <h2><span class="num">18</span>Фразы урока</h2>
   <p class="lead">Всё сегодняшнее в четырнадцати фразах. Дома закрывай перевод и проговаривай вслух.</p>
 
   <div class="card" id="phrasesCard">
@@ -601,39 +586,7 @@
     });
   }
 
-  /* ========== 10. can I или could you ========== */
-  choiceBlock("ex1", [
-    {stem:'<u></u> have a large latte, please?', ru:'можно мне большой латте', opts:["Can I","Could you"], ok:0, why:"Верно. Просишь для себя"},
-    {stem:'<u></u> bring the bill, please?', ru:'можете принести счёт', opts:["Can I","Could you"], ok:1, why:"Верно. Просишь человека что-то сделать"},
-    {stem:'<u></u> have some water, please?', ru:'можно мне воды', opts:["Can I","Could you"], ok:0, why:"Верно. Про себя"},
-    {stem:'<u></u> help me with my bag?', ru:'можете помочь мне с сумкой', opts:["Can I","Could you"], ok:1, why:"Верно. Это просьба к нему"},
-    {stem:'<u></u> say that again, please?', ru:'можете повторить', opts:["Can I","Could you"], ok:1, why:"Верно. Повторить должен он"},
-    {stem:'<u></u> pay by card?', ru:'можно заплатить картой', opts:["Can I","Could you"], ok:0, why:"Верно. Платишь ты"},
-    {stem:'<u></u> have a window seat, please?', ru:'можно место у окна', opts:["Can I","Could you"], ok:0, why:"Верно. Место нужно тебе"},
-    {stem:'<u></u> make it less spicy, please?', ru:'можете сделать поменьше остроты', opts:["Can I","Could you"], ok:1, why:"Верно. Делает он"}
-  ]);
-
-  /* ========== 11. какая фраза вежливая ========== */
-  choiceBlock("ex2", [
-    {stem:'1', opts:["I want a coffee.","Can I have a coffee, please?"], ok:1, why:"Верно. I want звучит как приказ"},
-    {stem:'2', opts:["Could you bring the bill, please?","Give me the bill."], ok:0, why:"Верно. Give me - это команда"},
-    {stem:'3', opts:["Bring me water.","Can I have some water, please?"], ok:1, why:"Верно. С незнакомым человеком так"},
-    {stem:'4', opts:["I'd like a table for two, please.","I want a table for two."], ok:0, why:"Верно. I'd like - самая вежливая форма"},
-    {stem:'5', opts:["Sorry, could you help me?","Excuse me, could you help me?"], ok:1, why:"Верно. Excuse me - когда обращаешься первой"},
-    {stem:'6', opts:["Can I have the menu?","Menu."], ok:0, why:"Верно. Одно слово звучит как требование"}
-  ], true);
-
-  /* ========== 12. to или без to ========== */
-  choiceBlock("ex3", [
-    {stem:"I'd like <u></u> the bill, please.", ru:'я бы хотела счёт', opts:["have","to have"], ok:1, why:"Верно. После I'd like перед глаголом нужно to"},
-    {stem:'Could you <u></u> me a blanket?', ru:'можете принести мне плед', opts:["bring","to bring"], ok:0, why:"Верно. После could глагол голый"},
-    {stem:"I'd like <u></u> in cash.", ru:'я бы хотела заплатить наличными', opts:["pay","to pay"], ok:1, why:"Верно. I'd like to pay"},
-    {stem:'Can I <u></u> it to take away?', ru:'можно это с собой', opts:["have","to have"], ok:0, why:"Верно. После can - голый глагол"},
-    {stem:"I'd like <u></u> the menu, please.", ru:'я бы хотела посмотреть меню', opts:["see","to see"], ok:1, why:"Верно. I'd like to see"},
-    {stem:'Could you <u></u> that again, please?', ru:'можете повторить', opts:["say","to say"], ok:0, why:"Верно. После could to не нужно"}
-  ]);
-
-  /* ========== 13. собери просьбу ========== */
+  /* ========== 10. собери просьбу ========== */
   buildBlock("ex4", [
     {ru:"Можно мне чай, пожалуйста?", words:["a chai","Can","have","I","please"], ok:"Can I have a chai please"},
     {ru:"Можете принести счёт, пожалуйста?", words:["the bill","Could","bring","you","please"], ok:"Could you bring the bill please"},
@@ -643,7 +596,7 @@
     {ru:"Я бы хотела столик на двоих, пожалуйста.", words:["a table","I'd like","for two","please"], ok:"I'd like a table for two please"}
   ]);
 
-  /* ========== 14. что ты ответишь ========== */
+  /* ========== 11. что ты ответишь ========== */
   choiceBlock("ex5", [
     {stem:'Anything else?', ru:'что-нибудь ещё', opts:["No, thanks. That's all.","No."], ok:0, why:"Верно. Одно no звучит сухо"},
     {stem:'For here or to take away?', ru:'здесь или с собой', opts:["Yes, please.","To take away, please."], ok:1, why:"Верно. Тут выбирают из двух, а не отвечают да"},
@@ -653,7 +606,7 @@
     {stem:'Is that all?', ru:'это всё', opts:["Yes, that's all. Thank you.","Yes, all."], ok:0, why:"Верно. Целая фраза вместо обрубка"}
   ], true);
 
-  /* ========== 17. спроси сама ========== */
+  /* ========== 14. спроси сама ========== */
   listBlock("ex6", [
     "Ты хочешь большой кофе с собой.",
     "Тебе нужно меню.",
@@ -669,7 +622,7 @@
     "Ты хочешь место у окна."
   ]);
 
-  /* ========== 18. объясни другими словами ========== */
+  /* ========== 15. объясни другими словами ========== */
   revealBlock("ex7", [
     {ru:"соломинка", en:"It's a thin plastic tube. You drink your juice with it."},
     {ru:"салфетка", en:"It's a small piece of paper. I clean my hands with it."},
@@ -681,7 +634,7 @@
     {ru:"официант", en:"He works in a restaurant. He brings the food to your table."}
   ]);
 
-  /* ========== 19. переведи вслух ========== */
+  /* ========== 16. переведи вслух ========== */
   listBlock("ex8", [
     "Можно мне большой чай, пожалуйста?",
     "Я бы хотела столик на двоих.",
