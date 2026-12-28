@@ -190,6 +190,14 @@
   .vi .t{color:var(--soft); font-size:14px}
   @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
 
+  .jobs{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:4px}
+  .jb{background:var(--tile-2); border-radius:14px; padding:14px 8px 12px; text-align:center}
+  .jb .pic{font-size:40px; line-height:1.1; display:block}
+  .jb .en{display:block; font-weight:700; font-size:16px; margin-top:6px}
+  .jb .ru{display:block; color:var(--soft); font-size:13px; margin-top:2px}
+  @media (max-width:520px){ .jobs{grid-template-columns:repeat(3,1fr)} .jb .pic{font-size:34px} }
+  @media print{ .jobs{grid-template-columns:repeat(4,1fr)} .jb{background:none; border:1px solid var(--line)} }
+
   .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
     letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
   .tag.later{background:#eee8f3; color:#5c3d7a}
@@ -400,7 +408,23 @@
 
   <div class="tag wd">слова</div>
   <h2><span class="num">10</span>Профессии: слова к заданию</h2>
-  <p class="lead">Эти слова нужны в упражнениях ниже. Сначала читаем их вслух и разбираем, где <b>a</b>, а где <b>an</b>, и только потом беремся за задания.</p>
+  <p class="lead">Эти слова нужны в упражнениях ниже. Сначала смотрим на картинки и читаем вслух, потом разбираем, где <b>a</b>, а где <b>an</b>, и только после этого беремся за задания.</p>
+  <div class="card">
+    <div class="jobs">
+      <div class="jb"><span class="pic">&#128104;&#8205;&#9877;&#65039;</span><span class="en">a doctor</span><span class="ru">врач</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#9877;&#65039;</span><span class="en">a nurse</span><span class="ru">медсестра</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#127979;</span><span class="en">a teacher</span><span class="ru">учитель</span></div>
+      <div class="jb"><span class="pic">&#128666;</span><span class="en">a driver</span><span class="ru">водитель</span></div>
+      <div class="jb"><span class="pic">&#128104;&#8205;&#127859;</span><span class="en">a cook</span><span class="ru">повар</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#127891;</span><span class="en">a student</span><span class="ru">студент</span></div>
+      <div class="jb"><span class="pic">&#128208;</span><span class="en">an architect</span><span class="ru">архитектор</span></div>
+      <div class="jb"><span class="pic">&#128119;</span><span class="en">an engineer</span><span class="ru">инженер</span></div>
+      <div class="jb"><span class="pic">&#127917;</span><span class="en">an actor</span><span class="ru">актёр</span></div>
+      <div class="jb"><span class="pic">&#128104;&#8205;&#128188;</span><span class="en">a manager</span><span class="ru">менеджер</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#128187;</span><span class="en">a personal assistant</span><span class="ru">личный помощник</span></div>
+      <div class="jb"><span class="pic">&#10067;</span><span class="en">And you?</span><span class="ru">а вы кем работаете</span></div>
+    </div>
+  </div>
   <div class="card">
     <div class="voc" id="voc3"></div>
   </div>
