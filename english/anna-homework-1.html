@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 1. Местоимения и am, is, are</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Manrope","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55; -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  h3{font-size:16px; font-weight:800; margin:0 0 8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .chain{padding:9px 0; border-bottom:1px solid var(--line)}
+  .chain:last-of-type{border-bottom:none}
+  .chain .n{color:var(--mute); font-size:15px}
+  .chain .l{font-size:18px; font-weight:700; color:var(--deep); margin-top:2px}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px; margin-right:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:26px 0 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px; margin:0}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+  .foot .ver{display:block; margin-top:6px; font-size:12px; opacity:.6; font-weight:600}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .scr .t{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Кристина &middot; английский &middot; домашка к уроку 1</div>
+    <h1>Местоимения и глагол<em>am, is, are</em></h1>
+    <p>Первое задание страница проверяет сама, второе пишете и присылаете.</p>
+  </div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">01</span>Выберите слово, которого не хватает</h2>
+  <p class="lead">Нажмите вариант прямо на странице. Присылать ничего не надо.</p>
+  <div class="card" id="c1"></div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">02</span>Переведите на английский</h2>
+  <p class="lead">Напишите предложения целиком и пришлите текстом.</p>
+
+  <div class="card">
+    <h3>Как это выглядит</h3>
+    <div class="chain">
+      <div class="n">Он водитель.</div>
+      <div class="l">He is a driver.</div>
+    </div>
+    <div class="chain">
+      <div class="n">Моя мама медсестра.</div>
+      <div class="l">My mum is a nurse.</div>
+    </div>
+    <div class="chain">
+      <div class="n">- Доброе утро! - Доброе утро! Хорошего дня!</div>
+      <div class="l">- Good morning! - Good morning! Have a nice day!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Я личный помощник. А вы кем работаете?</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Он мой начальник. Он менеджер.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Она моя сестра. Она студентка.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Мы из России. Мы из Москвы.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Они сегодня на работе.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Мой телефон новый.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Мой город большой.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">- Привет! Как дела? - Хорошо, спасибо. А вы?</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">- Как вас зовут? - Меня зовут Нина. Приятно познакомиться.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Я сегодня устала. Мой друг занят.</div></div>
+  </div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом</b> - задание 02, предложения с номерами.</p>
+    <p class="small">Задание 01 страница проверяет сама, присылать его не надо. Если какое-то место совсем не идёт, пропустите и напишите об этом - разберём на занятии.</p>
+  </div>
+
+  <div class="foot">Домашка к уроку 1 &middot; местоимения и am, is, are
+    <span class="ver">обновлено 29.12.2026</span></div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  function choiceBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt"; b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt " + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : "Не то, попробуйте другой";
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  choiceBlock("c1", [
+    {stem:'<u></u> am a personal assistant.', ru:'я личный помощник',
+     opts:["I","You"], ok:0, why:"Верно. Про себя всегда I, и всегда с большой буквы"},
+    {stem:'How are <u></u>?', ru:'как дела',
+     opts:["I","you"], ok:1, why:"Верно. Спрашиваете у собеседника"},
+    {stem:'Max is my boss. <u></u> is a manager.', ru:'Макс мой начальник, он менеджер',
+     opts:["he","she","it"], ok:0, why:"Верно"},
+    {stem:'Nina is my sister. <u></u> is a student.', ru:'Нина моя сестра, она студентка',
+     opts:["he","she","it"], ok:1, why:"Верно"},
+    {stem:'Moscow is my city. <u></u> is big.', ru:'Москва мой город, он большой',
+     opts:["he","she","it"], ok:2, why:"Верно. Город это вещь, по-английски it"},
+    {stem:'My phone is new. <u></u> is nice.', ru:'мой телефон новый, он хороший',
+     opts:["he","she","it"], ok:2, why:"Верно. Любая вещь это it, даже если по-русски она «он»"},
+    {stem:'My sister and my mum are at home. <u></u> are tired.', ru:'сестра и мама дома, они устали',
+     opts:["we","they"], ok:1, why:"Верно. Меня там нет, значит they"},
+    {stem:'My friend and I are at work. <u></u> are busy.', ru:'мы с подругой на работе, мы заняты',
+     opts:["we","they"], ok:0, why:"Верно. Я внутри, значит we"},
+    {stem:'I <u></u> from Russia.', ru:'я из России',
+     opts:["am","is","are"], ok:0, why:"Верно. am живёт только с I"},
+    {stem:'You <u></u> my teacher.', ru:'вы мой преподаватель',
+     opts:["am","is","are"], ok:2, why:"Верно. С you всегда are"},
+    {stem:'My boss <u></u> busy today.', ru:'мой начальник сегодня занят',
+     opts:["am","is","are"], ok:1, why:"Верно. Один человек, значит is"},
+    {stem:'Nina <u></u> my friend.', ru:'Нина моя подруга',
+     opts:["am","is","are"], ok:1, why:"Верно. Имя это та же «она», значит is"},
+    {stem:'It <u></u> my city.', ru:'это мой город',
+     opts:["am","is","are"], ok:1, why:"Верно"},
+    {stem:'They <u></u> from Italy.', ru:'они из Италии',
+     opts:["am","is","are"], ok:2, why:"Верно"},
+    {stem:'My colleague and I <u></u> at work.', ru:'мы с коллегой на работе',
+     opts:["am","is","are"], ok:2, why:"Верно. Коллега и я - это we, значит are"}
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
