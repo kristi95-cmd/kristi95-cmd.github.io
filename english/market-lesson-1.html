@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7. How much is it?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* текст на чтение */
+  .read{font-size:18px; line-height:1.7}
+  .read p{margin:0 0 12px}
+  .read p:last-child{margin-bottom:0}
+  .read b{color:var(--accent); font-weight:800}
+  .read .nn{font-size:12px; font-weight:800; color:var(--mute); margin-right:6px}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.screen-only{display:none !important}
+    .rev{background:none; padding:0 0 2px; font-weight:600; color:var(--soft); font-size:16px}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- таблицы ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* две колонки: посчитать / не посчитать */
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0}
+  .col{background:var(--tile); border-radius:12px; padding:14px 16px}
+  .col h4{margin:0 0 8px; font-size:14px; font-weight:800; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--accent)}
+  .col ul{margin:0; padding-left:18px; font-size:16px}
+  .col li{margin:4px 0}
+  .col .say{display:block; color:var(--soft); font-size:14px; margin-top:8px}
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} .two{grid-template-columns:1fr} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag.rd{background:#f0f3ea; color:#4a5f26}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English for travel &middot; урок 7</div>
+    <h1>How much is it?<em>Some, any и сколько именно</em></h1>
+    <p>Еда, рынок, магазин и деньги. Сегодня берём маленькие слова, которые нужны, когда говоришь про количество: some, any, a few, a little, much, many. И два разных «сколько»: how much и how many.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>&rarr;</span><div>Говоришь, что у тебя есть, а чего нет.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Спрашиваешь в магазине и на рынке: есть ли, сколько стоит, сколько штук.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Уточняешь состав блюда и говоришь про свою аллергию.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Понимаешь цену на слух и просишь скидку.</div></div>
+  </div>
+
+  <div class="note"><b>Как идём.</b> Сначала some и any, сразу с упражнениями. Потом вторая половина: a few, a little, much, many, how much и цены. В конце читаем текст про рынок и говорим.</div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">01</span>То, что можно посчитать, и то, что нельзя</h2>
+  <p class="lead">С этого начинается тема. Английский делит слова на две группы, и от этого зависит, какое слово ставить дальше.</p>
+
+  <div class="card">
+    <p>Яблоки можно посчитать: одно, два, пять. Рис посчитать нельзя. Никто не скажет «два риса». Рис, вода, чай, хлеб, деньги - это то, чего бывает <b>много или мало</b>, но не штуками.</p>
+
+    <div class="two">
+      <div class="col">
+        <h4>можно посчитать</h4>
+        <ul>
+          <li>an apple - two apples</li>
+          <li>a banana - five bananas</li>
+          <li>a bottle - three bottles</li>
+          <li>a tomato - ten tomatoes</li>
+        </ul>
+        <span class="say">есть одна штука и есть много штук, значит есть и <b>a</b>, и окончание <b>-s</b></span>
+      </div>
+      <div class="col">
+        <h4>посчитать нельзя</h4>
+        <ul>
+          <li>rice, bread, cheese</li>
+          <li>water, tea, coffee, milk</li>
+          <li>sugar, salt, oil</li>
+          <li>money, time, help</li>
+        </ul>
+        <span class="say">нет ни <b>a</b>, ни <b>-s</b>: не «a rice», не «breads», не «moneys»</span>
+      </div>
+    </div>
+
+    <p>В русском такого деления нет, поэтому тут и ошибаются. По-русски «деньги» - это как будто много. По-английски <b>money</b> - одно слово про всё сразу, и глагол при нём один: <b>money is</b>, а не <b>money are</b>.</p>
+
+    <div class="wrong-right">
+      <div class="wr n">I need two breads.<small>хлеб не считают штуками</small></div>
+      <div class="wr y">I need two pieces of bread.<small>два куска хлеба</small></div>
+      <div class="wr n">The money are on the table.<small>money это масса</small></div>
+      <div class="wr y">The money is on the table.<small>деньги на столе</small></div>
+    </div>
+
+    <div class="note"><b>Как посчитать то, что не считается.</b> Добавь мерку: <b>a bottle of water</b>, <b>a cup of tea</b>, <b>a piece of bread</b>, <b>a bag of rice</b>, <b>half a kilo of tomatoes</b>. Мерку посчитать можно: <b>two bottles of water</b>.</div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">02</span>Some: есть сколько-то, а сколько - не важно</h2>
+  <p class="lead">Самое частое из этих слов. По-русски мы его обычно вообще не произносим.</p>
+
+  <div class="card">
+    <div class="form">some <span class="plus">+</span> много штук<span class="ex">I have some apples. &middot; We need some tomatoes.</span></div>
+    <div class="form">some <span class="plus">+</span> то, что не считают<span class="ex">I have some water. &middot; We need some rice.</span></div>
+
+    <p>По-русски ты скажешь «у меня есть вода». По-английски - <b>I have some water</b>. <b>Some</b> не значит «немного». Оно значит «сколько-то, а сколько - не важно». Ставим его и к штукам, и к тому, что не считают.</p>
+
+    <div class="conj">
+      <div class="p">утверждение</div><div class="v">I have some money.</div><div class="r">у меня есть деньги</div>
+      <div class="p">утверждение</div><div class="v">We buy some fruit at the market.</div><div class="r">мы покупаем фрукты на рынке</div>
+      <div class="p">утверждение</div><div class="v">There are some eggs in the fridge.</div><div class="r">в холодильнике есть яйца</div>
+    </div>
+
+    <p>Если штука одна, <b>some</b> не нужен. Там работает <b>a</b>. <b>I have an apple</b> - одно яблоко. <b>I have some apples</b> - несколько яблок.</p>
+
+    <div class="wrong-right">
+      <div class="wr n">I buy some apple.<small>одна штука и some вместе не живут</small></div>
+      <div class="wr y">I buy some apples.<small>покупаю яблоки</small></div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">03</span>Any: в вопросе и в отрицании</h2>
+  <p class="lead">То же самое «сколько-то», но для вопроса и для «нет».</p>
+
+  <div class="card">
+    <div class="form">Do you have <span class="plus">+</span> any <span class="plus">+</span> что<span class="ex">Do you have any change? &middot; Do you have any vegetarian dishes?</span></div>
+    <div class="form">I don't have <span class="plus">+</span> any <span class="plus">+</span> что<span class="ex">I don't have any cash. &middot; We don't have any time.</span></div>
+
+    <p>В вопросе <b>any</b> - это «хоть сколько-нибудь». В отрицании - «совсем нет». По-русски мы такое слово не говорим, поэтому его легко забыть. А без него фраза звучит обрубленно.</p>
+
+    <div class="conj">
+      <div class="p">вопрос</div><div class="v">Do you have any water?</div><div class="r">у вас есть вода</div>
+      <div class="p">вопрос</div><div class="v">Are there any shops near here?</div><div class="r">тут рядом есть магазины</div>
+      <div class="p">отрицание</div><div class="v">I don't have any small change.</div><div class="r">у меня нет мелочи</div>
+      <div class="p">отрицание</div><div class="v">There aren't any tomatoes today.</div><div class="r">сегодня нет помидоров</div>
+    </div>
+
+    <p>В коротком ответе так же: <b>Yes, we have some</b> и <b>No, we don't have any</b>.</p>
+
+    <div class="wrong-right">
+      <div class="wr n">We don't have some cash.<small>в отрицании some не ставят</small></div>
+      <div class="wr y">We don't have any cash.<small>у нас нет налички</small></div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">04</span>Когда в вопросе всё-таки some</h2>
+  <p class="lead">Одно исключение, зато самое нужное: с него начинается любая просьба.</p>
+
+  <div class="card">
+    <p>Когда ты <b>просишь</b> или <b>предлагаешь</b> и ждёшь в ответ «да», в вопросе стоит <b>some</b>. Когда правда выясняешь, есть ли, - <b>any</b>.</p>
+
+    <div class="conj">
+      <div class="p">выясняю</div><div class="v">Do you have any sugar?</div><div class="r">у вас вообще есть сахар</div>
+      <div class="p">прошу</div><div class="v">Can I have some sugar, please?</div><div class="r">можно мне сахар</div>
+      <div class="p">предлагаю</div><div class="v">Would you like some tea?</div><div class="r">будешь чай</div>
+      <div class="p">прошу</div><div class="v">Could I have some water, please?</div><div class="r">можно мне воды</div>
+    </div>
+
+    <p>Это наши фразы с прошлого занятия: <b>can I have</b>, <b>could I have</b>, <b>I'd like</b>, <b>would you like</b>. Теперь к ним добавляем <b>some</b>, если речь не про одну штуку.</p>
+
+    <div class="note"><b>Как проверить.</b> Жду «да» - ставлю <b>some</b>. Просто спрашиваю - ставлю <b>any</b>.</div>
+  </div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">05</span>Еда и состав блюда</h2>
+  <p class="lead">То, что нужно спросить до того, как принесли тарелку.</p>
+  <div class="card"><div class="voc" id="voc1"></div></div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">06</span>Магазин, рынок и деньги</h2>
+  <p class="lead">Где покупаешь, чем платишь и что говоришь на кассе.</p>
+  <div class="card"><div class="voc" id="voc2"></div></div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">07</span>Сколько именно: мерки</h2>
+  <p class="lead">Чтобы не говорить «two breads».</p>
+  <div class="card"><div class="voc" id="voc3"></div></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">08</span>Some или any</h2>
+  <p class="lead">Смотри не на то, вопрос это или нет, а на то, просишь ты или выясняешь.</p>
+  <div class="card"><div id="ex1"></div></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">09</span>Собери фразу</h2>
+  <p class="lead">Нажимай на слова по порядку. Передумала - нажми ещё раз, слово вернётся вниз.</p>
+  <div class="card build" id="ex2"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">10</span>Скажи по-английски и проверь себя</h2>
+  <p class="lead">Сначала говоришь вслух, потом открываешь.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">11</span>A few и a little: мало, но есть</h2>
+  <p class="lead">Два слова вместо русского «немного». Какое взять - зависит от того, считается оно или нет.</p>
+
+  <div class="card">
+    <div class="form">a few <span class="plus">+</span> много штук<span class="ex">a few apples &middot; a few shops &middot; a few friends</span></div>
+    <div class="form">a little <span class="plus">+</span> то, что не считают<span class="ex">a little water &middot; a little rice &middot; a little time</span></div>
+
+    <p>Делим так же, как в начале урока. Можно посчитать - <b>a few</b>. Нельзя - <b>a little</b>.</p>
+
+    <div class="conj">
+      <div class="p">штуки</div><div class="v">I have a few rupees.</div><div class="r">у меня есть несколько рупий</div>
+      <div class="p">масса</div><div class="v">Can I have a little milk?</div><div class="r">можно мне немного молока</div>
+      <div class="p">масса</div><div class="v">I need a little time.</div><div class="r">мне нужно немного времени</div>
+    </div>
+
+    <p>Чем это отличается от <b>some</b>: <b>some</b> - «сколько-то», а <b>a few</b> и <b>a little</b> - «мало, но мне хватит».</p>
+
+    <div class="wrong-right">
+      <div class="wr n">a little apples<small>яблоки считаются</small></div>
+      <div class="wr y">a few apples<small>несколько яблок</small></div>
+      <div class="wr n">a few water<small>воду не считают</small></div>
+      <div class="wr y">a little water<small>немного воды</small></div>
+    </div>
+
+    <div class="note"><b>Это пока только узнаём на слух.</b> Если убрать <b>a</b>, смысл меняется на обратный: <b>a few friends</b> - несколько друзей, <b>few friends</b> - друзей почти нет. С деньгами так же. Сами говорим только с <b>a</b>.</div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">12</span>Much, many и a lot of: много</h2>
+  <p class="lead">Три слова на одно русское «много». Ставятся в разные места.</p>
+
+  <div class="card">
+    <div class="form">many <span class="plus">+</span> много штук<span class="ex">many shops &middot; many people &middot; many tourists</span></div>
+    <div class="form">much <span class="plus">+</span> то, что не считают<span class="ex">much water &middot; much money &middot; much time</span></div>
+    <div class="form">a lot of <span class="plus">+</span> и то, и другое<span class="ex">a lot of shops &middot; a lot of water</span></div>
+
+    <p>Переводятся все три одинаково. Разница в том, где какое звучит нормально. <b>Much</b> и <b>many</b> - в вопросе и в отрицании. В обычном предложении говорят <b>a lot of</b>.</p>
+
+    <div class="conj">
+      <div class="p">вопрос</div><div class="v">Do you have many customers?</div><div class="r">у вас много клиентов</div>
+      <div class="p">отрицание</div><div class="v">I don't have much money today.</div><div class="r">у меня сегодня немного денег</div>
+      <div class="p">утверждение</div><div class="v">There are a lot of shops here.</div><div class="r">тут много магазинов</div>
+      <div class="p">утверждение</div><div class="v">I drink a lot of water.</div><div class="r">я пью много воды</div>
+    </div>
+
+    <div class="wrong-right">
+      <div class="wr n">I have much money.<small>так не говорят в утверждении</small></div>
+      <div class="wr y">I have a lot of money.<small>у меня много денег</small></div>
+      <div class="wr n">There are much people.<small>people это штуки</small></div>
+      <div class="wr y">There are a lot of people.<small>тут много народу</small></div>
+    </div>
+
+    <div class="note"><b>Самое простое правило на сегодня.</b> Сомневаешься - говори <b>a lot of</b>. Оно подходит везде.</div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">13</span>How much и How many: два разных «сколько»</h2>
+  <p class="lead">Делим так же, как весь урок: штуки или не штуки.</p>
+
+  <div class="card">
+    <div class="form">How many <span class="plus">+</span> штуки во множественном<span class="ex">How many apples do you want? &middot; How many people are there?</span></div>
+    <div class="form">How much <span class="plus">+</span> то, что не считают<span class="ex">How much rice do you need? &middot; How much time do we have?</span></div>
+
+    <p>И отдельно <b>how much</b> про цену. Деньги не штуки, поэтому про цену всегда <b>how much</b>, что бы ты ни покупала.</p>
+
+    <div class="conj">
+      <div class="p">одна вещь</div><div class="v">How much is it?</div><div class="r">сколько это стоит</div>
+      <div class="p">одна вещь</div><div class="v">How much is this scarf?</div><div class="r">сколько стоит этот шарф</div>
+      <div class="p">много вещей</div><div class="v">How much are they?</div><div class="r">сколько они стоят</div>
+      <div class="p">много вещей</div><div class="v">How much are these mangoes?</div><div class="r">сколько стоят эти манго</div>
+    </div>
+
+    <p>Смотри на глагол: одна вещь - <b>is</b>, много вещей - <b>are</b>. Само <b>how much</b> не меняется.</p>
+
+    <div class="wrong-right">
+      <div class="wr n">How many does it cost?<small>цена это не штуки</small></div>
+      <div class="wr y">How much does it cost?<small>сколько это стоит</small></div>
+      <div class="wr n">How much apples do you want?<small>яблоки считаются</small></div>
+      <div class="wr y">How many apples do you want?<small>сколько яблок вам</small></div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">14</span>Цены: как спросить и как понять ответ</h2>
+  <p class="lead">Спросить просто. Труднее понять ответ. Поэтому смотрим числа и то, что тебе скажут.</p>
+
+  <div class="card">
+    <h3>Числа в ценах</h3>
+    <div class="conj">
+      <div class="p">100</div><div class="v">one hundred</div><div class="r">сто</div>
+      <div class="p">250</div><div class="v">two hundred and fifty</div><div class="r">двести пятьдесят</div>
+      <div class="p">500</div><div class="v">five hundred</div><div class="r">пятьсот</div>
+      <div class="p">1 000</div><div class="v">one thousand</div><div class="r">тысяча</div>
+      <div class="p">1 500</div><div class="v">one thousand five hundred</div><div class="r">полторы тысячи</div>
+      <div class="p">2 000</div><div class="v">two thousand</div><div class="r">две тысячи</div>
+    </div>
+    <p>В цене <b>hundred</b> и <b>thousand</b> никогда не получают <b>-s</b>: <b>two hundred</b>, а не «two hundreds».</p>
+
+    <h3>Что говоришь ты</h3>
+    <div class="conj">
+      <div class="p">цена</div><div class="v">How much is it?</div><div class="r">сколько это стоит</div>
+      <div class="p">цена</div><div class="v">How much is this in total?</div><div class="r">сколько всего</div>
+      <div class="p">дорого</div><div class="v">That's too expensive for me.</div><div class="r">для меня это слишком дорого</div>
+      <div class="p">скидка</div><div class="v">Can you give me a discount?</div><div class="r">можете сделать скидку</div>
+      <div class="p">торг</div><div class="v">Can you do it for three hundred?</div><div class="r">а за триста отдадите</div>
+      <div class="p">оплата</div><div class="v">Can I pay by card?</div><div class="r">можно картой</div>
+      <div class="p">не расслышала</div><div class="v">Sorry, how much is it again?</div><div class="r">извините, сколько</div>
+    </div>
+
+    <h3>Что отвечают тебе</h3>
+    <div class="conj">
+      <div class="p">цена</div><div class="v">It's two hundred rupees.</div><div class="r">двести рупий</div>
+      <div class="p">цена</div><div class="v">It's four fifty.</div><div class="r">это четыреста пятьдесят</div>
+      <div class="p">сдача</div><div class="v">Do you have any small change?</div><div class="r">у вас есть мелочь</div>
+      <div class="p">сдача</div><div class="v">Here's your change.</div><div class="r">вот ваша сдача</div>
+      <div class="p">оплата</div><div class="v">Cash only, no card.</div><div class="r">только наличные</div>
+    </div>
+
+    <div class="note"><b>Фраза, которая спасает на рынке.</b> Не расслышала цену - не кивай. Скажи <b>Sorry, how much is it again?</b> или попроси написать: <b>Could you write it down, please?</b></div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">15</span>Much, many или a lot of</h2>
+  <p class="lead">Сначала смотри, считается слово или нет. Потом - вопрос это, отрицание или обычное предложение.</p>
+  <div class="card"><div id="ex4"></div></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">16</span>How much или how many</h2>
+  <div class="card"><div id="ex5"></div></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">17</span>Собери фразу про цену и количество</h2>
+  <div class="card build" id="ex6"></div>
+
+  <div class="tag rd">чтение</div>
+  <h2><span class="num">18</span>A market day</h2>
+  <p class="lead">Читаем вслух по предложению. Сегодняшние слова выделены.</p>
+
+  <div class="card read">
+    <p><span class="nn">1</span>Maya lives in Goa and she works at a yoga school.</p>
+    <p><span class="nn">2</span>Every Saturday morning she goes to the market near her house.</p>
+    <p><span class="nn">3</span>She always takes <b>a lot of</b> small notes, because the sellers never have <b>any</b> change.</p>
+    <p><span class="nn">4</span>First she buys <b>some</b> fruit: <b>a few</b> mangoes, two kilos of bananas and <b>a little</b> ginger for her tea.</p>
+    <p><span class="nn">5</span>The mangoes are very good this week, so she asks the seller: &laquo;<b>How much</b> are they?&raquo;</p>
+    <p><span class="nn">6</span>He says three hundred rupees, and she says: &laquo;That's too expensive. Can you do it for two hundred?&raquo;</p>
+    <p><span class="nn">7</span>They agree on two fifty, and he gives her <b>a few</b> extra bananas.</p>
+    <p><span class="nn">8</span>Then she needs rice, oil and <b>some</b> vegetables for the week.</p>
+    <p><span class="nn">9</span>The small shop on the corner doesn't have <b>much</b> rice today, only one bag.</p>
+    <p><span class="nn">10</span>Maya asks the woman: &laquo;Do you have <b>any</b> brown rice?&raquo; and the woman says: &laquo;Not today, sorry.&raquo;</p>
+    <p><span class="nn">11</span>At the end Maya always buys <b>a little</b> chai and sits near the water for ten minutes.</p>
+    <p><span class="nn">12</span>She doesn't have <b>much</b> time on Saturdays, but she never misses the market.</p>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">19</span>Разбери текст по словам</h2>
+  <p class="lead">Посмотри в текст и скажи вслух, почему там стоит именно это слово. Цифра - номер предложения.</p>
+  <div class="card"><div id="ex7"></div></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">20</span>Верно или нет по тексту</h2>
+  <div class="card"><div id="ex8"></div></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">21</span>Вопросы по тексту</h2>
+  <p class="lead">Отвечай целой фразой, не одним словом.</p>
+  <div class="card"><div id="ex9"></div></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">22</span>Диалог на рынке</h2>
+  <p class="lead">Сначала читаем вдвоём, потом прячем реплики и ведём разговор сама.</p>
+
+  <div class="card">
+    <div class="dlg" id="dlg">
+      <div class="a"><span class="who">A</span><span class="ln">Good morning! How much are these mangoes?</span><span class="tr">доброе утро, сколько стоят эти манго</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Three hundred rupees a kilo.</span><span class="tr">триста рупий за килограмм</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">That's too expensive. Can you do it for two hundred?</span><span class="tr">это дорого, а за двести отдадите</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Two fifty, and you get a few bananas.</span><span class="tr">двести пятьдесят, и несколько бананов сверху</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">All right. Can I have half a kilo, please?</span><span class="tr">хорошо, можно полкило</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Of course. Anything else?</span><span class="tr">конечно, что-нибудь ещё</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Do you have any ginger?</span><span class="tr">у вас есть имбирь</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Yes, we have some. How much do you need?</span><span class="tr">да, есть, сколько вам</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Just a little, please. And some tomatoes.</span><span class="tr">совсем немного, и помидоры</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">It's three hundred and twenty in total.</span><span class="tr">всего триста двадцать</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Sorry, how much is it again? Can I pay by card?</span><span class="tr">извините, сколько, можно картой</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Cash only, I'm afraid. Do you have any small change?</span><span class="tr">только наличные, у вас есть мелочь</span></div>
+    </div>
+    <div class="bar screen-only">
+      <button class="btn" type="button" data-hide="a">Спрятать покупателя</button>
+      <button class="btn" type="button" data-hide="b">Спрятать продавца</button>
+    </div>
+  </div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">23</span>Ролевая: три круга</h2>
+  <p class="lead">Я продавец, ты покупаешь. Каждый круг - то же место, но другая задача.</p>
+
+  <div class="card">
+    <h3>Круг 1. Фрукты на рынке</h3>
+    <p>Узнай цену, купи полкило, попроси скидку. Нужно: <b>How much are they?</b>, <b>Can I have half a kilo?</b>, <b>That's too expensive</b>.</p>
+    <h3>Круг 2. Маленький магазин</h3>
+    <p>Тебе нужны рис, масло и вода. Половины нет. Спрашивай <b>Do you have any...?</b> и слушай ответ.</p>
+    <h3>Круг 3. Кафе, где ты уточняешь состав</h3>
+    <p>Закажи еду и выясни, что внутри: <b>Does it have any nuts?</b>, <b>I'm allergic to nuts</b>, <b>Can I have it without...?</b>, <b>Is it very spicy?</b></p>
+  </div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">24</span>Спроси сама</h2>
+  <p class="lead">Я называю ситуацию, ты говоришь фразу целиком.</p>
+  <div class="card"><div id="ex10"></div></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">25</span>Переведи вслух</h2>
+  <div class="card"><div id="ex11"></div></div>
+
+  <div class="tag sp">говорение</div>
+  <h2><span class="num">26</span>Минута без остановки</h2>
+  <p class="lead">Говоришь минуту, не останавливаясь. Если слово забылось, объясняешь другими словами и идёшь дальше.</p>
+  <div class="card">
+    <p><b>Тема.</b> Что ты обычно покупаешь на неделю и где. Сколько это стоит, что дорого, а что дёшево, чего в магазине рядом никогда нет.</p>
+    <p class="lead">Задача - вставить побольше сегодняшних слов: some, any, a few, a little, a lot of, how much.</p>
+  </div>
+
+  <div class="tag">итог</div>
+  <h2><span class="num">27</span>Фразы урока</h2>
+  <p class="lead">Всё, что мы сегодня разобрали, одним списком.</p>
+
+  <div class="card" id="phrasesCard">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">I need some water.</div><div class="ru">мне нужна вода</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">Can I have some water, please?</div><div class="ru">можно мне воды, пожалуйста</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">Do you have any change?</div><div class="ru">у вас есть мелочь</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">I don't have any cash.</div><div class="ru">у меня нет наличных</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">Do you have any vegetarian dishes?</div><div class="ru">у вас есть вегетарианские блюда</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">Does it have any nuts in it?</div><div class="ru">там есть орехи</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">I'm allergic to nuts.</div><div class="ru">у меня аллергия на орехи</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Can I have it without onion?</div><div class="ru">можно без лука</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">Just a little, please.</div><div class="ru">совсем немного, пожалуйста</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">A few bananas, please.</div><div class="ru">несколько бананов, пожалуйста</div></div></div>
+    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">Half a kilo of tomatoes, please.</div><div class="ru">полкило помидоров, пожалуйста</div></div></div>
+    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">A bottle of water, please.</div><div class="ru">бутылку воды, пожалуйста</div></div></div>
+    <div class="ph"><div class="n">13</div><div class="txt"><div class="en">How much is it?</div><div class="ru">сколько это стоит</div></div></div>
+    <div class="ph"><div class="n">14</div><div class="txt"><div class="en">How much are they?</div><div class="ru">сколько они стоят</div></div></div>
+    <div class="ph"><div class="n">15</div><div class="txt"><div class="en">How many do you want?</div><div class="ru">сколько вам штук</div></div></div>
+    <div class="ph"><div class="n">16</div><div class="txt"><div class="en">That's too expensive for me.</div><div class="ru">для меня это слишком дорого</div></div></div>
+    <div class="ph"><div class="n">17</div><div class="txt"><div class="en">Can you give me a discount?</div><div class="ru">можете сделать скидку</div></div></div>
+    <div class="ph"><div class="n">18</div><div class="txt"><div class="en">Sorry, how much is it again?</div><div class="ru">извините, сколько</div></div></div>
+    <div class="ph"><div class="n">19</div><div class="txt"><div class="en">Can I pay by card?</div><div class="ru">можно заплатить картой</div></div></div>
+    <div class="ph"><div class="n">20</div><div class="txt"><div class="en">There are a lot of shops near my house.</div><div class="ru">рядом с домом много магазинов</div></div></div>
+    <div class="bar screen-only"><button class="btn" id="hideRu" type="button">Спрятать перевод</button></div>
+  </div>
+
+  <div class="foot">English for travel &amp; real talk &middot; урок 7</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function onClick(id, fn){ var el = document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+  var card = document.getElementById("phrasesCard");
+  onClick("hideRu", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  var dlg = document.getElementById("dlg");
+  var hideBtns = document.querySelectorAll("[data-hide]");
+  for(var h=0;h<hideBtns.length;h++){
+    hideBtns[h].addEventListener("click", function(){
+      var on = dlg.classList.toggle("hide-" + this.getAttribute("data-hide"));
+      this.classList.toggle("on", on);
+    });
+  }
+
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.innerHTML = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  function listBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(t, i){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = (i + 1) + ". " + t;
+      q.appendChild(stem);
+      host.appendChild(q);
+    });
+  }
+
+  function revealBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var w = document.createElement("div"); w.className = "pair";
+      var b = document.createElement("button"); b.className = "rev"; b.type = "button";
+      b.textContent = p.ru;
+      var a = document.createElement("div"); a.className = "ans";
+      a.innerHTML = p.en;
+      b.addEventListener("click", function(){ a.classList.toggle("show"); });
+      w.appendChild(b); w.appendChild(a);
+      host.appendChild(w);
+    });
+  }
+
+  /* ========== слова ========== */
+  vocab("voc1", [["fresh","свежий"],["ripe","спелый"],["spicy","острый"],["mild","неострый, мягкий"],
+    ["sweet","сладкий"],["boiled","варёный"],["fried","жареный"],["grilled","на гриле"],
+    ["nuts","орехи"],["peanuts","арахис"],["dairy","молочное"],["gluten","глютен"],
+    ["vegetarian","вегетарианский"],["onion","лук"],["ginger","имбирь"],["eggs","яйца"],
+    ["vegetables","овощи"],["fruit","фрукты"],["tomatoes","помидоры"],["mangoes","манго"],
+    ["bananas","бананы"],["brown rice","бурый рис"],["still water","вода без газа"],
+    ["sparkling water","вода с газом"],["Does it have any nuts in it?","там есть орехи"],
+    ["I'm allergic to nuts.","у меня аллергия на орехи"],["Can I have it without onion?","можно без лука"],
+    ["Is it very spicy?","это очень острое"]]);
+
+  vocab("voc2", [["a market","рынок"],["a stall","прилавок, лоток"],["a seller","продавец"],
+    ["a grocery store","продуктовый магазин"],["a pharmacy","аптека"],["cash","наличные"],
+    ["by card","картой"],["change","сдача, мелочь"],["small change","мелочь"],
+    ["a note","купюра"],["a coin","монета"],["a receipt","чек"],
+    ["a discount","скидка"],["expensive","дорогой"],["cheap","дешёвый"],["rupees","рупии"]]);
+
+  vocab("voc3", [["a bottle of water","бутылка воды"],["a cup of tea","чашка чая"],
+    ["a glass of juice","стакан сока"],["a bag of rice","пакет риса"],
+    ["a packet of tea","пачка чая"],["a piece of bread","кусок хлеба"],
+    ["a slice of cake","кусок торта"],["a box of sweets","коробка сладостей"],
+    ["half a kilo","полкило"],["a kilo of mangoes","килограмм манго"],
+    ["in total","всего, итого"],["each","за штуку"]]);
+
+  /* ========== 08. some или any ========== */
+  choiceBlock("ex1", [
+    {stem:'I need <u></u> water, please.', ru:'мне нужна вода', opts:["some","any"], ok:0,
+      why:"Верно. Утверждение, значит some"},
+    {stem:'Do you have <u></u> brown rice?', ru:'у вас есть бурый рис', opts:["some","any"], ok:1,
+      why:"Верно. Выясняю, есть ли вообще"},
+    {stem:'Can I have <u></u> sugar, please?', ru:'можно мне сахар', opts:["some","any"], ok:0,
+      why:"Верно. Это просьба, а не вопрос про наличие"},
+    {stem:"We don't have <u></u> cash today.", ru:'у нас сегодня нет наличных', opts:["some","any"], ok:1,
+      why:"Верно. В отрицании всегда any"},
+    {stem:'Would you like <u></u> tea?', ru:'будешь чай', opts:["some","any"], ok:0,
+      why:"Верно. Предлагаю и жду да"},
+    {stem:'Are there <u></u> shops near here?', ru:'тут рядом есть магазины', opts:["some","any"], ok:1,
+      why:"Верно. Обычный вопрос про наличие"},
+    {stem:'There are <u></u> eggs in the fridge.', ru:'в холодильнике есть яйца', opts:["some","any"], ok:0,
+      why:"Верно. Утверждение"},
+    {stem:"I don't want <u></u> ice in my drink.", ru:'не хочу лёд в напитке', opts:["some","any"], ok:1,
+      why:"Верно. Отрицание"},
+    {stem:'Could I have <u></u> napkins, please?', ru:'можно салфетки', opts:["some","any"], ok:0,
+      why:"Верно. Просьба"},
+    {stem:'Does this dish have <u></u> nuts in it?', ru:'в этом блюде есть орехи', opts:["some","any"], ok:1,
+      why:"Верно. Выясняю состав, ответ может быть и нет"}
+  ]);
+
+  /* ========== 09. собери фразу ========== */
+  buildBlock("ex2", [
+    {ru:"У меня нет мелочи.", words:["any","I","have","small change","don't"], ok:"I don't have any small change"},
+    {ru:"Можно мне воды, пожалуйста?", words:["some","Can","have","I","water","please"], ok:"Can I have some water please"},
+    {ru:"У вас есть вегетарианские блюда?", words:["any","Do","have","you","vegetarian dishes"], ok:"Do you have any vegetarian dishes"},
+    {ru:"В холодильнике есть яйца.", words:["some","There","eggs","are","in the fridge"], ok:"There are some eggs in the fridge"},
+    {ru:"Сегодня помидоров нет.", words:["any","There","tomatoes","aren't","today"], ok:"There aren't any tomatoes today"},
+    {ru:"Будешь чай?", words:["some","Would","like","you","tea"], ok:"Would you like some tea"}
+  ]);
+
+  /* ========== 10. скажи и проверь ========== */
+  revealBlock("ex3", [
+    {ru:"У вас есть мелочь?", en:"Do you have any small change?"},
+    {ru:"Можно мне немного молока?", en:"Can I have a little milk, please?"},
+    {ru:"У меня нет наличных, можно картой?", en:"I don't have any cash. Can I pay by card?"},
+    {ru:"Мне нужны рис и овощи.", en:"I need some rice and some vegetables."},
+    {ru:"Там есть орехи? У меня на них аллергия.", en:"Does it have any nuts in it? I'm allergic to nuts."},
+    {ru:"У вас есть вода без газа?", en:"Do you have any still water?"},
+    {ru:"Можно мне салфетки, пожалуйста?", en:"Could I have some napkins, please?"},
+    {ru:"Сегодня манго нет.", en:"There aren't any mangoes today."}
+  ]);
+
+  /* ========== 15. much, many, a lot of ========== */
+  choiceBlock("ex4", [
+    {stem:'There are <u></u> shops near my house.', ru:'рядом с домом много магазинов', opts:["a lot of","much"], ok:0,
+      why:"Верно. Утверждение, и это штуки"},
+    {stem:"I don't have <u></u> money today.", ru:'у меня сегодня немного денег', opts:["much","many"], ok:0,
+      why:"Верно. Money не считают штуками"},
+    {stem:'Do you have <u></u> customers in the morning?', ru:'у вас много клиентов утром', opts:["many","much"], ok:0,
+      why:"Верно. Клиентов можно посчитать"},
+    {stem:'I drink <u></u> water every day.', ru:'я пью много воды каждый день', opts:["a lot of","many"], ok:0,
+      why:"Верно. В утверждении a lot of"},
+    {stem:'There are <u></u> people at the market today.', ru:'сегодня на рынке много народу', opts:["a lot of","much"], ok:0,
+      why:"Верно. People это штуки, и это утверждение"},
+    {stem:"We don't have <u></u> time before the class.", ru:'у нас мало времени до занятия', opts:["much","many"], ok:0,
+      why:"Верно. Time не считают"},
+    {stem:'How <u></u> bananas do you want?', ru:'сколько бананов вам', opts:["many","much"], ok:0,
+      why:"Верно. Бананы считаются"},
+    {stem:'She buys <u></u> fruit at the market.', ru:'она покупает много фруктов на рынке', opts:["a lot of","many"], ok:0,
+      why:"Верно. Fruit тут как масса, и это утверждение"}
+  ]);
+
+  /* ========== 16. how much или how many ========== */
+  choiceBlock("ex5", [
+    {stem:'<u></u> is this scarf?', ru:'сколько стоит этот шарф', opts:["How much","How many"], ok:0,
+      why:"Верно. Цена это всегда how much"},
+    {stem:'<u></u> mangoes do you need?', ru:'сколько манго вам нужно', opts:["How many","How much"], ok:0,
+      why:"Верно. Штуки"},
+    {stem:'<u></u> are these bananas?', ru:'сколько стоят эти бананы', opts:["How much","How many"], ok:0,
+      why:"Верно. Цена, и вещей много, поэтому are"},
+    {stem:'<u></u> rice do we need for the week?', ru:'сколько риса нам нужно на неделю', opts:["How much","How many"], ok:0,
+      why:"Верно. Рис не считают"},
+    {stem:'<u></u> people live in your house?', ru:'сколько человек живёт в твоём доме', opts:["How many","How much"], ok:0,
+      why:"Верно. Людей можно посчитать"},
+    {stem:'<u></u> is it in total?', ru:'сколько всего', opts:["How much","How many"], ok:0,
+      why:"Верно. Снова про деньги"}
+  ]);
+
+  /* ========== 17. собери фразу про цену ========== */
+  buildBlock("ex6", [
+    {ru:"Сколько стоят эти манго?", words:["are","How much","mangoes","these"], ok:"How much are these mangoes"},
+    {ru:"Можно мне полкило помидоров, пожалуйста?", words:["half a kilo","Can","have","I","of tomatoes","please"], ok:"Can I have half a kilo of tomatoes please"},
+    {ru:"Для меня это слишком дорого.", words:["too expensive","That's","me","for"], ok:"That's too expensive for me"},
+    {ru:"Сколько бананов вам нужно?", words:["do","How many","you","bananas","need"], ok:"How many bananas do you need"},
+    {ru:"Можете сделать скидку?", words:["a discount","Can","give","you","me"], ok:"Can you give me a discount"},
+    {ru:"Рядом с моим домом много магазинов.", words:["a lot of","There","shops","are","near my house"], ok:"There are a lot of shops near my house"}
+  ]);
+
+  /* ========== 19. разбери текст ========== */
+  listBlock("ex7", [
+    "Предложение 3: почему <b>any</b> change, а не some?",
+    "Предложение 4: почему <b>a few</b> mangoes, но <b>a little</b> ginger?",
+    "Предложение 5: почему <b>How much are</b>, а не is?",
+    "Предложение 8: почему перед vegetables стоит <b>some</b>?",
+    "Предложение 9: почему <b>much</b> rice, а не many?",
+    "Предложение 10: почему в вопросе <b>any</b>, хотя она покупает?",
+    "Предложение 12: почему <b>much</b> time?",
+    "Найди в тексте все места, где по-русски мы бы вообще не сказали никакого слова."
+  ]);
+
+  /* ========== 20. верно или нет ========== */
+  choiceBlock("ex8", [
+    {stem:'Maya goes to the market every day.', ru:'', opts:["верно","неверно"], ok:1,
+      why:"Верно, неверно: только по субботам, every Saturday morning"},
+    {stem:'She takes a lot of small notes with her.', ru:'', opts:["верно","неверно"], ok:0,
+      why:"Верно. У продавцов нет сдачи"},
+    {stem:'She buys a little ginger for her tea.', ru:'', opts:["верно","неверно"], ok:0, why:"Верно"},
+    {stem:'She pays three hundred rupees for the mangoes.', ru:'', opts:["верно","неверно"], ok:1,
+      why:"Верно, неверно: сторговались на two fifty"},
+    {stem:'The small shop has a lot of rice today.', ru:'', opts:["верно","неверно"], ok:1,
+      why:"Верно, неверно: риса мало, только один пакет"},
+    {stem:'The shop has some brown rice.', ru:'', opts:["верно","неверно"], ok:1,
+      why:"Верно, неверно: not today, sorry"},
+    {stem:'Maya has a lot of time on Saturdays.', ru:'', opts:["верно","неверно"], ok:1,
+      why:"Верно, неверно: she doesn't have much time"}
+  ], true);
+
+  /* ========== 21. вопросы по тексту ========== */
+  listBlock("ex9", [
+    "Where does Maya work?",
+    "How often does she go to the market?",
+    "Why does she take a lot of small notes?",
+    "What fruit does she buy?",
+    "How much do the mangoes cost in the end?",
+    "What does the seller give her?",
+    "What doesn't the small shop have today?",
+    "What does Maya do at the end of the market day?",
+    "А ты? What do you buy at the market?"
+  ]);
+
+  /* ========== 24. спроси сама ========== */
+  listBlock("ex10", [
+    "Ты хочешь узнать, есть ли у них мелочь.",
+    "Ты просишь немного молока в кофе.",
+    "Ты спрашиваешь цену одной вещи.",
+    "Ты спрашиваешь цену нескольких вещей.",
+    "Ты говоришь, что для тебя это дорого, и просишь скидку.",
+    "Ты хочешь полкило помидоров.",
+    "Ты выясняешь, есть ли в блюде орехи.",
+    "Ты говоришь, что у тебя аллергия на молочное.",
+    "Ты спрашиваешь, можно ли заплатить картой.",
+    "Ты не расслышала цену.",
+    "Ты спрашиваешь, сколько всего.",
+    "Ты говоришь, что у тебя нет наличных."
+  ]);
+
+  /* ========== 25. переведи вслух ========== */
+  listBlock("ex11", [
+    "У вас есть вегетарианские блюда?",
+    "Мне нужны рис, масло и немного овощей.",
+    "Сколько стоят эти манго?",
+    "Можно мне бутылку воды, пожалуйста?",
+    "У меня нет мелочи.",
+    "Рядом с моим домом много маленьких магазинов.",
+    "Сколько бананов тебе нужно?",
+    "Для меня это слишком дорого.",
+    "В этом блюде есть орехи? У меня аллергия.",
+    "Можно мне чай без сахара?",
+    "У нас мало времени, магазин закрывается.",
+    "Можете сделать скидку?"
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
