@@ -90,6 +90,7 @@
   .scr:last-child{border-bottom:none}
   .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
   .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+  .scr .t .hint{color:var(--accent); font-weight:800}
 
   .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
   .form .plus{color:var(--accent); margin:0 10px}
@@ -194,23 +195,23 @@
 
   <div class="tag wr">письменно</div>
   <h2><span class="num">04</span>Сделайте из фразы вопрос</h2>
-  <p class="lead">Напишите вопрос к каждой фразе и ответьте на него коротко, как у вас на самом деле.</p>
+  <p class="lead">Напишите вопрос к каждой фразе и ответьте коротко так, как написано в скобках.</p>
 
   <div class="card">
     <h3>Как отвечать</h3>
-    <div class="form">They live in Italy.<span class="plus">&rarr;</span>Do they live in Italy? &mdash; No, they don't.</div>
-    <div class="form">Your friend knows Moscow.<span class="plus">&rarr;</span>Does your friend know Moscow? &mdash; Yes, she does.</div>
+    <div class="form">They live in Italy. (нет)<span class="plus">&rarr;</span>Do they live in Italy? &mdash; No, they don't.</div>
+    <div class="form">Your friend knows Moscow. (да)<span class="plus">&rarr;</span>Does your friend know Moscow? &mdash; Yes, she does.</div>
   </div>
 
   <div class="card">
-    <div class="scr"><div class="n">1</div><div class="t">You speak Italian.</div></div>
-    <div class="scr"><div class="n">2</div><div class="t">Your husband drinks tea in the morning.</div></div>
-    <div class="scr"><div class="n">3</div><div class="t">They go to work by car.</div></div>
-    <div class="scr"><div class="n">4</div><div class="t">Your friend travels a lot.</div></div>
-    <div class="scr"><div class="n">5</div><div class="t">You eat cake in the evening.</div></div>
-    <div class="scr"><div class="n">6</div><div class="t">This hotel has a cafe.</div></div>
-    <div class="scr"><div class="n">7</div><div class="t">Your children understand English.</div></div>
-    <div class="scr"><div class="n">8</div><div class="t">Anna needs a taxi.</div></div>
+    <div class="scr"><div class="n">1</div><div class="t">You speak Italian. <span class="hint">(нет)</span></div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Your husband drinks tea in the morning. <span class="hint">(да)</span></div></div>
+    <div class="scr"><div class="n">3</div><div class="t">They go to work by car. <span class="hint">(да)</span></div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Your friend travels a lot. <span class="hint">(нет)</span></div></div>
+    <div class="scr"><div class="n">5</div><div class="t">You eat cake in the evening. <span class="hint">(да)</span></div></div>
+    <div class="scr"><div class="n">6</div><div class="t">This hotel has a cafe. <span class="hint">(нет)</span></div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Your children understand English. <span class="hint">(да)</span></div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Anna needs a taxi. <span class="hint">(нет)</span></div></div>
   </div>
 
   <div class="tag wr">письменно</div>
