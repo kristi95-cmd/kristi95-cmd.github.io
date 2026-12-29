@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 10. Вопрос: do, does и слово вопроса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  .pool{display:flex; gap:7px; flex-wrap:wrap; margin-top:6px}
+  .tok{border:1.5px solid var(--line); background:var(--tile); font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; color:var(--ink)}
+  .build{padding:14px 0; border-bottom:1px solid var(--line)}
+  .build:last-child{border-bottom:none}
+  .build .n{font-size:12px; font-weight:800; color:var(--mute)}
+  .build .ru{font-size:15px; color:var(--soft); font-weight:600; margin-top:2px}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 10px}
+
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:17px}
+  .tbl th{text-align:left; font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--mute); padding:0 12px 9px 0; border-bottom:1.5px solid var(--line)}
+  .tbl td{padding:11px 12px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th:last-child, .tbl td:last-child{padding-right:0}
+  .tbl .k{font-weight:800}
+  .tbl .v{font-weight:800; color:var(--deep)}
+  .tbl .ex{color:var(--mute); font-size:15px}
+  .tbl td.no{color:#b3261e; text-decoration:line-through; font-weight:700}
+  @media (max-width:420px){
+    .tbl{font-size:15px; margin-top:10px}
+    .tbl th{font-size:10px; letter-spacing:.06em; padding-right:8px; padding-bottom:7px}
+    .tbl td{padding:9px 8px 9px 0}
+    .tbl .ex{font-size:13px}
+  }
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+  }
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="kicker">Домашняя работа к уроку 10</div>
+    <h1>Вопрос.<em>Do, does и слово вопроса</em></h1>
+    <p>Задания на неделю. Упражнения с кнопками проверяются прямо здесь, остальное присылаете. Делайте по одному в день, не всё сразу.</p>
+  </div>
+
+  <a class="lnk" href="https://kristi95-cmd.github.io/english/irina-lesson-9.html" target="_blank" rel="noopener">
+    <div class="t">Урок 9: второй глагол и вопрос через do &rarr;</div>
+    <div class="u">kristi95-cmd.github.io/english/irina-lesson-9.html</div>
+  </a>
+
+  <div class="tag">правило</div>
+  <h2>Шпаргалка: всё, что проверяем</h2>
+  <p class="lead">Это не задание, а напоминание. Загляните сюда, если забыли форму, и возвращайтесь к упражнению.</p>
+
+  <div class="card">
+    <h3>Как получается вопрос</h3>
+    <table class="tbl">
+      <tr><th>кто</th><th>утверждение</th><th>вопрос</th></tr>
+      <tr><td class="k">I, you, we, they</td><td class="v">You work here.</td><td class="v">Do you work here?</td></tr>
+      <tr><td class="k">he, she, it</td><td class="v">She work<b>s</b> here.</td><td class="v">Does she work here?</td></tr>
+    </table>
+    <div class="note">В вопросе глагол голый: <b>-s</b> уходит в <b>does</b> и остаётся там одно.</div>
+
+    <h3>Где окончания нет</h3>
+    <table class="tbl">
+      <tr><th>так правильно</th><th>так нельзя</th></tr>
+      <tr><td class="v">Does he speak English?</td><td class="no">Does he speaks English?</td></tr>
+      <tr><td class="v">Does your sister travel a lot?</td><td class="no">Does your sister travels a lot?</td></tr>
+    </table>
+
+    <h3>Короткий ответ</h3>
+    <table class="tbl">
+      <tr><th>вопрос</th><th>да</th><th>нет</th></tr>
+      <tr><td class="k">Do you ...?</td><td class="v">Yes, I do.</td><td class="v">No, I don't.</td></tr>
+      <tr><td class="k">Do they ...?</td><td class="v">Yes, they do.</td><td class="v">No, they don't.</td></tr>
+      <tr><td class="k">Does he ...?</td><td class="v">Yes, he does.</td><td class="v">No, he doesn't.</td></tr>
+      <tr><td class="k">Does it ...?</td><td class="v">Yes, it does.</td><td class="v">No, it doesn't.</td></tr>
+    </table>
+    <table class="tbl">
+      <tr><th>так правильно</th><th>так нельзя</th></tr>
+      <tr><td class="v">Do you have a car? &mdash; Yes, I do.</td><td class="no">Yes, I have.</td></tr>
+      <tr><td class="v">Are you tired? &mdash; Yes, I am.</td><td class="no">Yes, I do.</td></tr>
+    </table>
+
+    <h3>Слова вопроса</h3>
+    <table class="tbl">
+      <tr><th>слово</th><th>про что спрашивает</th><th>пример</th></tr>
+      <tr><td class="v">What</td><td class="k">что</td><td class="ex">What do you want?</td></tr>
+      <tr><td class="v">Where</td><td class="k">где, куда</td><td class="ex">Where does she work?</td></tr>
+      <tr><td class="v">When</td><td class="k">когда</td><td class="ex">When do they travel?</td></tr>
+      <tr><td class="v">Who</td><td class="k">кто</td><td class="ex">Who is your doctor?</td></tr>
+      <tr><td class="v">Why</td><td class="k">почему</td><td class="ex">Why do you study English?</td></tr>
+      <tr><td class="v">How</td><td class="k">как</td><td class="ex">How do you go to work?</td></tr>
+    </table>
+    <div class="note">Слово вопроса встаёт перед <b>do</b> или <b>does</b>, дальше фраза не меняется. На <b>Why</b> отвечают с <b>because</b>: Why do you study English? &mdash; Because I travel a lot.</div>
+  </div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">01</span>Do или Does</h2>
+  <p class="lead">Выберите форму.</p>
+
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">02</span>Короткий ответ</h2>
+  <p class="lead">Выберите ответ, который подходит к вопросу.</p>
+
+  <div class="card" id="ex2"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">03</span>Какое слово вопроса</h2>
+  <p class="lead">Выберите слово, которое подходит к ответу.</p>
+
+  <div class="card" id="ex3"></div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">04</span>Сделайте из фразы вопрос</h2>
+  <p class="lead">Напишите вопрос к каждой фразе и ответьте на него коротко, как у вас на самом деле.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">They live in Italy.<span class="plus">&rarr;</span>Do they live in Italy? &mdash; No, they don't.</div>
+    <div class="form">Your friend knows Moscow.<span class="plus">&rarr;</span>Does your friend know Moscow? &mdash; Yes, she does.</div>
+  </div>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">You speak Italian.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Your husband drinks tea in the morning.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">They go to work by car.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Your friend travels a lot.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">You eat cake in the evening.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">This hotel has a cafe.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Your children understand English.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Anna needs a taxi.</div></div>
+  </div>
+
+  <div class="tag wr">письменно</div>
+  <h2><span class="num">05</span>Соберите вопрос из слов</h2>
+  <p class="lead">Напишите каждый вопрос целиком.</p>
+
+  <div class="card">
+    <h3>Как отвечать</h3>
+    <div class="form">you / do / tea / like<span class="plus">&rarr;</span>Do you like tea?</div>
+    <div class="form">does / where / live / he<span class="plus">&rarr;</span>Where does he live?</div>
+  </div>
+
+  <div class="card">
+    <div class="build"><div class="n">1</div><div class="pool"><span class="tok">do</span><span class="tok">you</span><span class="tok">coffee</span><span class="tok">drink</span></div><div class="ru">Вы пьёте кофе?</div></div>
+    <div class="build"><div class="n">2</div><div class="pool"><span class="tok">does</span><span class="tok">cafe</span><span class="tok">open</span><span class="tok">the</span><span class="tok">when</span></div><div class="ru">Когда открывается кафе?</div></div>
+    <div class="build"><div class="n">3</div><div class="pool"><span class="tok">your</span><span class="tok">where</span><span class="tok">work</span><span class="tok">does</span><span class="tok">sister</span></div><div class="ru">Где работает ваша сестра?</div></div>
+    <div class="build"><div class="n">4</div><div class="pool"><span class="tok">they</span><span class="tok">do</span><span class="tok">want</span><span class="tok">what</span></div><div class="ru">Что они хотят?</div></div>
+    <div class="build"><div class="n">5</div><div class="pool"><span class="tok">a</span><span class="tok">he</span><span class="tok">does</span><span class="tok">ticket</span><span class="tok">need</span></div><div class="ru">Ему нужен билет?</div></div>
+    <div class="build"><div class="n">6</div><div class="pool"><span class="tok">to</span><span class="tok">how</span><span class="tok">go</span><span class="tok">the airport</span><span class="tok">you</span><span class="tok">do</span></div><div class="ru">Как вы добираетесь в аэропорт?</div></div>
+    <div class="build"><div class="n">7</div><div class="pool"><span class="tok">English</span><span class="tok">study</span><span class="tok">why</span><span class="tok">does</span><span class="tok">she</span></div><div class="ru">Почему она учит английский?</div></div>
+    <div class="build"><div class="n">8</div><div class="pool"><span class="tok">parents</span><span class="tok">do</span><span class="tok">travel</span><span class="tok">your</span><span class="tok">often</span></div><div class="ru">Ваши родители часто путешествуют?</div></div>
+  </div>
+
+  <div class="tag sp">голосовым</div>
+  <h2><span class="num">06</span>Спросите и ответьте вслух</h2>
+  <p class="lead">В каждом пункте вопрос и ответ на него, говорите обе фразы подряд по-английски.</p>
+
+  <div class="card">
+    <div class="scr"><div class="n">1</div><div class="t">Вы живёте в Москве? Нет, не живу.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Ваш муж говорит по-английски? Да, говорит.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Они знают этот отель? Нет, не знают.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Она хочет чай? Да, хочет.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Вам нужно такси? Да, нужно.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Где вы работаете? Я работаю в офисе.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Что вы едите утром? Я ем сыр и хлеб.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">Когда они путешествуют? Они путешествуют летом.</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">Как она добирается на работу? Она ездит на машине.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Почему вы учите английский? Потому что я много путешествую.</div></div>
+  </div>
+  <div class="note">Новые слова здесь: <b>an office</b> - офис, <b>in summer</b> - летом, <b>cheese</b> - сыр, <b>bread</b> - хлеб.</div>
+
+  <div class="hw">
+    <h3>Что прислать</h3>
+    <p><b>Текстом в телеграм:</b> задание 04, вопросы с коротким ответом.</p>
+    <p><b>Тоже текстом:</b> задание 05, собранные вопросы.</p>
+    <p><b>Голосовым:</b> задание 06, вопрос и ответ подряд.</p>
+    <p class="small">Задания 01, 02 и 03 проверяются кнопками здесь, присылать их не нужно.</p>
+  </div>
+
+  <div class="foot">English for travel &middot; домашка к уроку 10</div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  function choiceBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt"; b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt " + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуйте другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  /* ===== 01. do или does ===== */
+  choiceBlock("ex1", [
+    {stem:"<u></u> you have a ticket?", ru:"у вас есть билет?", opts:["Do","Does"], ok:0},
+    {stem:"<u></u> he have a ticket?", ru:"у него есть билет?", opts:["Do","Does"], ok:1},
+    {stem:"<u></u> your sister live in Moscow?", ru:"ваша сестра живёт в Москве?", opts:["Do","Does"], ok:1},
+    {stem:"<u></u> your parents live in Moscow?", ru:"ваши родители живут в Москве?", opts:["Do","Does"], ok:0},
+    {stem:"<u></u> it work?", ru:"это работает?", opts:["Do","Does"], ok:1},
+    {stem:"<u></u> we need a taxi?", ru:"нам нужно такси?", opts:["Do","Does"], ok:0},
+    {stem:"<u></u> the cafe open at nine?", ru:"кафе открывается в девять?", opts:["Do","Does"], ok:1},
+    {stem:"<u></u> they speak English?", ru:"они говорят по-английски?", opts:["Do","Does"], ok:0},
+    {stem:"Where <u></u> Anna work?", ru:"где работает Анна?", opts:["do","does"], ok:1},
+    {stem:"What <u></u> you want?", ru:"что вы хотите?", opts:["do","does"], ok:0},
+    {stem:"Does she <u></u> tea?", ru:"она любит чай?", opts:["like","likes"], ok:0},
+    {stem:"Does your friend <u></u> a lot?", ru:"ваш друг много путешествует?", opts:["travel","travels"], ok:0}
+  ]);
+
+  /* ===== 02. короткий ответ ===== */
+  choiceBlock("ex2", [
+    {stem:"Do you know this hotel? &mdash; <u></u>", ru:"да", opts:["Yes, I do.","Yes, I know.","Yes, I am."], ok:0},
+    {stem:"Does he drink coffee? &mdash; <u></u>", ru:"нет", opts:["No, he don't.","No, he doesn't.","No, he isn't."], ok:1},
+    {stem:"Are you tired? &mdash; <u></u>", ru:"да", opts:["Yes, I do.","Yes, I am."], ok:1},
+    {stem:"Do they travel in summer? &mdash; <u></u>", ru:"да", opts:["Yes, they do.","Yes, they are.","Yes, they travel."], ok:0},
+    {stem:"Does your sister have a car? &mdash; <u></u>", ru:"да", opts:["Yes, she has.","Yes, she does.","Yes, she is."], ok:1},
+    {stem:"Is the cafe open? &mdash; <u></u>", ru:"нет", opts:["No, it doesn't.","No, it isn't."], ok:1},
+    {stem:"Do you want a menu? &mdash; <u></u>", ru:"нет", opts:["No, I don't.","No, I want.","No, I'm not."], ok:0},
+    {stem:"Does it work? &mdash; <u></u>", ru:"нет", opts:["No, it don't.","No, it doesn't."], ok:1}
+  ]);
+
+  /* ===== 03. слово вопроса ===== */
+  choiceBlock("ex3", [
+    {stem:"<u></u> does Tom live? &mdash; He lives in London.", opts:["What","Where","When"], ok:1},
+    {stem:"<u></u> does she want? &mdash; She wants a coffee.", opts:["What","Who","How"], ok:0},
+    {stem:"<u></u> do they travel? &mdash; They travel in summer.", opts:["Where","Why","When"], ok:2},
+    {stem:"<u></u> do you go to the airport? &mdash; I go by taxi.", opts:["How","What","When"], ok:0},
+    {stem:"<u></u> does he study English? &mdash; Because he works in Italy.", opts:["Why","Who","Where"], ok:0},
+    {stem:"<u></u> is your doctor? &mdash; My doctor is Anna Petrova.", opts:["What","Who","Where"], ok:1},
+    {stem:"<u></u> does the cafe open? &mdash; At eight.", opts:["Where","When","Why"], ok:1},
+    {stem:"<u></u> do your parents live? &mdash; They live in Moscow.", opts:["Where","How","What"], ok:0}
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
