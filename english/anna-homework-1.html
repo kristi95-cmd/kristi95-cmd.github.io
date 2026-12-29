@@ -122,15 +122,15 @@
 
   <div class="card">
     <div class="scr"><div class="n">1</div><div class="t">Я личный помощник. А вы кем работаете?</div></div>
-    <div class="scr"><div class="n">2</div><div class="t">Он мой начальник. Он менеджер.</div></div>
-    <div class="scr"><div class="n">3</div><div class="t">Она моя сестра. Она студентка.</div></div>
-    <div class="scr"><div class="n">4</div><div class="t">Мы из России. Мы из Москвы.</div></div>
-    <div class="scr"><div class="n">5</div><div class="t">Они сегодня на работе.</div></div>
-    <div class="scr"><div class="n">6</div><div class="t">Мой телефон новый.</div></div>
-    <div class="scr"><div class="n">7</div><div class="t">Мой город большой.</div></div>
-    <div class="scr"><div class="n">8</div><div class="t">- Привет! Как дела? - Хорошо, спасибо. А вы?</div></div>
-    <div class="scr"><div class="n">9</div><div class="t">- Как вас зовут? - Меня зовут Нина. Приятно познакомиться.</div></div>
-    <div class="scr"><div class="n">10</div><div class="t">Я сегодня устала. Мой друг занят.</div></div>
+    <div class="scr"><div class="n">2</div><div class="t">Моя коллега из Турции. Она архитектор.</div></div>
+    <div class="scr"><div class="n">3</div><div class="t">Мой брат повар. Он сегодня занят.</div></div>
+    <div class="scr"><div class="n">4</div><div class="t">Мы с мамой из Москвы. Мы дома.</div></div>
+    <div class="scr"><div class="n">5</div><div class="t">Они на работе. Они заняты.</div></div>
+    <div class="scr"><div class="n">6</div><div class="t">Моя собака большая. Она милая.</div></div>
+    <div class="scr"><div class="n">7</div><div class="t">Мой начальник из Англии.</div></div>
+    <div class="scr"><div class="n">8</div><div class="t">- Здравствуйте! Как дела? - Хорошо, спасибо. А вы?</div></div>
+    <div class="scr"><div class="n">9</div><div class="t">- Как вас зовут? - Меня зовут Эмма. Приятно познакомиться.</div></div>
+    <div class="scr"><div class="n">10</div><div class="t">Вы мой преподаватель. Вы из России.</div></div>
   </div>
 
   <div class="hw">
@@ -178,36 +178,36 @@
   }
 
   choiceBlock("c1", [
-    {stem:'<u></u> am a personal assistant.', ru:'я личный помощник',
+    {stem:'<u></u> am tired today.', ru:'я сегодня устала',
      opts:["I","You"], ok:0, why:"Верно. Про себя всегда I, и всегда с большой буквы"},
-    {stem:'How are <u></u>?', ru:'как дела',
-     opts:["I","you"], ok:1, why:"Верно. Спрашиваете у собеседника"},
-    {stem:'Max is my boss. <u></u> is a manager.', ru:'Макс мой начальник, он менеджер',
+    {stem:'<u></u> are my colleague.', ru:'вы мой коллега',
+     opts:["I","You"], ok:1, why:"Верно. Речь о собеседнике"},
+    {stem:'Tom is my brother. <u></u> is an engineer.', ru:'Том мой брат, он инженер',
      opts:["he","she","it"], ok:0, why:"Верно"},
-    {stem:'Nina is my sister. <u></u> is a student.', ru:'Нина моя сестра, она студентка',
+    {stem:'Kate is my colleague. <u></u> is busy today.', ru:'Катя моя коллега, она сегодня занята',
      opts:["he","she","it"], ok:1, why:"Верно"},
-    {stem:'Moscow is my city. <u></u> is big.', ru:'Москва мой город, он большой',
-     opts:["he","she","it"], ok:2, why:"Верно. Город это вещь, по-английски it"},
-    {stem:'My phone is new. <u></u> is nice.', ru:'мой телефон новый, он хороший',
+    {stem:'My phone is big. <u></u> is new.', ru:'мой телефон большой, он новый',
      opts:["he","she","it"], ok:2, why:"Верно. Любая вещь это it, даже если по-русски она «он»"},
-    {stem:'My sister and my mum are at home. <u></u> are tired.', ru:'сестра и мама дома, они устали',
+    {stem:'Turkey is nice. <u></u> is big.', ru:'в Турции хорошо, она большая',
+     opts:["he","she","it"], ok:2, why:"Верно. Страна и город это it"},
+    {stem:'Emma and Tom are at home. <u></u> are tired.', ru:'Эмма и Том дома, они устали',
      opts:["we","they"], ok:1, why:"Верно. Меня там нет, значит they"},
-    {stem:'My friend and I are at work. <u></u> are busy.', ru:'мы с подругой на работе, мы заняты',
+    {stem:'My mum and I are from Spain. <u></u> are at home.', ru:'мы с мамой из Испании, мы дома',
      opts:["we","they"], ok:0, why:"Верно. Я внутри, значит we"},
-    {stem:'I <u></u> from Russia.', ru:'я из России',
+    {stem:'I <u></u> a nurse.', ru:'я медсестра',
      opts:["am","is","are"], ok:0, why:"Верно. am живёт только с I"},
-    {stem:'You <u></u> my teacher.', ru:'вы мой преподаватель',
+    {stem:'You <u></u> from England.', ru:'вы из Англии',
      opts:["am","is","are"], ok:2, why:"Верно. С you всегда are"},
-    {stem:'My boss <u></u> busy today.', ru:'мой начальник сегодня занят',
-     opts:["am","is","are"], ok:1, why:"Верно. Один человек, значит is"},
-    {stem:'Nina <u></u> my friend.', ru:'Нина моя подруга',
+    {stem:'Emma <u></u> my mum.', ru:'Эмма моя мама',
      opts:["am","is","are"], ok:1, why:"Верно. Имя это та же «она», значит is"},
-    {stem:'It <u></u> my city.', ru:'это мой город',
+    {stem:'My brother <u></u> tired today.', ru:'мой брат сегодня устал',
+     opts:["am","is","are"], ok:1, why:"Верно. Один человек, значит is"},
+    {stem:'It <u></u> my dog.', ru:'это моя собака',
      opts:["am","is","are"], ok:1, why:"Верно"},
-    {stem:'They <u></u> from Italy.', ru:'они из Италии',
-     opts:["am","is","are"], ok:2, why:"Верно"},
-    {stem:'My colleague and I <u></u> at work.', ru:'мы с коллегой на работе',
-     opts:["am","is","are"], ok:2, why:"Верно. Коллега и я - это we, значит are"}
+    {stem:'Tom and Kate <u></u> from Italy.', ru:'Том и Катя из Италии',
+     opts:["am","is","are"], ok:2, why:"Верно. Их двое, значит are"},
+    {stem:'My friend and I <u></u> at home.', ru:'мы с подругой дома',
+     opts:["am","is","are"], ok:2, why:"Верно. Подруга и я - это we, значит are"}
   ]);
 
 })();
