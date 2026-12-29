@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашка 7. some, any и два «сколько»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+
+  .gap .q{padding:11px 0; border-bottom:1px solid var(--line)}
+  .gap .q:last-child{border-bottom:none}
+  .gap .line{font-size:17px; line-height:2.1}
+  .gap .n{font-size:12px; font-weight:800; color:var(--mute); margin-right:8px}
+  .gap input{font-family:inherit; font-size:16px; font-weight:700; color:var(--deep);
+    border:none; border-bottom:2px solid var(--line); background:transparent;
+    width:124px; padding:2px 4px; text-align:center; outline:none}
+  .gap input:focus{border-bottom-color:var(--accent)}
+  .gap input.y{border-bottom-color:var(--ok); color:var(--ok)}
+  .gap input.n{border-bottom-color:var(--no); color:var(--no)}
+  .gap input.wide{width:180px}
+  .gap .hint{color:var(--mute); font-size:15px; font-weight:600; margin-left:4px}
+  .gap .ru{display:block; color:var(--mute); font-size:14px; line-height:1.4; margin-top:-4px}
+
+  .score{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px;
+    padding-top:12px; border-top:1px solid var(--line)}
+  .score .cnt{font-size:14px; font-weight:800; color:var(--soft)}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .player{margin:0 0 4px}
+  .player audio{width:100%; height:40px; display:block}
+  .player .cap{font-size:13px; color:var(--mute); margin-top:6px; font-weight:600}
+
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+
+  .scr{display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .scr:last-child{border-bottom:none}
+  .scr .n{font-size:12px; font-weight:800; color:var(--mute); min-width:22px; padding-top:4px}
+  .scr .t{flex:1; font-size:18px; font-weight:700; letter-spacing:.01em}
+
+  .qlist{counter-reset:qn; list-style:none; margin:0; padding:0}
+  .qlist li{counter-increment:qn; position:relative; padding:11px 0 11px 34px; font-size:18px;
+    font-weight:700; border-bottom:1px solid var(--line)}
+  .qlist li:last-child{border-bottom:none}
+  .qlist li span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .qlist li:before{content:counter(qn); position:absolute; left:0; top:12px; width:24px; height:24px;
+    border-radius:50%; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    display:flex; align-items:center; justify-content:center}
+
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:12px 15px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .rev:hover{background:var(--tile-2)}
+  .hid{display:none; margin-top:12px}
+  .hid.open{display:block}
+  .hid p{margin:0 0 10px; font-size:17px; line-height:1.6}
+  .hid p:last-child{margin-bottom:0}
+
+  .lnk{display:block; text-decoration:none; color:inherit; background:var(--tile);
+    border-radius:12px; padding:15px 16px; margin:12px 0; border:1.5px solid var(--line)}
+  .lnk .t{font-size:17px; font-weight:800; color:var(--deep)}
+  .lnk .u{font-size:13px; color:var(--mute); margin-top:4px; word-break:break-all}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wr{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .gap input{width:106px; font-size:15px}
+    .gap .line{font-size:16px}
+  }
+
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+  .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .res{font-size:14px; font-weight:700; margin-top:9px; min-height:19px}
+  .res.y{color:var(--ok)}
+  .res.n{color:var(--no)}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .tbl{width:100%; border-collapse:collapse; font-size:17px; margin:4px 0 2px}
+  .tbl td{padding:8px 6px; border-bottom:1px solid var(--line)}
+  .tbl td:first-child{font-weight:700; color:var(--deep); width:42%}
+  .tbl tr:last-child td{border-bottom:none}
+  .scr .t span{display:block; font-size:14px; font-weight:500; color:var(--mute); margin-top:2px}
+  .wrong-right{display:flex; gap:10px; align-items:baseline; padding:10px 0;
+    border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .wrong-right:last-child{border-bottom:none}
+  .wrong-right .w{color:var(--no); font-weight:700; text-decoration:line-through}
+  .wrong-right .r{color:var(--ok); font-weight:700}
+  .wrong-right .c{color:var(--mute); font-size:14px; width:100%}
+</style><style>
+  .chain{padding:9px 0; border-bottom:1px solid var(--line)}
+  .chain:last-of-type{border-bottom:none}
+  .chain .n{color:var(--mute); font-size:15px}
+  .chain .l{font-size:18px; font-weight:700; color:var(--deep); margin-top:2px}
+  .small{color:var(--mute); font-size:14px; margin:10px 0 0}
+  .q .stem{font-size:18px; font-weight:700}
+  .gap .q{padding:13px 0}
+  .ver{display:block; font-size:12px; color:var(--mute); margin-top:4px}
+</style><style>
+  #scriptBox{display:none}
+  #scriptBox.open{display:block}
+  .dial{font-size:17px; line-height:1.7}
+  .dial p{margin:0 0 7px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">Вероника &middot; домашка</div>
+    <h1>some, any и два «сколько»<em>всё на кнопках</em></h1>
+    <p>Три задания. Писать ничего не надо: тыкаешь в вариант, страница сразу говорит, то или не то, и почему.</p>
+  </div>
+
+  <div class="note">Слова тут те же, что были на занятии: еда, рынок, холодильник. Новых нет.</div>
+
+  <div class="card">
+    <h3>Что держать в голове</h3>
+    <div class="form"><b>some</b> - в утверждении<span class="ex">There is some milk in the glass. &middot; There are some apples in the basket.</span></div>
+    <div class="form"><b>any</b> - в вопросе и в отрицании<span class="ex">Is there any rice? &middot; There isn't any sugar.</span></div>
+    <div class="form"><b>some</b> в вопросе - когда просишь или предлагаешь<span class="ex">Can I have some water, please? &middot; Would you like some coffee?</span></div>
+    <div class="form"><b>how much</b> - к тому, что не считают. <b>how many</b> - к штукам<span class="ex">How much rice is there? &middot; How many eggs are there?</span></div>
+  </div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">01</span>some или any</h2>
+  <p class="lead">Двенадцать предложений. Смотри, что это: утверждение, вопрос или отрицание.</p>
+  <div class="card gap" id="c1"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">02</span>how much или how many</h2>
+  <p class="lead">Тут решает только одно: можно это посчитать по штукам или нет.</p>
+  <div class="card gap" id="c2"></div>
+
+  <div class="tag pr">кнопками</div>
+  <h2><span class="num">03</span>Всё вперемешку</h2>
+  <p class="lead">Самое полезное задание: тут четыре кнопки, и надо сначала понять, что вообще спрашивают.</p>
+  <div class="card gap" id="c3"></div>
+
+  <div class="hw">
+    <h3>Что с этим делать</h3>
+    <p>Пройди все три задания. Если кнопка подсветилась красным, прочитай, что написано под ней, и выбери второй вариант.</p>
+    <p class="small">Там, где ошиблась дважды, напиши мне номер задания и номер предложения - разберём на занятии.</p>
+  </div>
+
+  <div class="foot">Вероника &middot; домашка 7</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  var SA = ["some","any"];
+
+  choiceBlock("c1", [
+    {stem:"There are ___ apples in the basket.", ru:"в корзине есть яблоки", opts:SA, ok:0,
+      why:"Верно. Это утверждение, значит some.", no:"Не то. Тут ничего не спрашивают и не отрицают."},
+    {stem:"Is there ___ rice in the bowl?", ru:"в миске есть рис", opts:SA, ok:1,
+      why:"Верно. Вопрос, значит any.", no:"Не то. В обычном вопросе стоит any."},
+    {stem:"There isn't ___ milk in the fridge.", ru:"в холодильнике нет молока", opts:SA, ok:1,
+      why:"Верно. Отрицание, значит any.", no:"Не то. После isn't идёт any."},
+    {stem:"Can I have ___ water, please?", ru:"можно мне воды", opts:SA, ok:0,
+      why:"Верно. Это просьба, и в ней остаётся some.", no:"Не то. Вопрос вопросу рознь: когда просишь, берём some."},
+    {stem:"We don't have ___ eggs.", ru:"у нас нет яиц", opts:SA, ok:1,
+      why:"Верно. Отрицание, значит any.", no:"Не то. После don't идёт any."},
+    {stem:"Are there ___ tomatoes at the market?", ru:"на рынке есть помидоры", opts:SA, ok:1,
+      why:"Верно. Спрашиваем, значит any.", no:"Не то. Тут обычный вопрос, не просьба."},
+    {stem:"I need ___ bread.", ru:"мне нужен хлеб", opts:SA, ok:0,
+      why:"Верно. Утверждение, значит some.", no:"Не то. Тут нет ни вопроса, ни отрицания."},
+    {stem:"She doesn't eat ___ meat.", ru:"она не ест мясо", opts:SA, ok:1,
+      why:"Верно. Отрицание, значит any.", no:"Не то. После doesn't идёт any."},
+    {stem:"Do you have ___ bananas?", ru:"у вас есть бананы", opts:SA, ok:1,
+      why:"Верно. Вопрос, значит any.", no:"Не то. Ты спрашиваешь, а не просишь дать."},
+    {stem:"There is ___ sugar in the jar.", ru:"в банке есть сахар", opts:SA, ok:0,
+      why:"Верно. Утверждение, значит some.", no:"Не то. Тут просто говорим, что сахар есть."},
+    {stem:"Would you like ___ coffee?", ru:"хочешь кофе", opts:SA, ok:0,
+      why:"Верно. Это предложение, и тут остаётся some.", no:"Не то. Когда предлагаешь, берём some."},
+    {stem:"There aren't ___ vegetables in the fridge.", ru:"в холодильнике нет овощей", opts:SA, ok:1,
+      why:"Верно. Отрицание, значит any.", no:"Не то. После aren't идёт any."}
+  ]);
+
+  var MM = ["much","many"];
+
+  choiceBlock("c2", [
+    {stem:"How ___ milk do you need?", ru:"сколько молока тебе нужно", opts:MM, ok:0,
+      why:"Верно. Молоко не считают по штукам.", no:"Не то. Два молока сказать нельзя."},
+    {stem:"How ___ eggs are there in the box?", ru:"сколько яиц в коробке", opts:MM, ok:1,
+      why:"Верно. Яйца считают по штукам.", no:"Не то. Одно яйцо, два яйца - это штуки."},
+    {stem:"How ___ is a kilo of mangoes?", ru:"сколько стоит кило манго", opts:MM, ok:0,
+      why:"Верно. Про цену всегда how much.", no:"Не то. Деньги не считают по штукам."},
+    {stem:"How ___ onions do we need?", ru:"сколько лука нам нужно", opts:MM, ok:1,
+      why:"Верно. Луковицы считают.", no:"Не то. Onions стоит во множественном числе, а это штуки."},
+    {stem:"How ___ rice is there?", ru:"сколько там риса", opts:MM, ok:0,
+      why:"Верно. Рис не считают.", no:"Не то. Рисинки никто не считает."},
+    {stem:"How ___ bananas can I have for fifty rupees?", ru:"сколько бананов я могу взять за пятьдесят рупий", opts:MM, ok:1,
+      why:"Верно. Бананы штуками.", no:"Не то. Бананы можно пересчитать."},
+    {stem:"How ___ water do you drink?", ru:"сколько воды ты пьёшь", opts:MM, ok:0,
+      why:"Верно. Вода не считается.", no:"Не то. Две воды сказать нельзя."},
+    {stem:"How ___ potatoes do you want?", ru:"сколько картошки ты хочешь", opts:MM, ok:1,
+      why:"Верно. Картофелины считают по штукам.", no:"Не то. По-английски potatoes это штуки, хотя по-русски картошка одна."},
+    {stem:"How ___ cheese is there in the fridge?", ru:"сколько сыра в холодильнике", opts:MM, ok:0,
+      why:"Верно. Сыр не считают.", no:"Не то. Сыр меряют кусками и весом, а не штуками."},
+    {stem:"How ___ coffee do you drink?", ru:"сколько кофе ты пьёшь", opts:MM, ok:0,
+      why:"Верно. Кофе не считается.", no:"Не то. Сам кофе не штука, штука это чашка."},
+    {stem:"How ___ apples are there in the basket?", ru:"сколько яблок в корзине", opts:MM, ok:1,
+      why:"Верно. Яблоки штуками.", no:"Не то. Яблоки можно пересчитать."},
+    {stem:"How ___ sugar do you put in your tea?", ru:"сколько сахара ты кладёшь в чай", opts:MM, ok:0,
+      why:"Верно. Сахар не считают.", no:"Не то. Сахар сыпучий, его не считают по штукам."}
+  ]);
+
+  var ALL = ["some","any","much","many"];
+
+  choiceBlock("c3", [
+    {stem:"There isn't ___ butter on the table.", ru:"на столе нет масла", opts:ALL, ok:1,
+      why:"Верно. Отрицание, значит any.", no:"Не то. Посмотри ещё раз: тут отрицание."},
+    {stem:"I don't drink ___ coffee.", ru:"я пью мало кофе", opts:ALL, ok:2,
+      why:"Верно. Кофе не считают, значит much.", no:"Не то. Тут не про есть или нет, а про количество."},
+    {stem:"How ___ chips are there in the packet?", ru:"сколько чипсов в пачке", opts:ALL, ok:3,
+      why:"Верно. Чипсы штуками, значит many.", no:"Не то. После how тут нужно слово про штуки."},
+    {stem:"Can I have ___ tea, please?", ru:"можно мне чаю", opts:ALL, ok:0,
+      why:"Верно. Просьба, значит some.", no:"Не то. Ты просишь, а в просьбе стоит some."},
+    {stem:"There are ___ cherries in the bowl.", ru:"в миске есть вишня", opts:ALL, ok:0,
+      why:"Верно. Утверждение, значит some.", no:"Не то. Тут просто говорим, что вишня есть."},
+    {stem:"Do you have ___ strawberries?", ru:"у вас есть клубника", opts:ALL, ok:1,
+      why:"Верно. Вопрос, значит any.", no:"Не то. Это обычный вопрос, не просьба."},
+    {stem:"How ___ is this bag of rice?", ru:"сколько стоит этот пакет риса", opts:ALL, ok:2,
+      why:"Верно. Про цену всегда how much.", no:"Не то. Спрашиваем цену, а цена всегда much."},
+    {stem:"There aren't ___ mushrooms in the soup.", ru:"в супе нет грибов", opts:ALL, ok:1,
+      why:"Верно. Отрицание, значит any.", no:"Не то. После aren't идёт any."},
+    {stem:"I don't eat ___ bread.", ru:"я ем мало хлеба", opts:ALL, ok:2,
+      why:"Верно. Хлеб не считают, значит much.", no:"Не то. Тут про количество, а хлеб не штуки."},
+    {stem:"Are there ___ olives on the plate?", ru:"на тарелке есть оливки", opts:ALL, ok:1,
+      why:"Верно. Вопрос, значит any.", no:"Не то. Спрашиваем, есть ли они вообще."},
+    {stem:"There are ___ carrots in the fridge.", ru:"в холодильнике есть морковь", opts:ALL, ok:0,
+      why:"Верно. Утверждение, значит some.", no:"Не то. Ни вопроса, ни отрицания тут нет."},
+    {stem:"How ___ people are there at the market?", ru:"сколько людей на рынке", opts:ALL, ok:3,
+      why:"Верно. Людей считают, значит many.", no:"Не то. Людей можно пересчитать."}
+  ]);
+
+})();
+</script>
+
+</body>
+</html>
