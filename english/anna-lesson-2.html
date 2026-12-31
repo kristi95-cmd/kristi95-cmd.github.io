@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 2. Not, вопрос и профессии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241019; --soft:#5f4a55; --mute:#8a7580;
+    --accent:#c2185b; --deep:#7a1038;
+    --tile:#fdf2f6; --tile-2:#faeaf1; --line:#ecd3e0;
+    --ok:#1b7a4b; --ok-bg:#eaf7f0; --no:#b3261e; --no-bg:#fdecea;
+    --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#f7f1f4;
+    font-size:17px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+
+  /* ---------- шапка ---------- */
+  .top{background:var(--deep); color:#fff; margin:0 -16px 20px; padding:30px 20px 26px}
+  .top .kicker{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:#f7c3d8; margin-bottom:10px}
+  .top h1{font-size:30px; line-height:1.12; font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+  .top h1 em{font-style:normal; display:block; color:#ffd1e2}
+  .top p{margin:10px 0 0; color:#f3d7e2; font-size:15px}
+
+  h2{font-size:21px; font-weight:800; letter-spacing:-.01em; margin:34px 0 4px}
+  h2 .num{color:var(--accent); margin-right:8px}
+  .lead{color:var(--soft); font-size:15px; margin:0 0 14px}
+  h3{font-size:16px; font-weight:800; margin:20px 0 8px}
+
+  .card{background:var(--paper); border-radius:14px; padding:18px 18px 16px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(36,16,25,.05), 0 8px 24px rgba(36,16,25,.05)}
+  .note{background:var(--tile); border-radius:12px; padding:14px 16px; margin:14px 0; font-size:15px; color:var(--soft)}
+  .note b{color:var(--ink)}
+  .goal{display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px}
+  .goal span{color:var(--accent); font-weight:800}
+
+  /* ---------- фразы ---------- */
+  .ph{border-bottom:1px solid var(--line); padding:13px 0; display:flex; gap:12px; align-items:flex-start}
+  .ph:last-child{border-bottom:none}
+  .ph .n{font-size:12px; font-weight:800; color:var(--mute); min-width:20px; padding-top:5px}
+  .ph .txt{flex:1}
+  .ph .en{font-size:19px; font-weight:700; line-height:1.3}
+  .ph .ru{color:var(--soft); font-size:15px; margin-top:2px}
+  .hidden-ru .ph .ru{visibility:hidden}
+
+  .bar{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .btn{border:1.5px solid var(--line); background:#fff; color:var(--deep); font-family:inherit;
+    font-size:14px; font-weight:700; padding:9px 15px; border-radius:999px; cursor:pointer}
+  .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* ---------- таблица is/are ---------- */
+  .grid3{display:grid; grid-template-columns:auto auto 1fr; gap:0 14px; font-size:19px; margin:4px 0}
+  .grid3 div{padding:8px 0; border-bottom:1px solid var(--line)}
+  .grid3 .p{font-weight:800}
+  .grid3 .v{font-weight:800; color:var(--accent)}
+  .grid3 .r{color:var(--soft); font-size:15px; align-self:center}
+
+  /* ---------- упражнения ---------- */
+  .q{padding:16px 0; border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .stem{font-size:18px; font-weight:600; margin-bottom:10px}
+  .q .stem u{text-decoration:none; border-bottom:2px dotted var(--accent); padding:0 16px}
+  .q .stem b{color:var(--accent); font-weight:800}
+  .q .ru{color:var(--mute); font-size:14px; font-weight:500; display:block; margin-top:3px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; color:var(--ink)}
+  .opt.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok)}
+  .opt.wrong{background:var(--no-bg); border-color:var(--no); color:var(--no)}
+  .opt.tall{font-size:15px; text-align:left; line-height:1.35}
+  .fb{font-size:14px; margin-top:9px; font-weight:700; display:none}
+  .fb.show{display:block}
+  .fb.y{color:var(--ok)}
+  .fb.n{color:var(--no)}
+
+  /* сборка фразы */
+  .build .slot{min-height:48px; background:var(--tile); border-radius:10px; padding:8px;
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-bottom:9px}
+  .build .pool{display:flex; gap:7px; flex-wrap:wrap}
+  .tok{border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:16px;
+    font-weight:700; padding:7px 13px; border-radius:9px; cursor:pointer; color:var(--ink)}
+  .slot .tok{border-color:var(--accent); color:var(--deep)}
+  .build .res{font-size:14px; font-weight:700; margin-top:6px; min-height:20px}
+  .build .res.y{color:var(--ok)}
+  .build .res.n{color:var(--no)}
+
+  /* раскрывашка */
+  .rev{border:none; background:var(--tile); color:var(--deep); font-family:inherit; font-size:15px;
+    font-weight:700; padding:10px 14px; border-radius:10px; cursor:pointer; width:100%; text-align:left}
+  .ans{display:none; padding:10px 14px 2px; font-size:18px; font-weight:700}
+  .ans.show{display:block}
+  .pair{margin:10px 0}
+  .say{display:flex; gap:10px; align-items:baseline; font-size:17px; font-weight:600;
+    padding:10px 0; border-bottom:1px solid var(--line)}
+  .say:last-child{border-bottom:none}
+  .say i{font-style:normal; color:var(--mute); font-weight:700; font-size:13px; min-width:20px}
+  .pair .ru{font-size:16px; color:var(--soft); margin-bottom:6px}
+
+  /* диалог */
+  .dlg div{padding:7px 0; font-size:17px; border-bottom:1px solid var(--line)}
+  .dlg div:last-child{border-bottom:none}
+  .dlg .who{display:inline-block; min-width:30px; font-weight:800; color:var(--accent)}
+  .dlg .tr{display:block; color:var(--mute); font-size:14px; margin-left:30px}
+  .dlg.hide-a .a .ln, .dlg.hide-a .a .tr{visibility:hidden}
+  .dlg.hide-b .b .ln, .dlg.hide-b .b .tr{visibility:hidden}
+
+  /* чек-лист */
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:16px; cursor:pointer}
+  .check label:last-child{border-bottom:none}
+  .check input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:1px 0 0}
+  .check input:checked + span{color:var(--mute); text-decoration:line-through}
+
+  .hw{background:var(--deep); color:#fff; border-radius:14px; padding:20px; margin:16px 0}
+  .hw h3{color:#ffd1e2; margin:0 0 8px; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .hw p{margin:0 0 10px; font-size:17px}
+  .hw p:last-child{margin-bottom:0}
+  .hw .small{color:#f0cada; font-size:14px}
+
+  .foot{color:var(--mute); font-size:14px; text-align:center; margin-top:40px}
+
+  @media (max-width:420px){
+    body{font-size:16px}
+    .top h1{font-size:26px}
+    .ph .en{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .bar,.screen-only{display:none !important}
+    .rev{background:none; padding:0 0 2px; font-weight:600; color:var(--soft); font-size:16px}
+    .card:not(.goals){break-inside:auto; box-shadow:none; border:none; padding:0; margin:6px 0 14px}
+    .q,.ph,.pair,.note,.hw,.dlg div,.check label{break-inside:avoid}
+    .wrap{max-width:none; padding:0}
+    h2{margin-top:22px}
+    .ans{display:block !important}
+    .hidden-ru .ph .ru{visibility:visible}
+    .card{box-shadow:none; border:1px solid var(--line); break-inside:avoid}
+    .top{background:#fff; color:var(--ink); margin:0 0 10px; padding:0}
+    .top .kicker{color:var(--accent)}
+    .top h1 em{color:var(--accent)}
+    .top p{color:var(--soft)}
+    .hw{background:var(--tile); color:var(--ink)}
+    .hw h3{color:var(--accent)}
+    .hw .small{color:var(--soft)}
+  }
+
+  /* ---------- спряжение ---------- */
+  .conj{display:grid; grid-template-columns:auto auto 1fr; gap:0 12px; font-size:18px; margin:2px 0}
+  .conj div{padding:9px 0; border-bottom:1px solid var(--line)}
+  .conj .p{font-weight:800}
+  .conj .v{font-weight:800; color:var(--accent)}
+  .conj .r{color:var(--soft); font-size:14px; align-self:center}
+  .conj .sh{color:var(--mute); font-size:14px; font-weight:700}
+  .conj4{grid-template-columns:auto auto auto 1fr}
+  @media (max-width:560px){
+    .conj, .conj4{grid-template-columns:1fr; gap:0}
+    .conj > div, .conj4 > div{border-bottom:none !important; padding:1px 0}
+    .conj:not(.conj4) > div:nth-child(3n+1), .conj4 > div:nth-child(4n+1){
+      border-top:1px solid var(--line); margin-top:12px; padding-top:12px}
+    .conj > div:nth-child(1){border-top:none; margin-top:0; padding-top:0}
+    .conj .r, .conj4 .r, .conj4 .sh{font-size:14px}
+    .conj > div:empty, .conj4 > div:empty{display:none}
+  }
+
+  /* ---------- формулы ---------- */
+  .form{background:var(--tile); border-radius:12px; padding:14px 16px; margin:12px 0; font-size:17px; font-weight:700}
+  .form .plus{color:var(--accent); margin:0 6px}
+  .form .ex{display:block; font-weight:500; color:var(--soft); font-size:15px; margin-top:6px}
+  .wrong-right{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0}
+  .wr{border-radius:12px; padding:12px 14px; font-size:16px; font-weight:700}
+  .wr.n{background:var(--no-bg); color:var(--no)}
+  .wr.y{background:var(--ok-bg); color:var(--ok)}
+  .wr small{display:block; font-weight:600; font-size:13px; opacity:.75; margin-top:3px}
+
+  /* ---------- словарь ---------- */
+  .voc{display:grid; grid-template-columns:1fr 1fr; gap:0 14px; margin:2px 0}
+  .vi{display:flex; gap:8px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line)}
+  .vi .w{font-weight:700; font-size:16px}
+  .vi .t{color:var(--soft); font-size:14px}
+  @media (max-width:520px){ .voc{grid-template-columns:1fr} .wrong-right{grid-template-columns:1fr} }
+
+  .jobs{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:4px}
+  .jb{background:var(--tile-2); border-radius:14px; padding:14px 8px 12px; text-align:center}
+  .jb .pic{font-size:40px; line-height:1.1; display:block}
+  .jb .en{display:block; font-weight:700; font-size:16px; margin-top:6px}
+  .jb .ru{display:block; color:var(--soft); font-size:13px; margin-top:2px}
+  @media (max-width:520px){ .jobs{grid-template-columns:repeat(3,1fr)} .jb .pic{font-size:34px} }
+  @media print{ .jobs{grid-template-columns:repeat(4,1fr)} .jb{background:none; border:1px solid var(--line)} }
+
+  .tag{display:inline-block; background:var(--tile-2); color:var(--deep); font-size:12px; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px}
+  .tag.later{background:#eee8f3; color:#5c3d7a}
+  .tag{margin:32px 0 0}
+  .tag.pr{background:#eaf7f0; color:#15663f}
+  .tag.wd{background:#eef0fa; color:#3a4a8a}
+  .tag.sp{background:#f4f0ea; color:#6b5435}
+  .tag + h2{margin-top:6px}
+  .tag + h2 + .lead{margin-top:2px}
+
+  /* ---------- ссылки на тренажёры ---------- */
+  .lnks{display:grid; gap:10px; margin:4px 0}
+  .lnk{display:block; border:1.5px solid var(--line); border-radius:12px; padding:13px 15px;
+    text-decoration:none; color:var(--ink); background:#fff}
+  .lnk b{display:block; color:var(--deep); font-size:17px}
+  .lnk i{display:block; font-style:normal; color:var(--soft); font-size:14px; margin-top:3px}
+  .lnk u{display:block; color:var(--accent); font-size:13px; font-weight:700;
+    text-decoration:none; margin-top:5px; word-break:break-all}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">English from scratch &middot; урок 2</div>
+    <h1>I am not. Are you?<em>Отрицание, вопрос и профессии</em></h1>
+    <p>На прошлом занятии вы научились соглашаться: я личный помощник, она моя сестра, мы дома. Сегодня добавляем «не» и вопрос - и на этом глагол to be заканчивается, больше в нём ничего нет.</p>
+  </div>
+
+  <div class="card goals">
+    <div class="goal"><span>&rarr;</span><div>Отрицание: <b>not</b> встаёт сразу после глагола, всё остальное во фразе остаётся на месте.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Вопрос: глагол выходит вперёд. <b>Are you busy?</b> И короткий ответ: <b>Yes, I am</b>, <b>No, I am not</b>.</div></div>
+    <div class="goal"><span>&rarr;</span><div>Профессии: кем вы работаете, где <b>a</b>, а где <b>an</b>, и как спросить про работу.</div></div>
+  </div>
+
+  <div class="note"><b>Как мы с этим работаем.</b> Этот лист мы разбираем вместе на занятии: читаем правило, тут же делаем упражнение к нему, говорим вслух. Дома вы по нему же повторяете, искать ничего не нужно.</div>
+
+  <div class="tag sp">разогрев</div>
+  <h2><span class="num">01</span>Сначала вытащим прошлое занятие</h2>
+  <p class="lead">Десять минут, без листа. Сначала вспоминаем то, что уже умеем, и только потом берём новое.</p>
+
+  <div class="card">
+    <div class="check">
+      <label><input type="checkbox"><span>Расскажите про себя: как вас зовут, откуда вы, кем работаете, как дела.</span></label>
+      <label><input type="checkbox"><span>Три фразы про других людей: про подругу, про начальника, про город. В каждой свой глагол.</span></label>
+      <label><input type="checkbox"><span>Назовите все семь слов, которыми называют человека или вещь, и к каждому - свою форму глагола.</span></label>
+      <label><input type="checkbox"><span>Скажите, какое слово подходит телефону, а какое Москве. И почему не <b>he</b>.</span></label>
+      <label><input type="checkbox"><span>Спросите у меня, как меня зовут и откуда я.</span></label>
+    </div>
+    <div class="note">Домашку разбираем здесь же: что получилось, что нет. Если что-то не вышло - делаем вместе вслух, это не повод её пропускать.</div>
+  </div>
+
+  <div class="tag">напоминание</div>
+  <h2><span class="num">02</span>Три формы, других нет</h2>
+
+  <div class="card">
+    <p>Сегодня мы в этой таблице ничего не меняем. Просто добавляем к ней одно слово и один приём.</p>
+    <div class="conj conj4">
+      <div class="p">I</div><div class="v">am</div><div class="sh">я</div><div class="r">I am a personal assistant.</div>
+      <div class="p">you</div><div class="v">are</div><div class="sh">ты, вы</div><div class="r">You are my teacher.</div>
+      <div class="p">he</div><div class="v">is</div><div class="sh">он</div><div class="r">He is a driver.</div>
+      <div class="p">she</div><div class="v">is</div><div class="sh">она</div><div class="r">She is a doctor.</div>
+      <div class="p">it</div><div class="v">is</div><div class="sh">вещь, город</div><div class="r">It is big.</div>
+      <div class="p">we</div><div class="v">are</div><div class="sh">мы</div><div class="r">We are from Russia.</div>
+      <div class="p">they</div><div class="v">are</div><div class="sh">они</div><div class="r">They are at home.</div>
+    </div>
+    <div class="note"><b>am</b> живёт только с <b>I</b>. <b>is</b> берут трое: <b>he</b>, <b>she</b>, <b>it</b>, и вместе с ними любое имя: <b>Max is</b>, <b>Nina is</b>. Всем остальным достаётся <b>are</b>.</div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">03</span>Отрицание: not сразу после глагола</h2>
+
+  <div class="card">
+    <p>Чтобы сказать «не», ничего перестраивать не надо. Берёте свою обычную фразу и ставите <b>not</b> сразу после <b>am</b>, <b>is</b> или <b>are</b>. Больше во фразе не меняется ничего.</p>
+
+    <div class="form">кто <span class="plus">+</span> am / is / are <span class="plus">+</span> not <span class="plus">+</span> всё остальное
+      <span class="ex">I am tired. &rarr; I am not tired. &nbsp;&nbsp; She is at home. &rarr; She is not at home.</span></div>
+
+    <div class="conj conj4">
+      <div class="p">I am a doctor.</div><div class="v">I am not a doctor.</div><div class="sh">я не врач</div><div class="r"></div>
+      <div class="p">She is busy.</div><div class="v">She is not busy.</div><div class="sh">она не занята</div><div class="r"></div>
+      <div class="p">They are at home.</div><div class="v">They are not at home.</div><div class="sh">их нет дома</div><div class="r"></div>
+      <div class="p">My phone is new.</div><div class="v">My phone is not new.</div><div class="sh">мой телефон не новый</div><div class="r"></div>
+    </div>
+
+    <div class="wrong-right">
+      <div class="wr n">She not is at home<small>not перед глаголом не ставят</small></div>
+      <div class="wr y">She is not at home<small>сначала глагол, потом not</small></div>
+    </div>
+
+    <p><b>Вот где русский мешает.</b> По-русски «не» идёт перед словом: «не дома», «не занята». По-английски - сразу за глаголом. Поэтому первое время фразу собираем вслух по кускам: кто, потом глагол, потом not, потом всё остальное.</p>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">04</span>Короткие формы</h2>
+
+  <div class="card">
+    <p>В живой речи отрицание почти всегда сокращают. Вам их важно <b>узнавать</b> на слух, а говорить можно и полностью - это не ошибка.</p>
+    <div class="conj conj4">
+      <div class="p">I am not</div><div class="v">I'm not</div><div class="sh">второй формы у I нет</div><div class="r"></div>
+      <div class="p">you are not</div><div class="v">you aren't</div><div class="sh">или you're not</div><div class="r">любая из двух</div>
+      <div class="p">he is not</div><div class="v">he isn't</div><div class="sh">или he's not</div><div class="r">любая из двух</div>
+      <div class="p">she is not</div><div class="v">she isn't</div><div class="sh">или she's not</div><div class="r">любая из двух</div>
+      <div class="p">it is not</div><div class="v">it isn't</div><div class="sh">или it's not</div><div class="r">любая из двух</div>
+      <div class="p">we are not</div><div class="v">we aren't</div><div class="sh">или we're not</div><div class="r">любая из двух</div>
+      <div class="p">they are not</div><div class="v">they aren't</div><div class="sh">или they're not</div><div class="r">любая из двух</div>
+    </div>
+    <div class="note">Слова <b>amn't</b> не существует совсем. С <b>I</b> короткая форма одна: <b>I'm not</b>. Это единственное исключение на всей странице.</div>
+    <p>Из двух способов выберите себе один и держитесь его, чтобы не путаться. Проще всего запомнить <b>isn't</b> и <b>aren't</b>: именно их вы чаще услышите в ответ.</p>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">05</span>Вопрос: глагол выходит вперёд</h2>
+
+  <div class="card">
+    <p>Сейчас станет понятно, как устроены фразы, которые вы говорите с первого занятия.</p>
+    <p>Чтобы получился вопрос, в английском ничего не добавляют. Два первых слова просто меняются местами: <b>глагол выходит вперёд</b>, человек встаёт после него.</p>
+
+    <div class="conj conj4">
+      <div class="p">You are busy.</div><div class="v">Are you busy?</div><div class="sh">ты занята?</div><div class="r"></div>
+      <div class="p">He is at home.</div><div class="v">Is he at home?</div><div class="sh">он дома?</div><div class="r"></div>
+      <div class="p">They are here.</div><div class="v">Are they here?</div><div class="sh">они здесь?</div><div class="r"></div>
+      <div class="p">Your friend is at work.</div><div class="v">Is your friend at work?</div><div class="sh">ваша подруга на работе?</div><div class="r"></div>
+    </div>
+
+    <p>Посмотрите на последнюю строчку: вперёд выходит <b>только глагол</b>. Всё, что стояло при человеке, остаётся на месте и едет вместе с ним.</p>
+
+    <h3>Какой глагол ставить первым</h3>
+    <p>Тот же самый, что стоял бы в обычной фразе. Новых форм сегодня нет.</p>
+    <div class="conj conj4">
+      <div class="p">I</div><div class="v">Am I...?</div><div class="sh">Am I late?</div><div class="r">я опоздала?</div>
+      <div class="p">you</div><div class="v">Are you...?</div><div class="sh">Are you tired?</div><div class="r">ты устала?</div>
+      <div class="p">he, she, it</div><div class="v">Is he...?</div><div class="sh">Is she at home?</div><div class="r">она дома?</div>
+      <div class="p">we, they</div><div class="v">Are we...?</div><div class="sh">Are they here?</div><div class="r">они здесь?</div>
+    </div>
+
+    <div class="wrong-right">
+      <div class="wr n">You busy?<small>глагол пропал, а он и делает вопрос</small></div>
+      <div class="wr y">Are you busy?</div>
+      <div class="wr n">Are your friend at home?<small>подруга одна, значит is</small></div>
+      <div class="wr y">Is your friend at home?</div>
+    </div>
+
+    <p><b>Голосом</b> в конце идём вверх, как и по-русски.</p>
+    <div class="note"><b>Самое приятное в этом правиле.</b> Запоминать нечего: все формы и все слова у вас уже есть. Вопрос - это те же самые фразы, просто первые два слова поменялись местами.</div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">06</span>Короткий ответ: Yes, I am</h2>
+
+  <div class="card">
+    <p>На вопрос с <b>am</b>, <b>is</b> или <b>are</b> отвечают не просто «yes», а «yes» плюс тот же глагол. Глагол берёте из вопроса, а человека меняете: спросили про вас - отвечаете про себя.</p>
+
+    <div class="conj conj4">
+      <div class="p">Are you busy?</div><div class="v">Yes, I am.</div><div class="sh">No, I am not.</div><div class="r">спросили про вас - отвечаете про себя</div>
+      <div class="p">Is he at home?</div><div class="v">Yes, he is.</div><div class="sh">No, he isn't.</div><div class="r"></div>
+      <div class="p">Is your sister here?</div><div class="v">Yes, she is.</div><div class="sh">No, she isn't.</div><div class="r">сестра превращается в she</div>
+      <div class="p">Are they at work?</div><div class="v">Yes, they are.</div><div class="sh">No, they aren't.</div><div class="r"></div>
+      <div class="p">Am I late?</div><div class="v">Yes, you are.</div><div class="sh">No, you aren't.</div><div class="r">спросили про себя - отвечаете про того, кто спросил</div>
+    </div>
+
+    <p>Третья строчка - про то, что меняется сильнее всего: в вопросе была <b>your sister</b>, а в ответе она превращается в <b>she</b>. Имя или слово из вопроса в ответе не повторяют.</p>
+
+    <div class="note"><b>Главная ловушка.</b> В коротком «да» сокращать нельзя: говорят <b>Yes, I am</b>, а не «Yes, I'm». В коротком «нет» наоборот, обычно сокращают: <b>No, he isn't</b>.</div>
+
+    <div class="wrong-right">
+      <div class="wr n">Yes, she's<small>в коротком «да» не сокращают</small></div>
+      <div class="wr y">Yes, she is</div>
+      <div class="wr n">Are you tired? - Yes, you are<small>спросили вас, отвечаете про себя</small></div>
+      <div class="wr y">Are you tired? - Yes, I am</div>
+    </div>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">07</span>Вопрос со словом в начале</h2>
+
+  <div class="card">
+    <p>Эти вопросы вы говорите с первого занятия. Сейчас увидите, что они собраны по тому же правилу.</p>
+    <p>Если спрашиваете не «да или нет», а «где», «как» или «кто», вопросительное слово встаёт впереди. Дальше всё та же перестановка, больше ничего не меняется.</p>
+
+    <div class="form">слово вопроса <span class="plus">+</span> am / is / are <span class="plus">+</span> кто
+      <span class="ex">Where are you from? &middot; What is your name? &middot; Who is she?</span></div>
+
+    <div class="conj conj4">
+      <div class="p">What</div><div class="v">что, какой</div><div class="sh">What is your name?</div><div class="r">как вас зовут</div>
+      <div class="p">Where</div><div class="v">где, откуда</div><div class="sh">Where are you from?</div><div class="r">откуда вы</div>
+      <div class="p">How</div><div class="v">как</div><div class="sh">How are you?</div><div class="r">как дела</div>
+      <div class="p">Who</div><div class="v">кто</div><div class="sh">Who is she?</div><div class="r">кто она</div>
+    </div>
+
+    <p>Три слова отсюда у вас уже есть, новое одно: <b>Who</b>, «кто». Читается «ху».</p>
+
+    <div class="note"><b>«Как вас зовут» начинается с What, а не с How.</b> Спрашивают не «как», а «что»: <b>What is your name?</b> - дословно «что есть ваше имя». Логики тут нет, это просто запоминается целой фразой.</div>
+
+    <p>На такой вопрос коротким <b>yes</b> или <b>no</b> не отвечают: спросили не «да или нет», а что-то конкретное. Короткий ответ живёт только там, где вопрос начинается с глагола.</p>
+  </div>
+
+  <div class="tag">правило</div>
+  <h2><span class="num">08</span>Кем вы работаете: a и an</h2>
+
+  <div class="card">
+    <p>Профессия говорится тем же глаголом, что и имя: <b>I am a doctor</b>. Разница с русским одна, но важная: перед названием профессии обязательно стоит маленькое слово <b>a</b>.</p>
+    <div class="wrong-right">
+      <div class="wr n">I am doctor<small>для них звучит оборванно</small></div>
+      <div class="wr y">I am a doctor<small>так правильно</small></div>
+    </div>
+    <p><b>Когда вместо <em>a</em> ставится <em>an</em>.</b> Если слово начинается с гласного звука, говорить <b>a</b> неудобно, язык спотыкается. Тогда добавляется <b>n</b>. Правило простое: смотрим на первый звук слова, а не на букву.</p>
+    <div class="conj">
+      <div class="p">a</div><div class="v">перед согласным звуком</div><div class="r">a doctor, a teacher, a driver, a cook, a student</div>
+      <div class="p">an</div><div class="v">перед гласным звуком</div><div class="r">an architect, an engineer, an actor</div>
+    </div>
+
+    <h3>Как спросить про работу</h3>
+    <p>Два вопроса, оба нормальные. Запоминать лучше целиком, одной фразой.</p>
+    <div class="conj conj4">
+      <div class="p">What is your job?</div><div class="v">кем вы работаете</div><div class="sh">дословно «какая ваша работа»</div><div class="r">I am a teacher. And you?</div>
+      <div class="p">What do you do?</div><div class="v">кем вы работаете</div><div class="sh">дословно «что вы делаете»</div><div class="r">разберём по словам позже</div>
+    </div>
+    <div class="note">Первый вопрос собран ровно по сегодняшнему правилу: слово вопроса, глагол, кто. Второй стоит особняком, в нём другой глагол - его пока просто берём как готовую фразу.</div>
+
+    <h3>А теперь то же самое с «не» и с вопросом</h3>
+    <div class="conj conj4">
+      <div class="p">I am not a doctor.</div><div class="v">я не врач</div><div class="sh">not после глагола</div><div class="r">слово a остаётся на месте</div>
+      <div class="p">Are you a teacher?</div><div class="v">вы учитель?</div><div class="sh">глагол вперёд</div><div class="r">Yes, I am. / No, I'm not.</div>
+      <div class="p">Is she a nurse?</div><div class="v">она медсестра?</div><div class="sh">глагол вперёд</div><div class="r">Yes, she is. / No, she isn't.</div>
+    </div>
+  </div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">09</span>Профессии: смотрим и называем</h2>
+  <p class="lead">Эти слова нужны в заданиях ниже. Сначала смотрим на картинки и читаем вслух целой фразой: <b>I am a doctor</b>, <b>She is a nurse</b>.</p>
+
+  <div class="card">
+    <div class="jobs">
+      <div class="jb"><span class="pic">&#128104;&#8205;&#9877;&#65039;</span><span class="en">a doctor</span><span class="ru">врач</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#9877;&#65039;</span><span class="en">a nurse</span><span class="ru">медсестра</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#127979;</span><span class="en">a teacher</span><span class="ru">учитель</span></div>
+      <div class="jb"><span class="pic">&#128661;</span><span class="en">a driver</span><span class="ru">водитель</span></div>
+      <div class="jb"><span class="pic">&#128104;&#8205;&#127859;</span><span class="en">a cook</span><span class="ru">повар</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#127891;</span><span class="en">a student</span><span class="ru">студент</span></div>
+      <div class="jb"><span class="pic">&#128208;</span><span class="en">an architect</span><span class="ru">архитектор</span></div>
+      <div class="jb"><span class="pic">&#128119;</span><span class="en">an engineer</span><span class="ru">инженер</span></div>
+      <div class="jb"><span class="pic">&#127917;</span><span class="en">an actor</span><span class="ru">актёр</span></div>
+      <div class="jb"><span class="pic">&#128104;&#8205;&#128188;</span><span class="en">a manager</span><span class="ru">менеджер</span></div>
+      <div class="jb"><span class="pic">&#128105;&#8205;&#128187;</span><span class="en">a personal assistant</span><span class="ru">личный помощник</span></div>
+      <div class="jb"><span class="pic">&#10067;</span><span class="en">What is your job?</span><span class="ru">а вы кем работаете</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="voc" id="voc1"></div>
+  </div>
+
+  <div class="tag wd">слова</div>
+  <h2><span class="num">10</span>Новые слова: где вы и что с вами</h2>
+  <p class="lead">Девять слов, и все они встают в уже знакомую фразу - после <b>am</b>, <b>is</b> или <b>are</b>. С ними «не» сразу становится нужным.</p>
+
+  <div class="card">
+    <div class="voc" id="voc2"></div>
+  </div>
+  <div class="note"><b>at home</b> и <b>at work</b> учим целиком, не по словам: дома - <b>at home</b>, на работе - <b>at work</b>. Почему там <b>at</b>, разберём позже, пока берём как есть. Эти два вы уже знаете с прошлого занятия, здесь они просто рядом с новыми.</div>
+
+  <div class="card">
+    <h3>Два вопроса, которые легко перепутать</h3>
+    <div class="conj">
+      <div class="p">Where are you from?</div><div class="v">откуда вы</div><div class="r">из какой страны, из какого города</div>
+      <div class="p">Where are you?</div><div class="v">вы где</div><div class="r">прямо сейчас: at home, at work, here</div>
+    </div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">11</span>Какая фраза собрана правильно</h2>
+  <p class="lead screen-only">Два варианта, в одном <b>not</b> стоит не на своём месте. Жмите на вариант, сразу увидите, верно или нет.</p>
+  <div class="card" id="ex1"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">12</span>I'm not, isn't или aren't</h2>
+  <p class="lead screen-only">Теперь то же самое, но коротко. Смотрите, про кого фраза.</p>
+  <div class="card" id="ex2"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">13</span>С какого слова начинается вопрос</h2>
+  <p class="lead screen-only">Смотрите на того, о ком спрашиваем: он один, их несколько, или это вы сами.</p>
+  <div class="card" id="ex3"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">14</span>Какой вопрос собран правильно</h2>
+  <p class="lead screen-only">В одном варианте глагол так и не вышел вперёд.</p>
+  <div class="card" id="ex4"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">15</span>Ответь коротко</h2>
+  <p class="lead screen-only">Под вопросом написано, да или нет. Выбирайте, как это звучит по-английски.</p>
+  <div class="card" id="ex5"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">16</span>Кем отвечаем</h2>
+  <p class="lead screen-only">Вопрос уже стоит, ответ начат. Выберите слово, в которое превращается тот, о ком спросили.</p>
+  <div class="card" id="ex6"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">17</span>Какое слово в начале</h2>
+  <p class="lead screen-only">Справа написано, что мы хотим спросить.</p>
+  <div class="card" id="ex7"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">18</span>a или an</h2>
+  <p class="lead screen-only">Смотрим на первый звук названия профессии.</p>
+  <div class="card" id="ex8"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">19</span>Собери фразу</h2>
+  <p class="lead screen-only">Нажимайте слова по порядку. Слово из строки можно вернуть назад. Вопросительного знака на кнопках нет, в конце ставим его сами.</p>
+  <div class="card build" id="ex9"></div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">20</span>Тренажёры: кликаем и сразу видим ответ</h2>
+  <p class="lead">Открываются с телефона, ничего скачивать и регистрироваться не надо. Проверка на самой странице: нажали - сразу видно, верно или нет. Это то, что можно делать между занятиями по пять минут.</p>
+
+  <div class="card">
+    <h3>На отрицание</h3>
+    <div class="lnks">
+      <a class="lnk" href="https://agendaweb.org/exercises/verbs/to-be/negative-quiz.htm" target="_blank" rel="noopener">
+        <b>Квиз: 'm not, isn't или aren't</b>
+        <i>15 вопросов, счёт Right / Wrong прямо на экране</i>
+        <u>agendaweb.org/exercises/verbs/to-be/negative-quiz.htm</u></a>
+      <a class="lnk" href="https://www.englisch-hilfen.de/en/exercises/structures/contracted_forms_be_negation.htm" target="_blank" rel="noopener">
+        <b>Короткие формы с not</b>
+        <i>вписать сокращение, кнопка проверки внизу</i>
+        <u>englisch-hilfen.de/en/exercises/structures/contracted_forms_be_negation.htm</u></a>
+    </div>
+
+    <h3>На вопрос и короткий ответ</h3>
+    <div class="lnks">
+      <a class="lnk" href="https://www.englisch-hilfen.de/en/exercises/questions/am_are_is.htm" target="_blank" rel="noopener">
+        <b>Собрать вопрос из слов</b>
+        <i>you / from London &rarr; Are you from London? Десять штук, только наш глагол</i>
+        <u>englisch-hilfen.de/en/exercises/questions/am_are_is.htm</u></a>
+      <a class="lnk" href="https://agendaweb.org/exercises/verbs/to-be/questions-quiz.htm" target="_blank" rel="noopener">
+        <b>Квиз: Am, Is или Are в начале вопроса</b>
+        <i>15 вопросов со счётом на экране</i>
+        <u>agendaweb.org/exercises/verbs/to-be/questions-quiz.htm</u></a>
+      <a class="lnk" href="https://agendaweb.org/exercises/verbs/to-be/short-answers-1.html" target="_blank" rel="noopener">
+        <b>Короткий ответ: Yes, I am или Yes, you are</b>
+        <i>15 вопросов, ровно та ловушка из раздела 06</i>
+        <u>agendaweb.org/exercises/verbs/to-be/short-answers-1.html</u></a>
+    </div>
+
+    <h3>На профессии</h3>
+    <div class="lnks">
+      <a class="lnk" href="https://agendaweb.org/exercises/vocabulary/jobs/jobs-1.htm" target="_blank" rel="noopener">
+        <b>Слово на экране, выбрать картинку</b>
+        <i>15 вопросов. Молча не кликаем: называем вслух целой фразой - He is a doctor</i>
+        <u>agendaweb.org/exercises/vocabulary/jobs/jobs-1.htm</u></a>
+      <a class="lnk" href="https://agendaweb.org/exercises/vocabulary/jobs/professions-audio-pictures-1.htm" target="_blank" rel="noopener">
+        <b>То же самое, но слово звучит голосом</b>
+        <i>нажимаете динамик, слушаете и повторяете за диктором</i>
+        <u>agendaweb.org/exercises/vocabulary/jobs/professions-audio-pictures-1.htm</u></a>
+      <a class="lnk" href="https://agendaweb.org/exercises/vocabulary/jobs/jobs-occupations-game-1.htm" target="_blank" rel="noopener">
+        <b>Игра на пары: слово и картинка</b>
+        <i>на две минуты, когда надо переключиться</i>
+        <u>agendaweb.org/exercises/vocabulary/jobs/jobs-occupations-game-1.htm</u></a>
+    </div>
+    <div class="note">На экранах с профессиями будут и слова, которых у нас нет: мясник, парикмахер, механик. Их только узнаём, в речь не тащим. Наших шесть: <b>doctor</b>, <b>nurse</b>, <b>teacher</b>, <b>cook</b>, <b>driver</b>, <b>student</b>.</div>
+  </div>
+
+  <div class="tag sp">игра</div>
+  <h2><span class="num">21</span>Так говорят или нет: барабан</h2>
+  <p class="lead">Играем на занятии вдвоём, вслух. Крутим барабан, читаем фразу и решаем: так можно сказать или в ней ошибка. Если ошибка - чиним вслух целиком.</p>
+
+  <div class="card">
+    <div class="lnks">
+      <a class="lnk" href="https://wordwall.net/resource/22063759" target="_blank" rel="noopener">
+        <b>Verb to be: верно или нет</b>
+        <i>двенадцать фраз, кнопка Play. Шаблон переключается на колесо, коробки или карточки</i>
+        <u>wordwall.net/resource/22063759</u></a>
+      <a class="lnk" href="https://wordwall.net/resource/56182340" target="_blank" rel="noopener">
+        <b>Questions and short answers: самолётик</b>
+        <i>летим стрелками в правильный короткий ответ. Быстро и шумно, в самый раз под конец</i>
+        <u>wordwall.net/resource/56182340</u></a>
+    </div>
+    <div class="note">Самопроверки у барабана нет, правильный ответ говорю я. Ваше дело - прочитать фразу вслух и сказать, что с ней не так.</div>
+  </div>
+
+  <div class="tag pr">практика</div>
+  <h2><span class="num">22</span>Скажи вслух по-английски</h2>
+  <p class="lead">Главное задание на странице. Сначала говорите сами, вслух и целиком, и только потом открываете подсказку.</p>
+  <div class="card" id="ex10"></div>
+
+  <div class="tag sp">разговор</div>
+  <h2><span class="num">23</span>Теперь спрашиваете вы</h2>
+  <p class="lead">Девять вопросов ко мне. Задаёте их по-английски, я отвечаю, а вы отвечаете на тот же вопрос про себя.</p>
+  <div class="card" id="ex11"></div>
+
+  <div class="tag sp">разговор</div>
+  <h2><span class="num">24</span>Диалог: где ты и что с тобой</h2>
+  <p class="lead">Читаем вслух по ролям, потом прячем одну роль и говорим за неё сами.</p>
+
+  <div class="card">
+    <div class="dlg" id="dlg">
+      <div class="a"><span class="who">A</span><span class="ln">Hello! How are you?</span><span class="tr">привет, как дела</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">I am not fine. I am sick.</span><span class="tr">не очень, я болею</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Oh, sorry! Where are you?</span><span class="tr">ой, сочувствую, ты где</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">I am at home. I am not at work today.</span><span class="tr">я дома, сегодня я не на работе</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Is your sister at home too?</span><span class="tr">а сестра тоже дома</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">No, she isn't. She is at work.</span><span class="tr">нет, она на работе</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">Is she a nurse?</span><span class="tr">она медсестра</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Yes, she is. And you? Are you busy today?</span><span class="tr">да, а ты, ты сегодня занята</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">No, I'm not. I am free today.</span><span class="tr">нет, я сегодня свободна</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Who is your teacher?</span><span class="tr">а кто твой преподаватель</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">My teacher is Kristina. She is from Russia.</span><span class="tr">мой преподаватель Кристина, она из России</span></div>
+      <div class="b"><span class="who">B</span><span class="ln">Nice! Okay, see you!</span><span class="tr">здорово, ну ладно, увидимся</span></div>
+      <div class="a"><span class="who">A</span><span class="ln">See you! Have a nice day!</span><span class="tr">увидимся, хорошего дня</span></div>
+    </div>
+    <div class="bar">
+      <button class="btn" data-hide="a">Спрятать роль A</button>
+      <button class="btn" data-hide="b">Спрятать роль B</button>
+    </div>
+    <div class="note"><b>Второй круг - про вас по-настоящему.</b> Я спрашиваю, как вы и где вы, а вы отвечаете как есть, и в каждом ответе одно отрицание: я не на работе, я не занята, я не устала.</div>
+  </div>
+
+  <div class="tag sp">игра</div>
+  <h2><span class="num">25</span>Кто ты сегодня</h2>
+  <p class="lead">Последнее на занятии, и самое весёлое. Я беру карточку с профессией и не показываю её. Вы угадываете вопросами.</p>
+
+  <div class="card">
+    <div class="conj conj4">
+      <div class="p">1</div><div class="v">Are you a doctor?</div><div class="sh">вы спрашиваете</div><div class="r">No, I'm not.</div>
+      <div class="p">2</div><div class="v">Are you a teacher?</div><div class="sh">дальше</div><div class="r">Yes, I am!</div>
+      <div class="p">3</div><div class="v">меняемся</div><div class="sh">теперь карточку беру не я</div><div class="r">вопросы задаю я</div>
+    </div>
+    <p>Правило одно: спрашивать можно только вопросом с глаголом вперёд. Угадали - забираете карточку себе. Потом меняемся ролями.</p>
+    <div class="note"><b>Второй раунд, посложнее.</b> Карточка не про профессию, а про состояние: busy, tired, free, sick, happy, hungry. Вопросы те же: <b>Are you tired?</b> - <b>No, I'm not.</b></div>
+  </div>
+
+  <div class="tag wd">фразы</div>
+  <h2><span class="num">26</span>Фразы урока</h2>
+  <p class="lead">Всё, что мы сегодня разобрали, собрано здесь. По этому списку видно, зачем были нужны <b>not</b> и перестановка. Кнопка «спрятать перевод» пригодится дома, когда будете проверять себя.</p>
+
+  <div class="card" id="phrasesCard">
+    <div class="ph"><div class="n">01</div><div class="txt"><div class="en">I am not tired.</div><div class="ru">я не устала</div></div></div>
+    <div class="ph"><div class="n">02</div><div class="txt"><div class="en">I'm not at work today.</div><div class="ru">я сегодня не на работе, короткая форма</div></div></div>
+    <div class="ph"><div class="n">03</div><div class="txt"><div class="en">She is not busy.</div><div class="ru">она не занята</div></div></div>
+    <div class="ph"><div class="n">04</div><div class="txt"><div class="en">He isn't at home.</div><div class="ru">его нет дома, короткая форма</div></div></div>
+    <div class="ph"><div class="n">05</div><div class="txt"><div class="en">They aren't here.</div><div class="ru">их здесь нет</div></div></div>
+    <div class="ph"><div class="n">06</div><div class="txt"><div class="en">It is not my phone.</div><div class="ru">это не мой телефон</div></div></div>
+    <div class="ph"><div class="n">07</div><div class="txt"><div class="en">Are you busy?</div><div class="ru">вы заняты?</div></div></div>
+    <div class="ph"><div class="n">08</div><div class="txt"><div class="en">Is he at home?</div><div class="ru">он дома?</div></div></div>
+    <div class="ph"><div class="n">09</div><div class="txt"><div class="en">Am I late?</div><div class="ru">я опоздала?</div></div></div>
+    <div class="ph"><div class="n">10</div><div class="txt"><div class="en">Yes, I am. / No, I'm not.</div><div class="ru">да / нет, про себя</div></div></div>
+    <div class="ph"><div class="n">11</div><div class="txt"><div class="en">Yes, she is. / No, she isn't.</div><div class="ru">да / нет, про неё</div></div></div>
+    <div class="ph"><div class="n">12</div><div class="txt"><div class="en">What is your job?</div><div class="ru">кем вы работаете</div></div></div>
+    <div class="ph"><div class="n">13</div><div class="txt"><div class="en">I am a personal assistant.</div><div class="ru">я личный помощник</div></div></div>
+    <div class="ph"><div class="n">14</div><div class="txt"><div class="en">I am not a doctor.</div><div class="ru">я не врач</div></div></div>
+    <div class="ph"><div class="n">15</div><div class="txt"><div class="en">Where are you?</div><div class="ru">вы где</div></div></div>
+    <div class="ph"><div class="n">16</div><div class="txt"><div class="en">Who is she?</div><div class="ru">кто она</div></div></div>
+    <div class="ph"><div class="n">17</div><div class="txt"><div class="en">I am free today.</div><div class="ru">я сегодня свободна</div></div></div>
+    <div class="ph"><div class="n">18</div><div class="txt"><div class="en">I am sick.</div><div class="ru">я болею</div></div></div>
+    <div class="ph"><div class="n">19</div><div class="txt"><div class="en">I am here.</div><div class="ru">я здесь</div></div></div>
+    <div class="bar">
+      <button class="btn" id="hideRu">Спрятать перевод</button>
+    </div>
+  </div>
+
+  <div class="foot">Кристина &middot; английский для поездок и живого общения</div>
+</div>
+<script>
+
+(function(){
+  "use strict";
+
+  function onClick(id, fn){ var el = document.getElementById(id); if(el) el.addEventListener("click", fn); }
+
+  /* ---------- спрятать перевод ---------- */
+  var card = document.getElementById("phrasesCard");
+  onClick("hideRu", function(){
+    var on = card.classList.toggle("hidden-ru");
+    this.classList.toggle("on", on);
+    this.textContent = on ? "Показать перевод" : "Спрятать перевод";
+  });
+
+  /* ---------- диалог ---------- */
+  var dlg = document.getElementById("dlg");
+  var hideBtns = document.querySelectorAll("[data-hide]");
+  for(var h=0;h<hideBtns.length;h++){
+    hideBtns[h].addEventListener("click", function(){
+      var on = dlg.classList.toggle("hide-" + this.getAttribute("data-hide"));
+      this.classList.toggle("on", on);
+    });
+  }
+
+  /* ---------- словарь ---------- */
+  function vocab(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var d = document.createElement("div"); d.className = "vi";
+      d.innerHTML = '<span class="w">' + p[0] + '</span><span class="t">' + p[1] + '</span>';
+      host.appendChild(d);
+    });
+  }
+  /* ---------- выбор варианта ---------- */
+  function choiceBlock(id, items, tall){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(it){
+      var q = document.createElement("div"); q.className = "q";
+      var stem = document.createElement("div"); stem.className = "stem";
+      stem.innerHTML = it.stem + (it.ru ? '<span class="ru">' + it.ru + '</span>' : "");
+      q.appendChild(stem);
+      var opts = document.createElement("div"); opts.className = "opts";
+      var fb = document.createElement("div"); fb.className = "fb";
+      it.opts.forEach(function(o, idx){
+        var b = document.createElement("button");
+        b.className = "opt" + (tall ? " tall" : "");
+        b.type = "button"; b.textContent = o;
+        b.addEventListener("click", function(){
+          var right = idx === it.ok;
+          b.className = "opt" + (tall ? " tall " : " ") + (right ? "right" : "wrong");
+          fb.className = "fb show " + (right ? "y" : "n");
+          fb.textContent = right ? (it.why || "Верно") : (it.no || "Не то, попробуй другой");
+          if(right){
+            var all = opts.querySelectorAll(".opt");
+            for(var k=0;k<all.length;k++) if(all[k] !== b) all[k].disabled = true;
+          }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts); q.appendChild(fb);
+      host.appendChild(q);
+    });
+  }
+
+  /* ---------- сборка фразы ---------- */
+  function buildBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(b){
+      var q = document.createElement("div"); q.className = "q";
+      var ru = document.createElement("div"); ru.className = "stem"; ru.innerHTML = b.ru;
+      var slot = document.createElement("div"); slot.className = "slot";
+      var pool = document.createElement("div"); pool.className = "pool";
+      var res = document.createElement("div"); res.className = "res";
+      function check(){
+        var got = [], t = slot.querySelectorAll(".tok");
+        for(var i=0;i<t.length;i++) got.push(t[i].textContent);
+        if(got.length !== b.words.length){ res.className = "res"; res.textContent = ""; return; }
+        if(got.join(" ") === b.ok){
+          res.className = "res y"; res.textContent = "Верно: " + b.ok;
+        } else {
+          res.className = "res n"; res.textContent = "Пока не то. Верни слова и попробуй иначе";
+        }
+      }
+      b.words.forEach(function(w){
+        var t = document.createElement("button");
+        t.className = "tok"; t.type = "button"; t.textContent = w;
+        t.addEventListener("click", function(){
+          if(t.parentNode === pool) slot.appendChild(t); else pool.appendChild(t);
+          check();
+        });
+        pool.appendChild(t);
+      });
+      q.appendChild(ru); q.appendChild(slot); q.appendChild(pool); q.appendChild(res);
+      host.appendChild(q);
+    });
+  }
+
+  /* ---------- раскрывашки ---------- */
+  function revealBlock(id, items, withSound){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(p){
+      var w = document.createElement("div"); w.className = "pair";
+      var b = document.createElement("button"); b.className = "rev"; b.type = "button";
+      b.textContent = p.ru;
+      var a = document.createElement("div"); a.className = "ans";
+      a.innerHTML = withSound
+        ? p.en + ' '
+        : p.en;
+      b.addEventListener("click", function(){ a.classList.toggle("show"); });
+      w.appendChild(b); w.appendChild(a);
+      host.appendChild(w);
+    });
+  }
+
+
+  function listBlock(id, items){
+    var host = document.getElementById(id);
+    if(!host) return;
+    items.forEach(function(t, i){
+      var w = document.createElement("div"); w.className = "say";
+      var n = document.createElement("i"); n.textContent = (i+1) + ".";
+      var a = document.createElement("div"); a.textContent = t;
+      w.appendChild(n); w.appendChild(a);
+      host.appendChild(w);
+    });
+  }
+
+    /* ========== 11. какая фраза собрана правильно ========== */
+  choiceBlock("ex1", [
+    {stem:'я не устала', opts:["I am not tired.","I not am tired."], ok:0, why:"Верно. Сначала глагол, потом not"},
+    {stem:'его нет дома', opts:["He not is at home.","He is not at home."], ok:1, why:"Верно. not встаёт после is"},
+    {stem:'она не занята', opts:["She is not busy.","She not busy."], ok:0, why:"Верно. Во втором варианте пропал глагол, а он нужен всегда"},
+    {stem:'я не врач', opts:["I not am a doctor.","I am not a doctor."], ok:1, why:"Верно. И слово a остаётся на месте"},
+    {stem:'мы не на работе', opts:["We not are at work.","We are not at work."], ok:1, why:"Верно"},
+    {stem:'их здесь нет', opts:["They are not here.","They not are here."], ok:0, why:"Верно"},
+    {stem:'это не мой телефон', opts:["It is not my phone.","It not is my phone."], ok:0, why:"Верно"},
+    {stem:'вы не опоздали', opts:["You not are late.","You are not late."], ok:1, why:"Верно"}
+  ], true);
+
+  /* ========== 12. I'm not, isn't или aren't ========== */
+  choiceBlock("ex2", [
+    {stem:'I <u></u> at work today.', ru:'я сегодня не на работе', opts:["'m not","isn't","aren't"], ok:0, why:"Верно. С I короткая форма только одна"},
+    {stem:'She <u></u> at home.', ru:'её нет дома', opts:["'m not","isn't","aren't"], ok:1, why:"Верно. she - значит is, и сокращается в isn't"},
+    {stem:'They <u></u> here.', ru:'их здесь нет', opts:["'m not","isn't","aren't"], ok:2, why:"Верно"},
+    {stem:'He <u></u> busy today.', ru:'он сегодня не занят', opts:["'m not","isn't","aren't"], ok:1, why:"Верно"},
+    {stem:'You <u></u> late.', ru:'вы не опоздали', opts:["'m not","isn't","aren't"], ok:2, why:"Верно. С you всегда are, значит aren't"},
+    {stem:'It <u></u> my phone.', ru:'это не мой телефон', opts:["'m not","isn't","aren't"], ok:1, why:"Верно"},
+    {stem:'We <u></u> tired.', ru:'мы не устали', opts:["'m not","isn't","aren't"], ok:2, why:"Верно. У we форма are, как у you"},
+    {stem:'I <u></u> sick.', ru:'я не болею', opts:["'m not","isn't","aren't"], ok:0, why:"Верно. Слова amn't не бывает"},
+    {stem:'My friend <u></u> a doctor.', ru:'моя подруга не врач', opts:["'m not","isn't","aren't"], ok:1, why:"Верно. Подруга одна, это та же «она», значит isn't"},
+    {stem:'Max and Nina <u></u> at work.', ru:'Макс и Нина не на работе', opts:["'m not","isn't","aren't"], ok:2, why:"Верно. Макс и Нина - это they, значит aren't"}
+  ]);
+
+  /* ========== 13. с какого слова начинается вопрос ========== */
+  choiceBlock("ex3", [
+    {stem:'<u></u> you busy?', ru:'вы заняты?', opts:["Am","Is","Are"], ok:2, why:"Верно. С you всегда are"},
+    {stem:'<u></u> he at home?', ru:'он дома?', opts:["Am","Is","Are"], ok:1, why:"Верно"},
+    {stem:'<u></u> I late?', ru:'я опоздала?', opts:["Am","Is","Are"], ok:0, why:"Верно. am живёт только с I"},
+    {stem:'<u></u> they here?', ru:'они здесь?', opts:["Am","Is","Are"], ok:2, why:"Верно"},
+    {stem:'<u></u> she a nurse?', ru:'она медсестра?', opts:["Am","Is","Are"], ok:1, why:"Верно"},
+    {stem:'<u></u> we free today?', ru:'мы сегодня свободны?', opts:["Am","Is","Are"], ok:2, why:"Верно"},
+    {stem:'<u></u> your friend at work?', ru:'ваша подруга на работе?', opts:["Am","Is","Are"], ok:1, why:"Верно. Подруга одна, значит is"},
+    {stem:'<u></u> it new?', ru:'он новый?', opts:["Am","Is","Are"], ok:1, why:"Верно. Про вещь - it, значит is"},
+    {stem:'<u></u> you from Moscow?', ru:'вы из Москвы?', opts:["Am","Is","Are"], ok:2, why:"Верно"},
+    {stem:'<u></u> Nina a student?', ru:'Нина студентка?', opts:["Am","Is","Are"], ok:1, why:"Верно. Имя - это та же «она»"}
+  ]);
+
+  /* ========== 14. какой вопрос собран правильно ========== */
+  choiceBlock("ex4", [
+    {stem:'вы устали?', opts:["You are tired?","Are you tired?"], ok:1, why:"Верно. Глагол вышел вперёд"},
+    {stem:'он дома?', opts:["Is he at home?","He is at home?"], ok:0, why:"Верно"},
+    {stem:'как вас зовут?', opts:["What is your name?","What your name is?"], ok:0, why:"Верно. Сначала слово вопроса, потом глагол, потом кто"},
+    {stem:'она медсестра?', opts:["She is a nurse?","Is she a nurse?"], ok:1, why:"Верно"},
+    {stem:'откуда вы?', opts:["Where you are from?","Where are you from?"], ok:1, why:"Верно. После слова вопроса глагол всё равно впереди"},
+    {stem:'они на работе?', opts:["Are they at work?","They are at work?"], ok:0, why:"Верно"},
+    {stem:'ваш начальник занят?', opts:["Is your boss busy?","Your boss is busy?"], ok:0, why:"Верно. Вперёд вышел только глагол, your boss остался вместе"},
+    {stem:'кто она?', opts:["Who she is?","Who is she?"], ok:1, why:"Верно"}
+  ], true);
+
+  /* ========== 15. ответь коротко ========== */
+  choiceBlock("ex5", [
+    {stem:'Are you busy? <span class="ru">да</span>', opts:["Yes, I am.","Yes, you are.","Yes, I'm."], ok:0, why:"Верно. Спросили вас - отвечаете про себя, и в коротком «да» не сокращают"},
+    {stem:'Is he at home? <span class="ru">нет</span>', opts:["No, he isn't.","No, he not is.","No, he is."], ok:0, why:"Верно"},
+    {stem:'Are they at work? <span class="ru">да</span>', opts:["Yes, they are.","Yes, we are."], ok:0, why:"Верно"},
+    {stem:'Is your sister here? <span class="ru">нет</span>', opts:["No, she isn't.","No, your sister isn't."], ok:0, why:"Верно. В ответе сестра превращается в she"},
+    {stem:'Am I late? <span class="ru">нет</span>', opts:["No, you aren't.","No, I'm not."], ok:0, why:"Верно. Спросили про себя - отвечаете про того, кто спросил"},
+    {stem:'Are you a doctor? <span class="ru">нет</span>', opts:["No, I'm not.","No, I amn't."], ok:0, why:"Верно. amn't не бывает совсем"},
+    {stem:'Is it your phone? <span class="ru">да</span>', opts:["Yes, it is.","Yes, it's."], ok:0, why:"Верно. В коротком «да» сокращать нельзя"},
+    {stem:'Are you tired? <span class="ru">да</span>', opts:["Yes, I am.","Yes, you are."], ok:0, why:"Верно"}
+  ], true);
+
+  /* ========== 16. кем отвечаем ========== */
+  choiceBlock("ex6", [
+    {stem:'Is your sister at home? - Yes, <u></u> is.', ru:'да, она дома', opts:["he","she","it"], ok:1, why:"Верно. Сестра - это она"},
+    {stem:'Is your brother a driver? - Yes, <u></u> is.', ru:'да, он водитель', opts:["he","she","it"], ok:0, why:"Верно"},
+    {stem:'Is Moscow big? - Yes, <u></u> is.', ru:'да, он большой', opts:["he","she","it"], ok:2, why:"Верно. Город - это вещь, по-английски it"},
+    {stem:'Are Max and Nina here? - Yes, <u></u> are.', ru:'да, они здесь', opts:["he","she","they"], ok:2, why:"Верно. Двое - это they"},
+    {stem:'Are you busy? - Yes, <u></u> am.', ru:'да, я занята', opts:["I","you","we"], ok:0, why:"Верно. Спросили вас - отвечаете про себя"},
+    {stem:'Is your phone new? - Yes, <u></u> is.', ru:'да, он новый', opts:["he","she","it"], ok:2, why:"Верно"},
+    {stem:'Is Kate a teacher? - Yes, <u></u> is.', ru:'да, она учитель', opts:["he","she","it"], ok:1, why:"Верно"},
+    {stem:'Are you and your friend at work? - Yes, <u></u> are.', ru:'да, мы на работе', opts:["I","we","they"], ok:1, why:"Верно. Вы внутри, значит we"}
+  ]);
+
+  /* ========== 17. какое слово в начале ========== */
+  choiceBlock("ex7", [
+    {stem:'<u></u> is your name?', ru:'как вас зовут', opts:["What","Where","How","Who"], ok:0, why:"Верно. Спрашивают не «как», а «что»: что есть ваше имя"},
+    {stem:'<u></u> are you from?', ru:'откуда вы', opts:["What","Where","How","Who"], ok:1, why:"Верно"},
+    {stem:'<u></u> are you?', ru:'как дела', opts:["What","Where","How","Who"], ok:2, why:"Верно"},
+    {stem:'<u></u> is she?', ru:'кто она', opts:["What","Where","How","Who"], ok:3, why:"Верно"},
+    {stem:'<u></u> is your job?', ru:'кем вы работаете', opts:["What","Where","How","Who"], ok:0, why:"Верно. Дословно «какая ваша работа»"},
+    {stem:'<u></u> is your friend?', ru:'где ваша подруга', opts:["What","Where","How","Who"], ok:1, why:"Верно"},
+    {stem:'<u></u> is Max?', ru:'кто такой Макс', opts:["What","Where","How","Who"], ok:3, why:"Верно"},
+    {stem:'<u></u> are you today?', ru:'как вы сегодня', opts:["What","Where","How","Who"], ok:2, why:"Верно"}
+  ]);
+
+  /* ========== 18. a или an ========== */
+  choiceBlock("ex8", [
+    {stem:'I am <u></u> teacher.', ru:'я учитель', opts:["a","an"], ok:0, why:"Верно. teacher начинается с согласного звука"},
+    {stem:'She is <u></u> architect.', ru:'она архитектор', opts:["a","an"], ok:1, why:"Верно. architect начинается с гласного звука"},
+    {stem:'He is not <u></u> driver.', ru:'он не водитель', opts:["a","an"], ok:0, why:"Верно. И после not слово a никуда не девается"},
+    {stem:'Are you <u></u> engineer?', ru:'вы инженер?', opts:["a","an"], ok:1, why:"Верно"},
+    {stem:'My friend is <u></u> cook.', ru:'моя подруга повар', opts:["a","an"], ok:0, why:"Верно"},
+    {stem:'Is Max <u></u> actor?', ru:'Макс актёр?', opts:["a","an"], ok:1, why:"Верно"},
+    {stem:'Nina is not <u></u> nurse.', ru:'Нина не медсестра', opts:["a","an"], ok:0, why:"Верно"},
+    {stem:'I am <u></u> student.', ru:'я студентка', opts:["a","an"], ok:0, why:"Верно. student начинается со звука «с»"},
+    {stem:'I am <u></u> personal assistant.', ru:'я личный помощник', opts:["a","an"], ok:0, why:"Верно. personal начинается с согласного звука"}
+  ]);
+
+  /* ========== 19. собери фразу ========== */
+  buildBlock("ex9", [
+    {words:["not","I","am","tired"], ok:"I am not tired", ru:"я не устала"},
+    {words:["is","not","She","at","home"], ok:"She is not at home", ru:"её нет дома"},
+    {words:["you","Are","busy"], ok:"Are you busy", ru:"вы заняты?"},
+    {words:["he","Is","home","at"], ok:"Is he at home", ru:"он дома?"},
+    {words:["is","What","name","your"], ok:"What is your name", ru:"как вас зовут?"},
+    {words:["your","is","What","job"], ok:"What is your job", ru:"кем вы работаете?"},
+    {words:["not","are","They","here"], ok:"They are not here", ru:"их здесь нет"},
+    {words:["I","Am","late"], ok:"Am I late", ru:"я опоздала?"},
+    {words:["she","Who","is"], ok:"Who is she", ru:"кто она?"},
+    {words:["am","I","not","a","doctor"], ok:"I am not a doctor", ru:"я не врач"},
+    {words:["from","you","Are","Moscow"], ok:"Are you from Moscow", ru:"вы из Москвы?"},
+    {words:["is","Where","friend","your"], ok:"Where is your friend", ru:"где ваша подруга?"}
+  ]);
+
+  /* ========== 09. словарь профессий ========== */
+  vocab("voc1", [["a doctor","врач"],["a nurse","медсестра"],["a teacher","учитель"],
+    ["a driver","водитель"],["a cook","повар"],["a student","студент"],
+    ["an architect","архитектор"],["an engineer","инженер"],["an actor","актёр"],
+    ["a manager","менеджер"],["a personal assistant","личный помощник"],
+    ["a job","работа, должность"]]);
+
+  /* ========== 10. новые слова ========== */
+  vocab("voc2", [["here","здесь"],["today","сегодня"],["free","свободен, свободна"],
+    ["sick","болею, заболел"],["late","опоздал, опоздала"],["happy","рад, довольна"],
+    ["hungry","голоден, голодна"],["who","кто"],["too","тоже"],
+    ["at home","дома"],["at work","на работе"],["busy","занят, занята"],
+    ["tired","устал, устала"]]);
+
+  /* ========== 22. скажи вслух ========== */
+  revealBlock("ex10", [
+    {ru:"Я не устала.", en:"I am not tired."},
+    {ru:"Я сегодня не на работе.", en:"I am not at work today. / I'm not at work today."},
+    {ru:"Я сегодня дома.", en:"I am at home today."},
+    {ru:"Её нет дома, она на работе.", en:"She is not at home. She is at work."},
+    {ru:"Он не занят, он сегодня свободен.", en:"He is not busy. He is free today."},
+    {ru:"Их здесь нет.", en:"They are not here."},
+    {ru:"Это не мой телефон.", en:"It is not my phone."},
+    {ru:"Я не врач, я личный помощник.", en:"I am not a doctor. I am a personal assistant."},
+    {ru:"Вы заняты?", en:"Are you busy?"},
+    {ru:"Он дома?", en:"Is he at home?"},
+    {ru:"Вы из Москвы?", en:"Are you from Moscow?"},
+    {ru:"Она медсестра?", en:"Is she a nurse?"},
+    {ru:"Я опоздала?", en:"Am I late?"},
+    {ru:"Да, я занята. Нет, я не занята.", en:"Yes, I am. No, I'm not."},
+    {ru:"Да, он дома. Нет, его нет дома.", en:"Yes, he is. No, he isn't."},
+    {ru:"Кем вы работаете?", en:"What is your job?"},
+    {ru:"Вы где?", en:"Where are you?"},
+    {ru:"Кто она?", en:"Who is she?"},
+    {ru:"Я голодна.", en:"I am hungry."},
+    {ru:"Я рада! Хорошего дня!", en:"I am happy! Have a nice day!"}
+  ]);
+
+  /* ========== 23. теперь спрашиваете вы ========== */
+  listBlock("ex11", [
+    "Спросите, как меня зовут.",
+    "Спросите, откуда я.",
+    "Спросите, кем я работаю.",
+    "Спросите, дома я или на работе.",
+    "Спросите, занята ли я сегодня.",
+    "Спросите, устала ли я.",
+    "Спросите, врач ли я. И послушайте короткий ответ.",
+    "Спросите, кто моя подруга Нина.",
+    "Спросите, как у меня дела сегодня."
+  ]);
+
+})();
+</script>
+</body>
+</html>
